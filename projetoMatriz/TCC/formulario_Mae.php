@@ -19,7 +19,7 @@
             <label>Mensagem para a ONG</label>
             <textarea name="mensagem"></textarea>
 
-            <button type="submit">Enviar solicitação de doação</button>
+            <button type="submit" onclick="abrirFormulario('maeForm', )">Enviar solicitação de doação</button>
         </div>
     </div>
 </form>

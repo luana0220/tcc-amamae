@@ -42,7 +42,7 @@ if (!$usuario) {
     if (isset($_GET['status'])) {
         if ($_GET['status'] === 'success') {
             echo "<script>alert('Solicitação enviada com sucesso!');</script>";
-        } elseif ($_GET['status'] === 'error') {
+        } else if ($_GET['status'] === 'error') {
             $erro = $_GET['message'] ?? 'Erro desconhecido';
             echo "<script>alert('Erro: $erro');</script>";
         }
@@ -110,10 +110,18 @@ if (!$usuario) {
     <div class="barra-esquerda"></div>
     <div class="barra-direita"></div>
 
+    <?php 
+
+    if($usuario['tipo'] === 'ong') {
+        include 'formulario_Ong.php';
+    } else if($usuario['tipo'] === 'mae') {
+        include 'formulario_Mae.php';
+    } else {
+        include 'formulario_Doador.php'; 
+    }
+    ?>
+
     <?php include 'formulario_Postagem.php'; ?>
-    <?php include 'formulario_Ong.php'; ?>
-    <?php include 'formulario_Doador.php'; ?>
-    <?php include 'formulario_Mae.php'; ?>
 
     <div class="feed-container">
         <aside class="filtro-lateral">
