@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+body {
+    background-color: #b5728a;
+    font-family: 'Poppins', sans-serif;
+}
+.container {
+    /*display: flex;*/
+    max-width: 1000px;
+    margin: 6% auto;
+    background-color: #933b5b;
+    border-radius: 15px;
+    overflow: hidden;
+    align-items: center;
+}
+
+.container-titulo {
+    background-color: #933b5b;
+    align-items: center;
+    text-align: center;
+}
+
+
+.container-titulo p {
+    color:#c5c2c2;
+    font-weight: 600;
+    font-size: 17px;
+    margin-top: 5px;
+}
+
+.titulo {
+    font-weight: bold;
+    color: #f1ede6;
+    margin-top: 15px;
+    margin-bottom: 0px;
+}
+
+.container-selecao {
+    display: flex;              
+    justify-content: center;    
+    gap: 20px;                  
+    flex-wrap: wrap;            
+    margin-top: 20px;  
+    margin-bottom: 20px;
+}
+
+.card {
+    background-color: #aabaae;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  max-width: 400px;
+}
+
+.card-header {
+    text-align: center;
+}
+
+.btnRosa {
+    background-color:  #9f9679;
+    color: #fff;
+}
