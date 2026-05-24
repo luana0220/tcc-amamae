@@ -9,6 +9,8 @@ $estado = isset($_SESSION['dados_cadastro']['estado']) ? $_SESSION['dados_cadast
 
 unset($_SESSION['erros_cadastro']);
 unset($_SESSION['dados_cadastro']);
+
+
 ?>
 
 <!DOCTYPE html>
@@ -27,25 +29,38 @@ unset($_SESSION['dados_cadastro']);
 <body>
     <div class="voltar">
         <a href="home.html" class="btn-home" title="Voltar para home">
-            <img src="image/home.png" width="60" height="60">
+            <img src="../image/home.png" width="60" height="60">
         </a>
     </div>
-    <div class="cadastro-container">
-
-        <div class="cadastro-left">
-            <h2>Conecte-se conosco!</h2>
-            <p><br><br><br>Cadastre-se com sua conta e participe de nosso projeto.<br><br><br></p>
+    <div class="containerCadastro">
+        <div class="avisoLogin">
+            <h4>Conecte-se conosco, Doador!</h4>
+            <p>Cadastre-se com seus dados e participe de nosso projeto.</p>
             <small>Já possui uma conta cadastrada? <br>
-                <a href="logins/login_doador.php">Faça o Login</a>
+                <a href="logins/login_doador.php" class="btn btn-primary btnLogin">Faça o Login</a>
             </small>
         </div>
+        <div class="cadastro">
+            <div class="tabContainer">
+                <a href="cadastro_mae.php" title="Cadastro Mãe">
+                    <div class="tab">Mamãe</div>
+                </a>
 
-        <div class="cadastro-right">
+                <a href="cadastro_doador.php" title="Cadastro Doador">
+                    <div class="tab active">Doador</div>
+                </a>
+
+                <a href="../cadastro.php" title="Cadastro ONG">
+                    <div class="tab">ONG</div>
+                </a>
+            </div>
+
 
             <div class="cadastro-box">
                 <h4 class="text-center mb-4">Criar conta do Doador</h4>
-                <?php if (!empty($erros)): ?>
-                    <div class="erros">
+
+               <?php if (!empty($erros)): ?>
+                    <div class="alert alert-danger">
                         <ul>
                             <?php foreach ($erros as $erro): ?>
                                 <li><?php echo htmlspecialchars($erro); ?></li>
@@ -53,8 +68,10 @@ unset($_SESSION['dados_cadastro']);
                         </ul>
                     </div>
                 <?php endif; ?>
+
                 <form action="processarCadastro_CPF.php" method="POST">
                     <input type="hidden" name="tipo" value="doador">
+
                     <div class="mb-3">
                         <label for="cpf" class="form-label">CPF</label>
                         <input type="text" placeholder="CPF" class="form-control" id="cpf" name="cpf"

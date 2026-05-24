@@ -18,7 +18,7 @@ unset($_SESSION['dados_cadastro']);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cadastro da Mamãe</title>
-    <link rel="icon" type="../image/x-icon" href="../image/heart.png">
+    <link rel="icon" type="image/x-icon" href="../image/heart.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/cadastro.css">
     <link rel="stylesheet" href="css responsivo/cadastro_responsivo.css">
@@ -30,23 +30,35 @@ unset($_SESSION['dados_cadastro']);
             <img src="../image/home.png" width="60" height="60">
         </a>
     </div>
-    <div class="cadastro-container">
-
-        <div class="cadastro-left">
-            <h2>Conecte-se conosco, Mamãe!</h2>
-            <p><br><br><br>Cadastre-se com sua conta e participe de nosso projeto.<br><br><br></p>
+    <div class="containerCadastro">
+        <div class="avisoLogin">
+            <h4>Conecte-se conosco, Mamãe!</h4>
+            <p>Cadastre-se com seus dados e participe de nosso projeto.</p>
             <small>Já possui uma conta cadastrada? <br>
-                <a href="logins/login_mae.php">Faça o Login</a>
+                <a href="logins/login_mae.php" class="btn btn-primary btnLogin">Faça o Login</a>
             </small>
         </div>
+        <div class="cadastro">
+            <div class="tabContainer">
+                <a href="cadastro_mae.php" title="Cadastro Mãe">
+                    <div class="tab  active">Mamãe</div>
+                </a>
 
-        <div class="cadastro-right">
+                <a href="cadastro_doador.php" title="Cadastro Doador">
+                    <div class="tab">Doador</div>
+                </a>
+
+                <a href="../cadastro.php" title="Cadastro ONG">
+                    <div class="tab">ONG</div>
+                </a>
+            </div>
+
 
             <div class="cadastro-box">
                 <h4 class="text-center mb-4">Criar conta da Mamãe</h4>
 
                 <?php if (!empty($erros)): ?>
-                    <div class="erros">
+                    <div class="alert alert-danger">
                         <ul>
                             <?php foreach ($erros as $erro): ?>
                                 <li><?php echo htmlspecialchars($erro); ?></li>
@@ -55,7 +67,7 @@ unset($_SESSION['dados_cadastro']);
                     </div>
                 <?php endif; ?>
 
-                <form action="processarCadastro_CPF.php" method="POST">
+                <form action="actions/processarCadastro_CPF.php" method="POST">
                     <input type="hidden" name="tipo" value="mae">
 
                     <div class="mb-3">
@@ -93,7 +105,6 @@ unset($_SESSION['dados_cadastro']);
             </div>
         </div>
     </div>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

@@ -19,24 +19,33 @@
     </div>
 
     <div class="container">
-        <div class="container-left">
-            <h2>Antes do login, nos diga quem você é.</h2><br /><br /><br />
-            <p><br />Escolha a opção que melhor combina!</p>
+        <div class="container-titulo">
+            <h2 class="titulo">Antes do login, nos diga quem você é</h2>
+            <p>Escolha a opção que melhor combina!</p>
         </div>
 
-        <div class="container-right">
-
-            <div class="div2">
-                <div class="buttons">
-                    <a href="actions/logins/login_mae.php" class="button">Sou uma Mamãe!</a>
-                    <a href="actions/logins/login_doador.php" class="button">Sou um Doador!</a>
-                    <a href="actions/logins/login.php" class="button">Sou uma ONG!</a>
+        <div class="container-selecao">
+            <div class="card" style="width: 18rem;">
+                <div class="card-header">
+                    <a href="actions/cadastro_mae.php" class="btn btnTipoUser">Sou uma Mamãe!</a>
                 </div>
+                <img src="image/download.jpg" class="card-img-top" alt="imagem mamãe">
+            </div>
+            <div class="card" style="width: 18rem;">
+                <div class="card-header">
+                    <a href="actions/cadastro_doador.php" class="btn btnTipoUser">Sou um Doador!</a>
+                </div>
+                <img src="image/download.jpg" class="card-img-top" alt="imagem doador">
+            </div>
+            <div class="card" style="width: 18rem;">
+                <div class="card-header">
+                    <a href="cadastro.php" class="btn btnTipoUser">Sou uma ONG!</a>
+                </div>
+                <img src="image/download.jpg" class="card-img-top" alt="imagem ong">
             </div>
 
         </div>
     </div>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 

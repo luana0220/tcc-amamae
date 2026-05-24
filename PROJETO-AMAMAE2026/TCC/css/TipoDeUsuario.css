@@ -13,10 +13,11 @@ body {
     border-radius: 15px;
     overflow: hidden;
     align-items: center;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .container-titulo {
-    background-color: #933b5b;
     align-items: center;
     text-align: center;
 }
@@ -39,10 +40,9 @@ body {
 .container-selecao {
     display: flex;
     justify-content: center;
-    gap: 20px;
+    gap: 35px;
     flex-wrap: wrap;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin-top: 40px;
 }
 
 .card {
@@ -54,6 +54,11 @@ body {
     transition: 0.3s;
 }
 
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
 .card img {
     border-radius: 15px;
     width: 100%;
@@ -61,11 +66,22 @@ body {
     object-fit: cover;
 }
 
-.card-header {
+.card-header{
+    background: transparent;
+    border: none;
     text-align: center;
+    margin-bottom: 10px;
 }
 
-.btnTipoUser {
-    background-color: #9f9679;
-    color: #fff;
+.btnTipoUser{
+    background-color: #E23260;
+    color: white;
+    border-radius: 15px;
+    padding: 10px 20px;
+    font-weight: bold;
+}
+
+.btnTipoUser:hover{
+    background-color: #8B263E;
+    color: white;
 }

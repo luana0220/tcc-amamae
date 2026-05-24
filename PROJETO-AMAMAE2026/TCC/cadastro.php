@@ -31,23 +31,34 @@ unset($_SESSION['dados_cadastro']);
             <img src="image/home.png" width="60" height="60">
         </a>
     </div>
-    <div class="cadastro-container">
-
-        <div class="cadastro-left">
-            <h2>Conecte-se conosco!</h2>
-            <p><br><br><br>Cadastre-se com sua conta e participe de nosso projeto.<br><br><br></p>
+   <div class="containerCadastro">
+        <div class="avisoLogin">
+            <h4>Conecte-se conosco, ONG!</h4>
+            <p>Cadastre-se com seus dados e participe de nosso projeto.</p>
             <small>Já possui uma conta cadastrada? <br>
-                <a href="login.php">Faça o Login</a>
+                <a href="login.php" class="btn btn-primary btnLogin">Faça o Login</a>
             </small>
         </div>
+        <div class="cadastro">
+            <div class="tabContainer">
+                <a href="actions/cadastro_mae.php" title="Cadastro Mãe">
+                    <div class="tab">Mamãe</div>
+                </a>
 
-        <div class="cadastro-right">
+                <a href="actions/cadastro_doador.php" title="Cadastro Doador">
+                    <div class="tab">Doador</div>
+                </a>
+
+                <a href="cadastro.php" title="Cadastro ONG">
+                    <div class="tab active">ONG</div>
+                </a>
+            </div>
 
             <div class="cadastro-box">
-                <h4 class="text-center mb-4">Criar conta de ONG</h4>
+                <h4 class="text-center mb-4">Criar conta da ONG</h4>
 
-                <?php if (!empty($erros)): ?>
-                    <div class="erros">
+               <?php if (!empty($erros)): ?>
+                    <div class="alert alert-danger erros">
                         <ul>
                             <?php foreach ($erros as $erro): ?>
                                 <li><?php echo htmlspecialchars($erro); ?></li>
@@ -56,7 +67,7 @@ unset($_SESSION['dados_cadastro']);
                     </div>
                 <?php endif; ?>
 
-                <form action="actions/processarCadastro_CNPJ.php" method="POST">
+               <form action="actions/processarCadastro_CNPJ.php" method="POST">
                     <div class="mb-3">
                         <label for="cnpj" class="form-label">CNPJ</label>
                         <input type="text" placeholder="CNPJ" class="form-control" id="cnpj" name="cnpj"
