@@ -1,0 +1,182 @@
+<?php
+session_start();
+require_once '../config/conexao.php';
+
+require_once '../PHPMailer/src/PHPMailer.php';
+require_once '../PHPMailer/src/SMTP.php';
+require_once '../PHPMailer/src/Exception.php';
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
+use PHPMailer\PHPMailer\Exception;
+
+if (!isset($_SESSION['usuario_id'])) {
+    echo "<p style='color:red; text-align:center;'>Usuário não logado.</p>";
+    exit;
+}
+
+$post_id       = $_POST['post_id'] ?? null;
+$itens         = $_POST['itens'] ?? '';           
+$quantidade    = $_POST['quantidade'] ?? '';
+$observacoes   = $_POST['observacoes'] ?? '';  
+$tipo          = $_POST['tipo'] ?? '';     
+$tempo_entrega = $_POST['tempo_entrega'] ?? '';   
+$resposta      = $_POST['resposta'] ?? '';
+$mensagem      = $_POST['mensagem'] ?? '';
+
+$data_envio = date('d/m/Y');
+$hora_envio = date('H:i:s');
+
+if (!$post_id) {
+    echo "<p style='color:red; text-align:center;'>ID do post não informado.</p>";
+    exit;
+}
+
+$stmt = $pdo->prepare("
+    SELECT p.id, p.usuario_id as ong_id, u.email, pf.nome AS autor_nome
+    FROM posts p
+    JOIN usuarios u ON p.usuario_id = u.id
+    LEFT JOIN perfis pf ON u.id = pf.usuario_id
+    WHERE p.id = ?
+");
+$stmt->execute([$post_id]);
+$post = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$post) {
+    echo "<p style='color:red; text-align:center;'>Post não encontrado.</p>";
+    exit;
+}
+
+$stmt_user = $pdo->prepare("
+    SELECT u.email, pf.nome 
+    FROM usuarios u 
+    LEFT JOIN perfis pf ON u.id = pf.usuario_id 
+    WHERE u.id = ?
+");
+$stmt_user->execute([$_SESSION['usuario_id']]);
+$user = $stmt_user->fetch(PDO::FETCH_ASSOC);
+
+if (!$user) {
+    echo "<p style='color:red; text-align:center;'>Usuário não encontrado.</p>";
+    exit;
+}
+
+try {
+    $sql_doacao = "INSERT INTO doacoes 
+                (doador_id, ong_id, post_id, itens_doacao, quantidade, observacoes, tipo, data_limite, status) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pendente')";
+    
+    $stmt_doacao = $pdo->prepare($sql_doacao);
+    $stmt_doacao->execute([
+        $_SESSION['usuario_id'],  
+        $post['ong_id'],        
+        $post_id,                
+        $itens,                   
+        $quantidade,             
+        $observacoes,  
+        $tipo,         
+        $tempo_entrega          
+    ]);
+    
+    $doacao_id = $pdo->lastInsertId();
+    
+} catch (Exception $e) {
+    echo "<p style='color:red; text-align:center;'>Erro ao salvar doação: " . $e->getMessage() . "</p>";
+    exit;
+}
+
+$stmt_user = $pdo->prepare("
+    SELECT u.email, pf.nome 
+    FROM usuarios u 
+    LEFT JOIN perfis pf ON u.id = pf.usuario_id 
+    WHERE u.id = ?
+");
+$stmt_user->execute([$_SESSION['usuario_id']]);
+$user = $stmt_user->fetch(PDO::FETCH_ASSOC);
+
+if (!$user) {
+    echo "<p style='color:red; text-align:center;'>Usuário não encontrado.</p>";
+    exit;
+}
+
+$corpo = "
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; background: #f9f9f9; border-radius: 8px; }
+        h2 { background: #8b424d; color: white; padding: 10px; text-align: center; border-radius: 6px; }
+        p { margin: 8px 0; }
+        .footer { margin-top: 20px; font-size: 12px; color: #777; text-align: center; }
+        .user-info { background: #e8f4fd; padding: 15px; border-radius: 5px; margin: 15px 0; }
+        .doacao-info { background: #f0f8f0; padding: 15px; border-radius: 5px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <div class='container'>
+        <h2> Oferta de Doação - Amamãe</h2>
+
+        <p><b>Olá {$post['autor_nome']},</b></p>
+        <p>Você recebeu uma nova oferta de doação através do sistema Amamãe.</p>
+
+        <div class='user-info'>
+            <h3> Doador:</h3>
+            <p><b>Nome:</b> {$user['nome']}</p>
+            <p><b>Email:</b> {$user['email']}</p>
+            <p><b>Telefone visível:</b> " . ($resposta === 'sim' ? 'Sim' : 'Não') . "</p>
+        </div>
+
+        <div class='doacao-info'>
+            <h3> Itens para Doação:</h3>
+            <p><b>Itens:</b> $itens</p>
+            <p><b>Quantidade:</b> $quantidade</p>
+            " . ($observacoes ? "<p><b>Observações:</b> $observacoes</p>" : "") . "
+            <p><b>Tipo de recebimento:</b> $tipo</p>
+            <p><b>Prazo de entrega:</b> " . date('d/m/Y', strtotime($tempo_entrega)) . "</p>
+        </div>
+
+        " . ($mensagem ? "
+        <h3> Mensagem do doador:</h3>
+        <p><i>\"$mensagem\"</i></p>
+        " : "") . "
+
+        <p> Oferta enviada em <b>$data_envio</b> às <b>$hora_envio</b></p>
+
+        <div class='footer'>
+            <p><b>💌 Responda diretamente para: {$user['email']}</b></p>
+            <p>Este é um e-mail automático do sistema Amamãe.</p>
+        </div>
+    </div>
+</body>
+</html>
+";
+
+$mail = new PHPMailer(true);
+
+try {
+    $mail->isSMTP();
+    $mail->Host = 'smtp.gmail.com';
+    $mail->SMTPAuth = true;
+    $mail->Username = 'amamaeeoficial@gmail.com';
+    $mail->Password = 'tkhm eplg zkrl djgn';
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    $mail->Port = 587;
+    $mail->CharSet = 'UTF-8';
+    $mail->Encoding = 'base64';
+
+    $mail->setFrom('amamaeeoficial@gmail.com', 'Sistema Amamae');
+    $mail->addAddress($post['email'], $post['autor_nome']); 
+    $mail->isHTML(true);
+    $mail->Subject = 'Nova oferta de doação - Amamae';  
+    $mail->Body = $corpo;
+    
+    $mail->send();
+    
+    header("Location: ../feed.php?status=success");
+    exit;
+    
+} catch (Exception $e) {
+    header("Location: ../feed.php?status=error&message=" . urlencode($e->getMessage()));
+    exit;
+}
+?>

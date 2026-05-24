@@ -1,0 +1,137 @@
+body {
+    background-color: #d48a85;
+    font-family: Arial, sans-serif;
+}
+
+.login-container {
+    display: flex;
+    max-width: 1000px;
+    margin: 6% auto;
+    background-color: #fff3ec;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.login-left {
+    background-color: #6a1e2d;
+    color: white;
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-left h2 {
+    color: #fff3ec;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.login-left a {
+    color: #fff3ec;
+    text-decoration: underline;
+}
+
+.login-right {
+    flex: 2;
+    padding: 20px;
+    background-color: #fff3ec;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tab-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    width: 100%;
+    padding-top: 6px;
+    margin-bottom: 0;
+    z-index: 0;
+}
+
+.tab-container a {
+    text-decoration: none;
+}
+
+.tab {
+    background-color: #d48a85;
+    padding: 8px 26px;
+    border-radius: 22px 22px 0 0;
+    font-weight: 800;
+    color: #fff3ec;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    text-align: center;
+    position: relative;
+    transition: top 0.12s ease, transform 0.12s ease;
+    box-shadow: none;
+    top: 0;
+}
+
+.tab.active {
+    background-color: rgb(173, 91, 91);
+    top: -2px;
+    font-size: 1.05em;
+    padding: 10px 30px;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.06);
+    transform: translateY(0);
+}
+
+.tab:hover {
+    transform: translateY(-2px);
+}
+
+.login-box {
+    background-color: #6a1e2d;
+    padding: 50px 40px 40px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 600px;
+    margin-top: -6px;
+    z-index: 2;
+    box-sizing: border-box;
+}
+
+.login-box label {
+    color: #fff3ec;
+    font-weight: bold;
+}
+
+.login-box input {
+    margin-bottom: 15px;
+}
+
+.login-box button {
+    background-color: #d48a85;
+    border: none;
+    font-weight: bold;
+}
+
+.login-box button:hover {
+    background-color: #b36a65;
+}
+
+.login-box h4 {
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #fff3ec;
+}
+
+.btn-home {
+    display: inline-block;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+
+.btn-home:hover {
+    cursor: pointer;
+}

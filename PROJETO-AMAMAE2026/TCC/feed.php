@@ -17,6 +17,8 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute(['usuario_id' => $usuario_id]);
 $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
+
+
 if (!$usuario) {
     echo "Usuário não encontrado.";
     exit;
@@ -53,7 +55,7 @@ if (!$usuario) {
 <body>
     <div class="navbar">
         <img src="image/Logo.png" alt="Logo do site" class="Logo">
-        <a href="usuario.php" class="perfil-link">
+        <a href="paginas/usuario.php" class="perfil-link">
             <img class="Usuario" src="<?= htmlspecialchars($usuario['foto_perfil'] ?? 'image/perfil.png') ?>"
                 alt="Foto do usuário" />
         </a>
@@ -61,23 +63,23 @@ if (!$usuario) {
     <div class="container">
         <div class="icones">
             <button class="button">
-                <a href="pesquisar.php">
+                <a href="paginas/pesquisar.php">
                     <img src="image/lupa.png" alt="icone pesquisar">
                 </a>
             </button>
             <button class="button">
-                <a href="notificacoes.php">
+                <a href="paginas/notificacoes.php">
                     <img src="image/notificacoes.png" alt="icone notificacoes">
                     <span id="badge-notificacoes" class="badge" style="display: none;">0</span>
                 </a>
             </button>
             <button class="button">
-                <a href="mensagens.php">
+                <a href="paginas/mensagens.php">
                     <img src="image/mensagem.png" alt="icone mensagem">
                 </a>
             </button>
             <button class="button">
-                <a href="configuracoes.php">
+                <a href="paginas/configuracoes.php">
                     <img src="image/configuracao.png" alt="icone configuracao">
                 </a>
             </button>
@@ -97,7 +99,7 @@ if (!$usuario) {
             <?php endif; ?>
             <strong>
                 <li class="logout"><strong>
-                        <a href="logout.php" class="link">
+                        <a href="actions/logins/logout.php" class="link">
                             <img src="image/sair.png" alt="Sair" class="icon">
                             Sair
                         </a>
@@ -110,18 +112,23 @@ if (!$usuario) {
     <div class="barra-esquerda"></div>
     <div class="barra-direita"></div>
 
-    <?php 
+    <?php include 'includes/formulario_Postagem.php'; ?>
+    <?php include 'includes/formulario_Ong.php'; ?>
+    <?php include 'includes/formulario_Doador.php'; ?>
+    <?php include 'includes/formulario_Mae.php'; ?>
 
-    if($usuario['tipo'] === 'ong') {
-        include 'formulario_Ong.php';
-    } else if($usuario['tipo'] === 'mae') {
-        include 'formulario_Mae.php';
-    } else {
-        include 'formulario_Doador.php'; 
-    }
-    ?>
 
-    <?php include 'formulario_Postagem.php'; ?>
+    <?php if ($usuario['tipo'] === 'mae'): ?>
+        <button class="btn btnSolicitacao" onclick="abrirFormulario('form-mae')">oi</button>
+    <?php endif; ?>
+
+    <?php if ($usuario['tipo'] === 'ong'): ?>
+        <button class="btn btnSolicitacao" onclick="abrirFormulario('form-ong')">oi</button>
+    <?php endif; ?>
+    <?php if ($usuario['tipo'] === 'doador'): ?>
+        <button class="btn btnSolicitacao" onclick="abrirFormulario('form-doador')">oi</button>
+    <?php endif; ?>
+
 
     <div class="feed-container">
         <aside class="filtro-lateral">
@@ -181,7 +188,7 @@ if (!$usuario) {
     <script src="js/feed_sidebarEnotificacoes.js"></script>
     <script src="js/carrossel.js"></script>
     <script>
-        window.addEventListener('DOMContentLoaded', function() {
+        window.addEventListener('DOMContentLoaded', function () {
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('abrir_postagem') === 'true') {
                 window.history.replaceState({}, document.title, window.location.pathname);

@@ -27,19 +27,19 @@
         <div class="container-selecao">
             <div class="card" style="width: 18rem;">
                 <div class="card-header">
-                    <a href="cadastro_mae.php" class="btn btnRosa">Sou uma Mamãe!</a>
+                    <a href="actions/cadastro_mae.php" class="btn btnTipoUser">Sou uma Mamãe!</a>
                 </div>
                 <img src="image/download.jpg" class="card-img-top" alt="imagem mamãe">
             </div>
             <div class="card" style="width: 18rem;">
                 <div class="card-header">
-                    <a href="cadastro_mae.php" class="btn btnRosa">Sou um Doador!</a>
+                    <a href="actions/cadastro_doador.php" class="btn btnTipoUser">Sou um Doador!</a>
                 </div>
                 <img src="image/download.jpg" class="card-img-top" alt="imagem doador">
             </div>
             <div class="card" style="width: 18rem;">
                 <div class="card-header">
-                    <a href="cadastro_mae.php" class="btn btnRosa">Sou uma ONG!</a>
+                    <a href="cadastro.php" class="btn btnTipoUser">Sou uma ONG!</a>
                 </div>
                 <img src="image/download.jpg" class="card-img-top" alt="imagem ong">
             </div>
