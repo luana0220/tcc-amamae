@@ -32,7 +32,7 @@ if (isset($_SESSION['usuario_logado'])) {
 
 <body>
     <div class="voltar">
-        <a href="home.html" class="btn-home" title="Voltar para home">
+        <a href="../../home.html" class="btn-home" title="Voltar para home">
             <img src="../../image/home.png" width="60" height="60" />
         </a>
     </div>

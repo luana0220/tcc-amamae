@@ -28,86 +28,87 @@ unset($_SESSION['dados_cadastro']);
 
 <body>
     <div class="voltar">
-        <a href="home.html" class="btn-home" title="Voltar para home">
-            <img src="../image/home.png" width="60" height="60">
-        </a>
-    </div>
-    <div class="containerCadastro">
-        <div class="avisoLogin">
-            <h4>Conecte-se conosco, Doador!</h4>
-            <p>Cadastre-se com seus dados e participe de nosso projeto.</p>
-            <small>Já possui uma conta cadastrada? <br>
-                <a href="logins/login_doador.php" class="btn btn-primary btnLogin">Faça o Login</a>
-            </small>
+        <div class="voltar">
+            <a href="../home.html" class="btn-home" title="Voltar para home">
+                <img src="../image/home.png" width="60" height="60">
+            </a>
         </div>
-        <div class="cadastro">
-            <div class="tabContainer">
-                <a href="cadastro_mae.php" title="Cadastro Mãe">
-                    <div class="tab">Mamãe</div>
-                </a>
-
-                <a href="cadastro_doador.php" title="Cadastro Doador">
-                    <div class="tab active">Doador</div>
-                </a>
-
-                <a href="../cadastro.php" title="Cadastro ONG">
-                    <div class="tab">ONG</div>
-                </a>
+        <div class="containerCadastro">
+            <div class="avisoLogin">
+                <h4>Conecte-se conosco, Doador!</h4>
+                <p>Cadastre-se com seus dados e participe de nosso projeto.</p>
+                <small>Já possui uma conta cadastrada? <br>
+                    <a href="logins/login_doador.php" class="btn btn-primary btnLogin">Faça o Login</a>
+                </small>
             </div>
+            <div class="cadastro">
+                <div class="tabContainer">
+                    <a href="cadastro_mae.php" title="Cadastro Mãe">
+                        <div class="tab">Mamãe</div>
+                    </a>
+
+                    <a href="cadastro_doador.php" title="Cadastro Doador">
+                        <div class="tab active">Doador</div>
+                    </a>
+
+                    <a href="../cadastro.php" title="Cadastro ONG">
+                        <div class="tab">ONG</div>
+                    </a>
+                </div>
 
 
-            <div class="cadastro-box">
-                <h4 class="text-center mb-4">Criar conta do Doador</h4>
+                <div class="cadastro-box">
+                    <h4 class="text-center mb-4">Criar conta do Doador</h4>
 
-               <?php if (!empty($erros)): ?>
-                    <div class="alert alert-danger">
-                        <ul>
-                            <?php foreach ($erros as $erro): ?>
-                                <li><?php echo htmlspecialchars($erro); ?></li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </div>
-                <?php endif; ?>
+                    <?php if (!empty($erros)): ?>
+                        <div class="alert alert-danger erros">
+                            <ul>
+                                <?php foreach ($erros as $erro): ?>
+                                    <li><?php echo htmlspecialchars($erro); ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    <?php endif; ?>
 
-                <form action="processarCadastro_CPF.php" method="POST">
-                    <input type="hidden" name="tipo" value="doador">
+                    <form action="processarCadastro_CPF.php" method="POST">
+                        <input type="hidden" name="tipo" value="doador">
 
-                    <div class="mb-3">
-                        <label for="cpf" class="form-label">CPF</label>
-                        <input type="text" placeholder="CPF" class="form-control" id="cpf" name="cpf"
-                            value="<?php echo htmlspecialchars($cpf); ?>" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" placeholder="Email" value="<?php echo htmlspecialchars($email); ?>"
-                            class="form-control" id="email" name="email" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="cidade" class="form-label">Cidade</label>
-                        <input type="cidade" placeholder="Cidade" value="<?php echo htmlspecialchars($cidade); ?>"
-                            class="form-control" id="cidade" name="cidade" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="estado" class="form-label">Estado</label>
-                        <input type="estado" placeholder="Estado" value="<?php echo htmlspecialchars($estado); ?>"
-                            class="form-control" id="estado" name="estado" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="senha" class="form-label">Senha</label>
-                        <input type="password" placeholder="Senha" class="form-control" id="senha" name="senha"
-                            required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="confirmar_senha">Confirme a senha:</label>
-                        <input type="password" placeholder="Confirme" class="form-control" id="confirmar_senha"
-                            name="confirmar_senha" required>
-                    </div>
-                    <button type="submit" class="btn w-100 text-white">CADASTRAR</button>
-                </form>
+                        <div class="mb-3">
+                            <label for="cpf" class="form-label">CPF</label>
+                            <input type="text" placeholder="CPF" class="form-control" id="cpf" name="cpf"
+                                value="<?php echo htmlspecialchars($cpf); ?>" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" placeholder="Email" value="<?php echo htmlspecialchars($email); ?>"
+                                class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cidade" class="form-label">Cidade</label>
+                            <input type="cidade" placeholder="Cidade" value="<?php echo htmlspecialchars($cidade); ?>"
+                                class="form-control" id="cidade" name="cidade" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="estado" class="form-label">Estado</label>
+                            <input type="estado" placeholder="Estado" value="<?php echo htmlspecialchars($estado); ?>"
+                                class="form-control" id="estado" name="estado" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="senha" class="form-label">Senha</label>
+                            <input type="password" placeholder="Senha" class="form-control" id="senha" name="senha"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmar_senha">Confirme a senha:</label>
+                            <input type="password" placeholder="Confirme" class="form-control" id="confirmar_senha"
+                                name="confirmar_senha" required>
+                        </div>
+                        <button type="submit" class="btn w-100 text-white">CADASTRAR</button>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
