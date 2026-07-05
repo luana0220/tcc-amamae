@@ -52,14 +52,7 @@ body {
     text-decoration: none;
 }
 
-.login-right {
-    flex: 2;
-    padding: 20px;
-    background-color: #fff3ec;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+
 
 .tabContainer {
     display: flex;
@@ -68,9 +61,10 @@ body {
     top: -25px;
     left: 40px;
     z-index: 10;
+    align-items: center;
 }
 
-.tabCcontainer a {
+.tabContainer a {
     text-decoration: none;
 }
 

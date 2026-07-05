@@ -27,16 +27,36 @@ $result = $query->fetchAll(PDO::FETCH_ASSOC);
 
 if (count($result) > 0) {
     foreach ($result as $row) {
-        echo '
-        <div class="profile-card" onclick="window.location.href=\'usuario.php?id=' . htmlspecialchars($row['id']) . '\'">
-            <img src="' . htmlspecialchars($row['foto_perfil']) . '" alt="Foto de perfil" class="profile-img">
-            <div class="profile-info">
-                <p class="profile-name">' . htmlspecialchars($row['nome']) . '</p>
-                <p class="profile-city">' . htmlspecialchars($row['cidade']) . '</p>
+        ?>
+        <div class="card mb-2 shadow-sm profile-card mt-3 border border-light" style="cursor:pointer"
+            onclick="window.location.href='paginas/usuario.php?id=<?= $row['id'] ?>'">
+
+            <div class="card-body d-flex align-items-center gap-3">
+
+                <img src="<?= htmlspecialchars($row['foto_perfil']) ?>" class="rounded-circle" width="50" height="50"
+                    alt="Foto de perfil">
+
+                <div class="flex-grow-1">
+                    <h6 class="mb-0">
+                        <?= htmlspecialchars($row['nome']) ?>
+                    </h6>
+
+                    <small class="text-muted">
+                        <?= htmlspecialchars($row['cidade']) ?>
+                    </small>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
             </div>
-        </div>';
+        </div>
+        <?php
     }
 } else {
-    echo "<p class='text-danger text-center mt-3'>Nenhum perfil próximo encontrado.</p>";
+    ?>
+    <div class="alert alert-warning text-center mt-3">
+        Nenhum resultado encontrado
+    </div>
+    <?php
 }
 ?>

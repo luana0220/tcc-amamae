@@ -1,6 +1,10 @@
 <?php
-session_start();
-
+if(session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require '../config/conexao.php';
+$paginaAtual = "configuracoes";
+require '../includes/headers/headerPagina.php';
 if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true) {
     header("Location: ../login.php");
     exit;
@@ -22,39 +26,6 @@ $email_usuario = $_SESSION['usuario_email'];
 </head>
 
 <body>
-        <div class="navbar">
-            <a href="../feed.php">
-            <img src="../image/Logo.png" alt="Logo do site" class="Logo">
-            </a>
-        </div>
-    <div class="barra-esquerda">
-        <ul class="menu-lista">
-            <li><strong>
-                    <a href="../feed.php">
-                        <img src="../image/homeWhite.png" style="color: white;" alt="Página Inicial" class="menu-icon">
-                        Página Inicial
-                    </a>
-            </li></strong>
-            <li><strong>
-                    <a href="explorar.php">
-                        <img src="../image/lupa.png" style="height: 30px; width: 30px;" alt="Explorar" class="menu-icon">
-                        Explorar
-                    </a>
-            </li></strong>
-            <li><strong>
-                    <a href="notificacoes.php">
-                        <img src="../image/notificacoes.png" alt="Notificações" class="menu-icon">
-                        Notificações
-                    </a>
-            </li></strong>
-            <li><strong>
-                    <a href="mensagens.php">
-                        <img src="image/mensagens.png" alt="Mensagens" class="menu-icon">
-                        Mensagens
-                    </a>
-            </li></strong>
-        </ul>
-    </div>
     <div class="conteudo">
         <div class="container">
             <h1>Configurações</h1>

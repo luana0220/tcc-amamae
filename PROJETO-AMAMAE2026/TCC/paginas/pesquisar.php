@@ -1,9 +1,22 @@
+<?php
+
+$paginaAtual = "pesquisar";
+require '../includes/headers/headerPagina.php';
+
+$tipos = [
+    'mae' => 'Mães',
+    'doador' => 'Doadores',
+    'ong' => 'ONGs'
+];
+?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search" />
     <title>Área de pesquisa</title>
@@ -13,58 +26,52 @@
 </head>
 
 <body>
-    <div class="navbar">
-        <a href="feed.php">
-            <img src="../image/Logo.png" alt="Logo do site" class="Logo">
-        </a>
-    </div>
-    <div class="barra-esquerda">
-        <ul class="menu-lista">
-            <li><strong>
-                    <a href="../feed.php">
-                        <img src="../image/homeWhite.png" style="color: white;" alt="Página Inicial" class="menu-icon">
-                        Página Inicial
-                    </a>
-            </li></strong>
-            <li><strong>
-                    <a href="explorar.php">
-                        <img src="../image/lupa.png" style="height: 30px; width: 30px;" alt="Explorar" class="menu-icon">
-                        Explorar
-                    </a>
-            </li></strong>
-            <li><strong>
-                    <a href="notificacoes.php">
-                        <img src="../image/notificacoes.png" alt="Notificações" class="menu-icon">
-                        Notificações
-                    </a>
-            </li></strong>
-            <li><strong>
-                    <a href="mensagens.php">
-                        <img src="../image/mensagens.png" alt="Mensagens" class="menu-icon">
-                        Mensagens
-                    </a>
-            </li></strong>
-        </ul>
-    </div>
-
     <div class="conteudo">
-            <div class="search">
-                <label for="">
-                    <span class="material-symbols-outlined">search</span>
-                </label>
-                <input type="text" id="searchInput" placeholder="Pesquisar...">
+        <div class="container mt-5" style="max-width: 600px;">
+            <div class="card shadow-sm p-4">
+                <div class="mb-3">
+                    <div class="search">
+                        <label for="">
+                            <span class="material-symbols-outlined">search</span>
+                        </label>
+                        <input type="text" id="searchInput" placeholder="Pesquisar...">
+                    </div>
+                </div>
+
+                <aside class="filtro">
+                    <h5>Filtros</h5>
+                    <div class="categoria-opcoes">
+                        <label class="filtro-option">
+                            <input type="radio" name="categoria" value="todos" checked
+                                onchange="filtrarPorCategoria(this.value)">
+                            <span>Todos</span>
+                        </label>
+                        <?php foreach ($tipos as $chave => $tipo): ?>
+
+                            <label class="filtro-option">
+                                <input type="radio" name="categoria" value="<?= $chave ?>"
+                                    onchange="filtrarPorCategoria(this.value)">
+                                <span><?= htmlspecialchars($tipo) ?></span>
+                            </label>
+                        <?php endforeach; ?>
+                    </div>
+                </aside>
+                <div id="searchresult"></div>
+                <br>
+                <hr>
+                <br>
+                <h6>Perfis próximos de você: </h6>
+                <div id="PerfisProximos"></div>
+            </div>
         </div>
     </div>
-
-
-    <div id="searchresult"></div>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
 
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
 
-            $("#searchInput").keyup(function() {
+            $("#searchInput").keyup(function () {
                 var input = $(this).val();
                 if (input != "") {
                     $.ajax({
@@ -73,7 +80,7 @@
                         data: {
                             input: input
                         },
-                        success: function(data) {
+                        success: function (data) {
                             $("#searchresult").html(data).show();
                         }
                     });
@@ -82,7 +89,7 @@
                 }
             });
 
-            /* $.ajax({
+            $.ajax({
                 url: "perfis_proximos.php",
                 method: "GET",
                 success: function (data) {
@@ -90,11 +97,11 @@
                 }
             });
             //Parte do CSS
-                /* <div class="lateral">
-        <h3>Perfis próximos de você: </h3>
-        <div id="PerfisProximos"></div>
-    </div>
-            */
+            // <div class="lateral">
+            //     <h3>Perfis próximos de você: </h3>
+            //     <div id="PerfisProximos"></div>
+            // </div>
+
         });
     </script>
 

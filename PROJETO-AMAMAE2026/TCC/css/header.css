@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+header {
+    background-color: #8b263e;
+    padding: 15px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#icon {
+    width: 90px;
+    height: 80px;
+    transition: transform 0.7s ease;
+    cursor: pointer;
+}
+
+#icon:hover {
+    transform: scale(1.2, 1.2);
+}
+
+.icones {
+    margin: 10px 5px;
+    background-color: #FCA9AA;
+    padding: 0;
+    border-radius: 20px;
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.perfil {
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+
+    background-color: palevioletred;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid wheat;
+}
+
+.Usuario {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid #8b263e;
+}
+
+.ladoEsquerdo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+.navHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.navlink {
+    color: #fff4eb;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    background-color: #732f3f;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+.navlink:hover {
+    color: #FCA9AA;
+}
+
+.botao {
+    border: none;
+    background-color: #FCA9AA;
+    border-radius: 50%;
+    margin: 5px;
+}
+.icone {
+    width: 50px;
+    height: 50px;
+}
+
+.ladoPesquisa {
+    margin-right: 50px;
+}

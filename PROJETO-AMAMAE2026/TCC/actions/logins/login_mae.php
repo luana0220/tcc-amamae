@@ -36,23 +36,34 @@ if (isset($_SESSION['usuario_logado'])) {
             <img src="../../image/home.png" width="60" height="60" />
         </a>
     </div>
-    <div class="login-container">
-        <div class="login-left">
-            <h2>Seja Bem-Vinda!</h2>
-            <p><br /><br />Faça Login em sua conta para continuar seu trajeto.<br /><br /><br /><br /></p>
-            <small>
-                Ainda não possui uma conta cadastrada? <br />
-                <a href="../cadastro_mae.php">Faça o Cadastro</a>
+    <div class="containerLogin">
+        <div class="avisoCadastro">
+            <h4>Seja Bem-Vinda!</h4>
+            <p>Faça Login em sua conta para continuar seu trajeto.</p>
+            <small>Ainda não possui uma conta cadastrada? <br>
+                <a href="../cadastro_doador.php" class="btn btn-primary btnCad">Faça se cadastro</a>
             </small>
         </div>
+       
+        <div class="login">
+             <div class="tabContainer">
+                <a href="login_mae.php" title="Login Mãe">
+                    <div class="tab active">Mamãe</div>
+                </a>
 
-        <div class="login-right">
-            
+                <a href="login_doador.php" title="Login Doador">
+                    <div class="tab">Doador</div>
+                </a>
+
+                <a href="../../login.php" title="Login ONG">
+                    <div class="tab">ONG</div>
+                </a>
+            </div>
             <div class="login-box">
                 <h4 class="text-center mb-4">Login da Mamãe</h4>
 
                 <?php if (!empty($erros_login)): ?>
-                    <div class="alert alert-danger">
+                    <div class="alert alert-danger erros">
                         <ul class="mb-0">
                             <?php foreach ($erros_login as $erro): ?>
                                 <li><?php echo htmlspecialchars($erro); ?></li>
@@ -86,5 +97,6 @@ if (isset($_SESSION['usuario_logado'])) {
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 
 </html>

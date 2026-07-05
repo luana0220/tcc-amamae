@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    max-width: 100%;
+    padding: 0;
+    margin-top: 216px;
+}
+
+.feed-container {
+    display: grid;
+    grid-template-columns: 0.4fr 1.5fr 0.5fr;
+    gap: 20px;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/*estilização dos posts*/
+#feed {
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 25px;
+    padding: 15px;
+}
+
+.imagem-post {
+    width: 100%;
+    height: 300px;
+    background: #f3f3f3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.imagem-post img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.filtro {
+    margin-top: 5px;
+    background-color: #732f3f;
+    color: white;
+    padding: 15px;
+    align-items: center;
+    border-radius: 25px;
+}
+
+.categoria-opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 15px;
+    margin: 0 auto;
+}
+
+.barraEsquerda {
+    width: 100%;
+    margin: 0 auto;
+    background-color: #fca9aa;
+    border-radius: 25px;
+    padding: 15px;
+}
+
+.meuBadge {
+    background-color: #f7dfe8;
+    color: #7d2148;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 500;
+
+}
+
+.infos {
+    flex: 1;
+    margin-left: 8px;
+    text-align: center;
+    gap: 5px;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+}
+
+.info-post {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tipo {
+    margin-left: auto;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card {
+    margin-bottom: 30px;
+}

@@ -60,7 +60,7 @@ if (isset($_SESSION['usuario_logado']) && $_SESSION['usuario_logado'] === true) 
                     <div class="tab active">Doador</div>
                 </a>
 
-                <a href="../login.php" title="Login ONG">
+                <a href="../../login.php" title="Login ONG">
                     <div class="tab">ONG</div>
                 </a>
             </div>

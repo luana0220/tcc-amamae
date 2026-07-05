@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amamãe</title>
     <link rel="icon" type="image/x-icon" href="image/heart.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css responsivo/home_responsivo.css">
 </head>
@@ -13,8 +14,22 @@
 <body>
 
     <header>
-        <img id="icon" src="image/iconn.png">
-        <h1>AMAMÃE: AJUDE QUEM PRECISA.</h1>
+        <div class="areaLogo">
+            <img id="icon" src="image/iconn.png">
+            <h1>AMAMÃE</h1>
+        </div>
+
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                    <div class="navbar-nav">
+                        <a class="nav-link" aria-current="page" href="#sobre">Sobre</a>
+                        <a class="nav-link" href="#comoAjudar">Como ajudar?</a>
+                        <a class="nav-link" href="#ongs">ONGs parceiras</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
 
         <div class="buttons">
             <a href="TipoDeUsuarioCadastro.php" class="button">Cadastre-se</a>
@@ -24,70 +39,25 @@
         </div>
     </header>
 
+
     <div class="main">
-        <div class="main2">
-            <div class="left">
-                <h1> Um pouco sobre este projeto</h1>
-                <h2>O Amamãe é um sistema web criado para apoiar mães solo e gestantes em situação de vulnerabilidade
-                    social,
-                    conectando doadores a ONGs que oferecem suporte a essas mulheres.
-                    <br><p>
-                        A plataforma busca facilitar o acesso a itens essenciais, como alimentos, fraldas, produtos de
-                        higiene e enxovais, garantindo que as doações cheguem com segurança e agilidade a quem realmente
-                        precisa.
-                        </p>
-                        <br> 
-                        Além de promover a solidariedade digital, o projeto também contribui para fortalecer as
-                        organizações
-                        sociais, que passam a contar com uma ferramenta prática para gerenciar demandas, acompanhar o
-                        histórico
-                        de
-                        doações e priorizar pedidos de acordo com a urgência.
-                        <br>
-                        Dessa forma, o Amamãe não apenas facilita o processo
-                        de doação, mas também promove inclusão social, visibilidade e oportunidades para mulheres que
-                        enfrentam
-                        grandes desafios diários.
-                </h2>
+        <section id="#sobre">
+            <div class="card mb-3 cardHome">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img src="..." class="img-fluid rounded-start" alt="...">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h5 class="card-title">Card title</h5>
+                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to
+                                additional content. This content is a little bit longer.jndjfnjdfnnnnnddddddddddddddddddddddddddddddddddddddddddddd</p>
+                            <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                        </div>
+                    </div>
+                </div>
             </div>
-
-            <div class="right">
-                <img src="image/right2.png">
-                <h1> TRANSFORME VIDAS.</h1>
-                <h2> Muitas mulheres no Brasil enfrentam a difícil tarefa de cuidar sozinhas de suas famílias, lidando
-                    com
-                    desafios como desemprego, altos custos de vida e falta de acesso a recursos básicos.
-                    <br>
-                    Com o Amamãe, você pode
-                    fazer a diferença, doando diretamente para ONGs que atuam na linha de frente, oferecendo suporte
-                    material.
-                    <br> <br>
-                    Sua contribuição — seja com alimentos, roupas, produtos de higiene ou outros itens — ajuda a
-                    proporcionar
-                    dignidade, acolhimento e esperança para mães e crianças em momentos de maior necessidade. Pequenos
-                    gestos
-                    podem transformar vidas.
-                    <br> <br>
-                    Quer fazer a diferença na vida de mães e crianças? <br>
-                    É fácil: basta fazer o
-                    <a href="TipoDeUsuarioCadastro.php" class="link-acao"> cadastro </a>
-                    ou fazer o
-                    <a href="TipoDeUsuarioLogin.php" class="link-acao"> login </a>
-                    na plataforma e escolher como quer ajudar.
-                    <br> <br>
-                    Sua doação pode transformar realidades e levar esperança para quem mais precisa.
-
-                </h2>
-            </div>
-        </div>
-
-        <div class="final">
-            <footer>
-                <p>&copy; 2025 Amamãe. Todos os direitos reservados.
-                    <br>Desenvolvido com amor para apoiar mães solo e grávidas em situação de vulnerabilidade social.
-                </p>
-            </footer>
-        </div>
+        </section>
     </div>
 </body>
 

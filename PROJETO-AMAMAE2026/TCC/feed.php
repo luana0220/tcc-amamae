@@ -1,6 +1,8 @@
 <?php
 session_start();
-require 'config/conexao.php';
+
+$paginaAtual = "feed";
+require 'includes/headers/headerFeed.php';
 
 if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true) {
     header('Location: login.php');
@@ -9,7 +11,7 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 
 $usuario_id = $_SESSION['usuario_id'];
 
-$sql = "SELECT u.email, u.tipo, p.nome, p.telefone, p.cidade, p.estado, p.foto_perfil, p.descricao
+$sql = "SELECT u.email, u.tipo, p.nome, p.telefone, p.cidade, p.estado, p.foto_perfil, p.descricao, p.latitude, p.longitude
         FROM usuarios u
         LEFT JOIN perfis p ON u.id = p.usuario_id
         WHERE u.id = :usuario_id";
@@ -17,7 +19,34 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute(['usuario_id' => $usuario_id]);
 $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
+//consulta que calcula a distância do usuário e do post, e ordena da menor para a maior
+$sqlPosts = "SELECT
+    post.*,
+    p.nome,
+    imagem.caminho_imagem,
+    (
+        6371 * ACOS(
+            COS(RADIANS(?))
+            * COS(RADIANS(post.latitude))
+            * COS(RADIANS(post.longitude) - RADIANS(?))
+            + SIN(RADIANS(?))
+            * SIN(RADIANS(post.latitude))
+        )
+    ) AS distancia
+FROM posts post
+LEFT JOIN perfis p
+    ON post.usuario_id = p.id
+LEFT JOIN postagem_imagens imagem
+    ON post.id = imagem.postagem_id
+ORDER BY distancia ASC;";
 
+
+$stmtPosts = $pdo->prepare($sqlPosts);
+$stmtPosts->execute([$usuario['latitude'], $usuario['longitude'], $usuario['latitude']]);
+$posts = $stmtPosts->fetchAll(PDO::FETCH_ASSOC);
+
+$sqlCat = "SELECT * FROM categorias_doacoes";
+$categorias = $pdo->query($sqlCat)->fetchAll(PDO::FETCH_ASSOC);
 
 if (!$usuario) {
     echo "Usuário não encontrado.";
@@ -29,16 +58,16 @@ if (!$usuario) {
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amamae - Feed</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/feed.css">
     <link rel="stylesheet" href="css/novaPostagem.css">
     <link rel="stylesheet" href="css responsivo/feed_responsivo.css">
     <link rel="stylesheet" href="css/formularios_Doacao.css">
     <link rel="stylesheet" href="css/postagens.css">
     <link rel="stylesheet" href="css/postagens_carrossel.css">
-    <link rel="icon" type="image/x-icon" href="image/heart.png">
+
+
     <script src="js/preferencias.js"></script>
     <?php
     if (isset($_GET['status'])) {
@@ -51,44 +80,15 @@ if (!$usuario) {
     }
     ?>
 </head>
+<script>
+    const posts = <?= json_encode($posts) ?>;
+</script>
 
 <body>
-    <div class="navbar">
-        <img src="image/Logo.png" alt="Logo do site" class="Logo">
-        <a href="paginas/usuario.php" class="perfil-link">
-            <img class="Usuario" src="<?= htmlspecialchars($usuario['foto_perfil'] ?? 'image/perfil.png') ?>"
-                alt="Foto do usuário" />
-        </a>
-    </div>
     <div class="container">
-        <div class="icones">
-            <button class="button">
-                <a href="paginas/pesquisar.php">
-                    <img src="image/lupa.png" alt="icone pesquisar">
-                </a>
-            </button>
-            <button class="button">
-                <a href="paginas/notificacoes.php">
-                    <img src="image/notificacoes.png" alt="icone notificacoes">
-                    <span id="badge-notificacoes" class="badge" style="display: none;">0</span>
-                </a>
-            </button>
-            <button class="button">
-                <a href="paginas/mensagens.php">
-                    <img src="image/mensagem.png" alt="icone mensagem">
-                </a>
-            </button>
-            <button class="button">
-                <a href="paginas/configuracoes.php">
-                    <img src="image/configuracao.png" alt="icone configuracao">
-                </a>
-            </button>
-            <button class="button" id="btn-mais">
-                <img src="image/mais.png" alt="icone mais" class="mais">
-            </button>
-        </div>
-    </div>
-    <div class="sidebar" id="sidebar">
+
+
+        <!--<div class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <h3>Mais Opções</h3>
             <button class="sidebar-close" id="sidebar-close">&times;</button>
@@ -107,18 +107,17 @@ if (!$usuario) {
             </strong>
         </ul>
 
-    </div>
-
-    <div class="barra-esquerda"></div>
-    <div class="barra-direita"></div>
-
-    <?php include 'includes/formulario_Postagem.php'; ?>
-    <?php include 'includes/formulario_Ong.php'; ?>
-    <?php include 'includes/formulario_Doador.php'; ?>
-    <?php include 'includes/formulario_Mae.php'; ?>
+    </div>-->
 
 
-    <?php if ($usuario['tipo'] === 'mae'): ?>
+
+        <?php //include 'includes/formulario_Postagem.php'; ?>
+        <?php //include 'includes/formulario_Ong.php'; ?>
+        <?php //include 'includes/formulario_Doador.php'; ?>
+        <?php //include 'includes/formulario_Mae.php'; ?>
+
+
+        <!-- <?php if ($usuario['tipo'] === 'mae'): ?>
         <button class="btn btnSolicitacao" onclick="abrirFormulario('form-mae')">oi</button>
     <?php endif; ?>
 
@@ -127,75 +126,76 @@ if (!$usuario) {
     <?php endif; ?>
     <?php if ($usuario['tipo'] === 'doador'): ?>
         <button class="btn btnSolicitacao" onclick="abrirFormulario('form-doador')">oi</button>
-    <?php endif; ?>
+    <?php endif; ?>-->
 
 
-    <div class="feed-container">
-        <aside class="filtro-lateral">
-            <h3>Filtrar por Categoria</h3>
-            <div class="categoria-opcoes">
-                <label class="filtro-option">
-                    <input type="radio" name="categoria" value="todas" checked
-                        onchange="filtrarPorCategoria(this.value)">
-                    <span>Todas as Categorias</span>
-                </label>
-                <label class="filtro-option">
-                    <input type="radio" name="categoria" value="alimentos" onchange="filtrarPorCategoria(this.value)">
-                    <span>Alimentos</span>
-                </label>
-                <label class="filtro-option">
-                    <input type="radio" name="categoria" value="roupas" onchange="filtrarPorCategoria(this.value)">
-                    <span>Roupas</span>
-                </label>
-                <label class="filtro-option">
-                    <input type="radio" name="categoria" value="brinquedos" onchange="filtrarPorCategoria(this.value)">
-                    <span>Brinquedos</span>
-                </label>
-                <label class="filtro-option">
-                    <input type="radio" name="categoria" value="higiene" onchange="filtrarPorCategoria(this.value)">
-                    <span>Itens de Higiene</span>
-                </label>
-                <label class="filtro-option">
-                    <input type="radio" name="categoria" value="eletronicos" onchange="filtrarPorCategoria(this.value)">
-                    <span>Eletrônicos</span>
-                </label>
-                <label class="filtro-option">
-                    <input type="radio" name="categoria" value="moveis" onchange="filtrarPorCategoria(this.value)">
-                    <span>Móveis</span>
-                </label>
-                <label class="filtro-option">
-                    <input type="radio" name="categoria" value="utensilios" onchange="filtrarPorCategoria(this.value)">
-                    <span>Utensílios Domésticos</span>
-                </label>
-                <label class="filtro-option">
-                    <input type="radio" name="categoria" value="outros" onchange="filtrarPorCategoria(this.value)">
-                    <span>Outros</span>
-                </label>
+        <div class="feed-container">
+            <div class="barra-esquerda">
+                <aside class="filtro">
+                    <h3>Filtrar por Categoria</h3>
+                    <div class="categoria-opcoes">
+                        <label class="filtro-option">
+                            <input type="radio" name="categoria" value="todas" checked
+                                onchange="filtrarPorCategoria(this.value)">
+                            <span>Todas as Categorias</span>
+                        </label>
+                        <?php foreach ($categorias as $categoria): ?>
+
+                            <label class="filtro-option">
+                                <input type="radio" name="categoria" value="<?= $categoria['id'] ?>"
+                                    onchange="filtrarPorCategoria(this.value)">
+                                <span><?= htmlspecialchars($categoria['nome']) ?></span>
+                            </label>
+
+                        <?php endforeach; ?>
+                    </div>
+                </aside>
+
             </div>
-        </aside>
+            <main id="feed">
+            </main>
+            <div class="barra-direita">
+                <div id="perfisProximos">
+                    <h3>Perfis próximos</h3>
+                </div>
+            </div>
 
-        <main id="feed"></main>
+
+
+        </div>
+        <div id="sentinela"></div>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script>
+            $.ajax({
+                url: "paginas/perfis_proximos.php",
+                method: "GET",
+                success: function (data) {
+                    $("#perfisProximos").html(data);
+                }
+            });
+        </script>
+        <script>
+            const usuarioLogadoId = <?= json_encode($usuario_id) ?>;
+            const usuarioTipo = <?= json_encode($usuario['tipo']) ?>;
+        </script>
+
+        <script src="js/feed.js"></script>
+        <script src="js/feed_interacoes.js"></script>
+        <script src="js/feed_sidebarEnotificacoes.js"></script>
+        <script src="js/carrossel.js"></script>
+        <script>
+            window.addEventListener("DOMContentLoaded", () => {
+                gerarPosts(posts);
+            });
+            window.addEventListener('DOMContentLoaded', function () {
+                const urlParams = new URLSearchParams(window.location.search);
+                if (urlParams.get('abrir_postagem') === 'true') {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                    openNovaPostagem();
+                }
+            });
+        </script>
     </div>
-    <div id="sentinela"></div>
-
-    <script>
-        const usuarioLogadoId = <?= json_encode($usuario_id) ?>;
-        const usuarioTipo = <?= json_encode($usuario['tipo']) ?>;
-    </script>
-
-    <script src="js/feed.js"></script>
-    <script src="js/feed_interacoes.js"></script>
-    <script src="js/feed_sidebarEnotificacoes.js"></script>
-    <script src="js/carrossel.js"></script>
-    <script>
-        window.addEventListener('DOMContentLoaded', function () {
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('abrir_postagem') === 'true') {
-                window.history.replaceState({}, document.title, window.location.pathname);
-                openNovaPostagem();
-            }
-        });
-    </script>
 </body>
 
 </html>
