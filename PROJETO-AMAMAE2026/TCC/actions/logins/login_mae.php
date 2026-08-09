@@ -89,8 +89,10 @@ if (isset($_SESSION['usuario_logado'])) {
                         <input type="password" placeholder="Senha" class="form-control" id="senha" name="senha"
                             required />
                     </div>
+                    <input name="tipo" type="hidden" value="mae">
                     <button type="submit" class="btn w-100 text-white">ENTRAR</button>
                 </form>
+                <a href="../recuperarSenha.php">Esqueci minha senha</a>
             </div>
         </div>
     </div>

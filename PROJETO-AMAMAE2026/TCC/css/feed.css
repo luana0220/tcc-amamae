@@ -1,10 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-body {
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* body {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
-}
+} */
 
 .container {
     max-width: 100%;
@@ -108,4 +114,21 @@ body {
 
 .card {
     margin-bottom: 30px;
+}
+
+.sidebar {
+    position: fixed;
+    top: 216px;
+    right: 5px;
+    width: 300px;
+    height: calc(100vh - 216px);
+    background-color: #8b263e;
+    transition: transform 0.3s ease;
+    border-radius: 25px;
+}
+
+
+.sidebar.escondida {
+    transform: translateX(100%);
+    left: -1000px;
 }

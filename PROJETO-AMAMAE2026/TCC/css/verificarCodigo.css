@@ -1,0 +1,199 @@
+/* body {
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+h2 {
+    background: #8b424d;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+p {
+    font-weight: 550;
+    justify-content: center;
+    align-items: center;
+}
+
+.codigo-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    padding-bottom: 10px;
+}
+
+.codigo-input {
+    width: 50px;
+    height: 55px;
+
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+} */
+
+body {
+    background: #f4f4f4;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container-verificacao {
+    width: 100%;
+    max-width: 520px;
+    padding: 20px;
+}
+
+.card-verificacao {
+
+    background: #fff;
+
+    border-radius: 16px;
+
+    padding: 35px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+
+}
+
+.cabecalho {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+.cabecalho h2 {
+
+    color: #8b424d;
+
+    margin-bottom: 15px;
+
+}
+
+.descricao {
+
+    color: #666;
+
+    margin-bottom: 5px;
+
+}
+
+.email {
+
+    font-weight: bold;
+
+    color: #8b424d;
+
+    font-size: 18px;
+
+}
+
+.temporizador {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    color: #777;
+
+}
+
+.codigo-container {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+}
+
+.codigo-input {
+
+    width: 55px;
+
+    height: 60px;
+
+    border: 2px solid #ddd;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    font-size: 26px;
+
+    font-weight: bold;
+
+}
+
+.codigo-input:focus {
+
+    border-color: #8b424d;
+
+    outline: none;
+
+}
+
+.tentativas {
+
+    text-align: center;
+
+    margin-top: 15px;
+
+    color: #555;
+
+}
+
+.acoes {
+
+    margin-top: 30px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    align-items: center;
+
+}
+
+.acoes a {
+
+    text-decoration: none;
+
+    color: #8b424d;
+
+    font-weight: 600;
+
+}
+
+.acoes a:hover {
+
+    text-decoration: underline;
+
+}

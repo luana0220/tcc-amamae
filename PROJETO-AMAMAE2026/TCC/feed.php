@@ -88,28 +88,6 @@ if (!$usuario) {
     <div class="container">
 
 
-        <!--<div class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <h3>Mais Opções</h3>
-            <button class="sidebar-close" id="sidebar-close">&times;</button>
-        </div>
-        <ul class="sidebar-menu">
-            <?php if ($usuario['tipo'] !== 'mae'): ?>
-                <li><button class="novaPostagem-btn" onclick="openNovaPostagem()">Nova Postagem de Doação</button></li>
-            <?php endif; ?>
-            <strong>
-                <li class="logout"><strong>
-                        <a href="actions/logins/logout.php" class="link">
-                            <img src="image/sair.png" alt="Sair" class="icon">
-                            Sair
-                        </a>
-                </li>
-            </strong>
-        </ul>
-
-    </div>-->
-
-
 
         <?php //include 'includes/formulario_Postagem.php'; ?>
         <?php //include 'includes/formulario_Ong.php'; ?>
@@ -160,7 +138,26 @@ if (!$usuario) {
                 </div>
             </div>
 
-
+            <div class="sidebar escondida" id="sidebar">
+                <div class="sidebar-header">
+                    <h3>Mais Opções</h3>
+                    <button class="sidebar-close" id="sidebar-close">&times;</button>
+                </div>
+                <ul class="sidebar-menu">
+                    <?php if ($usuario['tipo'] !== 'mae'): ?>
+                        <li><button class="novaPostagem-btn" onclick="openNovaPostagem()">Nova Postagem de Doação</button>
+                        </li>
+                    <?php endif; ?>
+                    <strong>
+                        <li class="logout"><strong>
+                                <a href="actions/logins/logout.php" class="link">
+                                    <img src="image/sair.png" alt="Sair" class="icon">
+                                    Sair
+                                </a>
+                        </li>
+                    </strong>
+                </ul>
+            </div>
 
         </div>
         <div id="sentinela"></div>

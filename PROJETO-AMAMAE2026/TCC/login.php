@@ -91,6 +91,7 @@ if (isset($_SESSION['usuario_logado'])) {
                     </div>
                     <button type="submit" class="btn w-100 text-white">ENTRAR</button>
                 </form>
+                <a href="recuperarSenha.php">Esqueci minha senha</a>
             </div>
         </div>
     </div>

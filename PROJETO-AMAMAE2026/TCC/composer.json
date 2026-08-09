@@ -1,0 +1,10 @@
+{
+    "name": "amamae/tcc",
+    "description": "Plataforma web AMAMAE para apoio a mães em situação de vulnerabilidade social",
+    "type": "project",
+    "require": {
+        "php": "^8.0",
+        "phpmailer/phpmailer": "^7.0",
+        "vlucas/phpdotenv": "^5.6"
+    }
+}

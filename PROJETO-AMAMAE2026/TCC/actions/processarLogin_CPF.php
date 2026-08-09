@@ -3,9 +3,10 @@ session_start();
 require_once '../config/conexao.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $cpf = preg_replace('/\D/', '', $_POST['cpf']);
-    $senha = $_POST['senha'];
+    $cpf = preg_replace('/\D/', '', $_POST['cpf']); //remove qualquer caracter que não seja número
+    $senha = $_POST['senha']; 
     $erros = [];
+    $tipoUsuario = $_POST['tipo'] ?? "";
 
     if (empty($cpf) || empty($senha)) {
         $erros[] = "Todos os campos são obrigatórios.";
@@ -15,13 +16,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($erros)) {
         try {
-            $sql = "SELECT id, email, cpf, senha, tipo FROM usuarios WHERE cpf = :cpf AND (tipo = 'doador' OR tipo = 'mae')";
+            $sql = "SELECT id, email, cpf, senha, tipo FROM usuarios WHERE cpf = :cpf AND tipo = :tipo";
             $stmt = $pdo->prepare($sql);
-            $stmt->execute(['cpf' => $cpf]);
+            $stmt->execute(['cpf' => $cpf, 'tipo' => $tipoUsuario]);
             $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
             if ($usuario && password_verify($senha, $usuario['senha'])) {
-                session_regenerate_id(true);
+                session_regenerate_id(true); //regenera o id para evitar ataques
                 $_SESSION['usuario_logado'] = true;
                 $_SESSION['usuario_id'] = $usuario['id'];
                 $_SESSION['usuario_email'] = $usuario['email'];
@@ -41,12 +42,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erros[] = "Erro ao acessar o banco: " . $e->getMessage();
         }
     }
-    
+
     if (!empty($erros)) {
         $_SESSION['erros_login'] = $erros;
         $_SESSION['cpf_login'] = $cpf;
-        header("Location: logins/login_doador.php");
-        exit;
+
+        if ($tipoUsuario === 'doador') {
+            header("Location: logins/login_doador.php");
+            exit;
+        } else if($tipoUsuario === 'mae') {
+             header("Location: logins/login_mae.php");
+            exit;
+        } else {
+             header("Location: ../login.php");
+            exit;
+        }
+
     }
 } else {
     header("Location: logins/login_doador.php");

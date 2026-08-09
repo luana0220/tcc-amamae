@@ -1,14 +1,10 @@
 <?php
 
-try {
-    $pdo = new PDO(
-        "mysql:host=localhost;port=3306;dbname=sistema_doacoes;charset=utf8",
-        "root",
-        ""
-    );
+require_once __DIR__ . '/vendor/autoload.php';
 
-    echo "Conectado com sucesso!";
+use Dotenv\Dotenv;
 
-} catch (PDOException $e) {
-    echo $e->getMessage();
-}
+$dotenv = Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+
+echo $_ENV['DB_NAME']; ?>

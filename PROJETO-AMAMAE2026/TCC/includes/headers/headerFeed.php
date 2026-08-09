@@ -2,6 +2,8 @@
 if(session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+
+require_once __DIR__ . '/../../config/conexao.php';
 $usuario_id = $_SESSION['usuario_id'];
 
 $sql = "SELECT u.email, u.tipo, p.nome, p.telefone, p.cidade, p.estado, p.foto_perfil, p.descricao, p.latitude, p.longitude

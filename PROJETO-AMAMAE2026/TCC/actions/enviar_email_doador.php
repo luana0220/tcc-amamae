@@ -2,24 +2,26 @@
 session_start();
 require_once '../config/conexao.php';
 
-require_once '../PHPMailer/src/PHPMailer.php';
-require_once '../PHPMailer/src/SMTP.php';
-require_once '../PHPMailer/src/Exception.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
+use Dotenv\Dotenv;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
+
+$dotenv = Dotenv::createImmutable(__DIR__ . '/..');
+$dotenv->load();
 
 if (!isset($_SESSION['usuario_id'])) {
     echo "<p style='color:red; text-align:center;'>Usuário não logado.</p>";
     exit;
 }
 
-$post_id   = $_POST['post_id'] ?? null;
-$item      = $_POST['item'] ?? '';
+$post_id = $_POST['post_id'] ?? null;
+$item = $_POST['item'] ?? '';
 $quantidade = $_POST['quantidade'] ?? '';
-$resposta  = $_POST['resposta'] ?? '';
-$mensagem  = $_POST['mensagem'] ?? '';
+$resposta = $_POST['resposta'] ?? '';
+$mensagem = $_POST['mensagem'] ?? '';
 $data_envio = date('d/m/Y');
 $hora_envio = date('H:i:s');
 
@@ -104,25 +106,26 @@ $mail = new PHPMailer(true);
 
 try {
     $mail->isSMTP();
-    $mail->Host = 'smtp.gmail.com';
+    $mail->Host = $_ENV['MAIL_HOST'];
     $mail->SMTPAuth = true;
-    $mail->Username = 'amamaeeoficial@gmail.com';
-    $mail->Password = 'tkhm eplg zkrl djgn';
+    $mail->Username = $_ENV['MAIL_USERNAME'];
+    $mail->Password = $_ENV['MAIL_PASSWORD'];
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-    $mail->Port = 587;
-    $mail->CharSet = 'UTF-8';
-    $mail->Encoding = 'base64';
-    $mail->setFrom('amamaeeoficial@gmail.com', 'Sistema Amamae');
-    $mail->addAddress($post['email'], $post['autor_nome']); 
+    $mail->Port = (int) $_ENV['MAIL_PORT'];
+    $mail->setFrom(
+        $_ENV['MAIL_FROM_ADDRESS'],
+        $_ENV['MAIL_FROM_NAME']
+    );
+    $mail->addAddress($post['email'], $post['autor_nome']);
     $mail->isHTML(true);
     $mail->Subject = 'Nova solicitação de doação - Amamae';
     $mail->Body = $corpo;
-    
+
     $mail->send();
-    
+
     header("Location: ../feed.php?status=success");
     exit;
-    
+
 } catch (Exception $e) {
     header("Location: ../feed.php?status=error&message=" . urlencode($e->getMessage()));
     exit;

@@ -1,0 +1,32 @@
+# Variáveis de ambiente
+
+.env
+.env.*
+!.env.example
+
+# Dependências instaladas pelo Composer
+
+/vendor/
+
+# Uploads
+
+/uploads/
+
+# Logs
+
+*.log
+
+# Arquivos temporários
+
+*.tmp
+*.temp
+
+# Configurações de IDE
+
+.vscode/
+.idea/
+
+# Arquivos do sistema operacional
+
+.DS_Store
+Thumbs.db
