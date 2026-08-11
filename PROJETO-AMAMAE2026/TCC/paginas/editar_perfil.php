@@ -1,11 +1,11 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once '../config/conexao.php';
 
-if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true) {
-    header('Location: ../login.php');
-    exit;
-}
+require_once '../includes/autenticarUsuario.php';
+exigirLogin();// qualquer usuário logado
 
 $usuario_id = $_SESSION['usuario_id'];
 
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $sql = "UPDATE perfis SET nome = :nome, telefone = :telefone, cidade = :cidade, estado = :estado, descricao = :descricao WHERE usuario_id = :usuario_id";
     } else {
         $sql = "INSERT INTO perfis (usuario_id, nome, telefone, cidade, estado, email, descricao) VALUES (:usuario_id, :nome, :telefone, :cidade, :estado, :descricao)";
-    } 
+    }
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
@@ -47,15 +47,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
     //Para atualizar a tabela usuarios também
-        $sql_usuario = "UPDATE usuarios SET cidade = :cidade, estado = :estado, email = :email WHERE id = :usuario_id";
-        $stmt_usuario = $pdo->prepare($sql_usuario);
-        $stmt_usuario->execute([
-            'cidade' => $cidade,
-            'estado' => $estado,
-            'email' => $email,
-            'usuario_id' => $usuario_id
-        ]);
-    
+    $sql_usuario = "UPDATE usuarios SET cidade = :cidade, estado = :estado, email = :email WHERE id = :usuario_id";
+    $stmt_usuario = $pdo->prepare($sql_usuario);
+    $stmt_usuario->execute([
+        'cidade' => $cidade,
+        'estado' => $estado,
+        'email' => $email,
+        'usuario_id' => $usuario_id
+    ]);
+
 
 
     $_SESSION['sucesso'] = "Perfil atualizado com sucesso!";

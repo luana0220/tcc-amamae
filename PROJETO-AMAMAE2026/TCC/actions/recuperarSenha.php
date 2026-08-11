@@ -5,22 +5,6 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$digitos = $_POST['codigo'] ?? [];
-
-if (!empty($digitos)) {
-    $codigoDigitado = implode('', $digitos);
-    $codigoCorreto = $_SESSION['codigo_recuperacao'] ?? '';
-
-    if ($codigoDigitado === $codigoCorreto) {
-        header('Location: redefinirSenha.php');
-        $_SESSION['codigo_verificado'] = true;
-    } else {
-         $_SESSION['codigo_verificado'] = false;
-        echo "Código inválido!";
-    }
-}
-
-
 ?>
 
 <!DOCTYPE html>
@@ -48,18 +32,6 @@ if (!empty($digitos)) {
                 <button type="submit" class="btn btn-success">Enviar código</button>
             </form>
             <br><br>
-            <!-- <h3>Insira o código enviado</h3>
-            <form id="formularioCod" method="POST">
-                <div class="codigo-container">
-                    <input type="text" maxlength="1" class="codigo-input" name="codigo[]" inputmode="numeric" required>
-                    <input type="text" maxlength="1" class="codigo-input" name="codigo[]" inputmode="numeric" required>
-                    <input type="text" maxlength="1" class="codigo-input" name="codigo[]" inputmode="numeric" required>
-                    <input type="text" maxlength="1" class="codigo-input" name="codigo[]" inputmode="numeric" required>
-                    <input type="text" maxlength="1" class="codigo-input" name="codigo[]" inputmode="numeric" required>
-                    <input type="text" maxlength="1" class="codigo-input" name="codigo[]" inputmode="numeric" required>
-                </div>
-                <button type="submit" class="btn btn-primary mt-3">Verificar código</button>
-            </form> -->
         </div>
     </div>
 </body>

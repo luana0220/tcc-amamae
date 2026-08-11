@@ -14,51 +14,159 @@
 <body>
 
     <header>
-        <div class="areaLogo">
-            <img id="icon" src="image/iconn.png">
-            <h1>AMAMÃE</h1>
+        <div class="logo">
+            <div class="logo-simbolo">A</div>
+            <div class="logo-texto">Amamãe</div>
         </div>
-
-        <nav class="navbar navbar-expand-lg">
-            <div class="container-fluid">
-                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                    <div class="navbar-nav">
-                        <a class="nav-link" aria-current="page" href="#sobre">Sobre</a>
-                        <a class="nav-link" href="#comoAjudar">Como ajudar?</a>
-                        <a class="nav-link" href="#ongs">ONGs parceiras</a>
-                    </div>
-                </div>
-            </div>
+        <nav>
+            <a href="#sobre">Sobre</a>
+            <a href="#como-ajudar">Como funciona</a>
+            <a href="#ongs">ONGs parceiras</a>
         </nav>
-
-        <div class="buttons">
-            <a href="TipoDeUsuarioCadastro.php" class="button">Cadastre-se</a>
-            <a href="TipoDeUsuarioLogin.php" class="button">Entre</a>
-            <a href="suporte.php" class="button">Ajuda</a>
-            <a href="sobre_nos.html" class="button">Sobre Nós</a>
+        <div class="header-acoes">
+            <a href="TipoDeUsuarioLogin.php" class="btn btn-ghost">Entrar</a>
+            <a href="TipoDeUsuarioCadastro.php" class="btn btn-primary">Cadastre-se</a>
         </div>
     </header>
 
+    <section class="hero" id="sobre">
+        <div>
+            <div class="textopequeno-destaque">Rede de apoio à maternidade</div>
+            <h1>Cada doação passa por <em>mãos de confiança</em> antes de chegar a quem precisa.</h1>
+            <p class="introducao">O Amamãe conecta mães em situação de vulnerabilidade a doadores, sempre com uma ONG
+                parceira
+                mediando o processo — para que ajudar seja simples, seguro e transparente.</p>
+            <div class="hero-acoesPrincipais">
+                <a href="actions/cadastro_doador.php" class="btn btn-primary btn-lg">Quero doar</a>
+                <a href="cadastro.php" class="btn btn-ghost btn-lg">Sou uma ONG</a>
+            </div>
+            <div class="linha-confiabilidade">
+                <div class="cofiabilidade-item"><strong>+120</strong><span> famílias apoiadas</span></div>
+                <div class="cofiabilidade-item"><strong>+40</strong><span> ONGs parceiras</span></div>
+                <div class="cofiabilidade-item"><strong>100%</strong><span> doações mediadas</span></div>
+            </div>
+        </div>
 
-    <div class="main">
-        <section id="#sobre">
-            <div class="card mb-3 cardHome">
-                <div class="row g-0">
-                    <div class="col-md-4">
-                        <img src="..." class="img-fluid rounded-start" alt="...">
-                    </div>
-                    <div class="col-md-8">
-                        <div class="card-body">
-                            <h5 class="card-title">Card title</h5>
-                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to
-                                additional content. This content is a little bit longer.jndjfnjdfnnnnnddddddddddddddddddddddddddddddddddddddddddddd</p>
-                            <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+
+        <div class="hero-visual">
+
+            <svg class="linhaConexao" viewBox="0 0 400 520" fill="none">
+                <path d="M 90 95 C 180 160, 140 230, 200 260" stroke="#D8B7B0" stroke-width="2" stroke-dasharray="1 9"
+                    stroke-linecap="round" />
+
+                <path d="M 200 300 C 160 340, 100 360, 100 400" stroke="#D8B7B0" stroke-width="2" stroke-dasharray="1 9"
+                    stroke-linecap="round" />
+            </svg>
+
+
+            <div class="no no-mae">
+                <div class="no-label">A mãe</div>
+                <div class="no-title">Encontra o que precisa</div>
+            </div>
+
+
+            <div class="no no-ong">
+                <div class="no-label">A ONG</div>
+                <div class="no-title">Oferece ou solicita doações</div>
+            </div>
+
+
+            <div class="no no-doador">
+                <div class="no-label">O doador</div>
+                <div class="no-title">Oferece e ajuda postando e ofertando doações</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="como-funciona" id="como-funciona">
+        <div class="section-titulo">
+            <div class="textopequeno-destaque">Como funciona</div>
+            <h2>Três passos, uma ponte de confiança.</h2>
+        </div>
+      
+        <div class="passos">
+
+            <div class="passo">
+                <div class="numero mono">01</div>
+
+                <h3>ONGs e doadores publicam</h3>
+
+                <p>
+                    ONGs podem publicar itens disponíveis para doação ou
+                    solicitar aquilo de que precisam. Doadores também podem
+                    publicar doações que desejam oferecer.
+                </p>
+            </div>
+
+
+            <div class="passo">
+                <div class="numero mono">02</div>
+
+                <h3>Encontre o que precisa</h3>
+
+                <p>
+                    Mães podem visualizar as publicações das ONGs e encontrar
+                    doações disponíveis. Doadores podem visualizar solicitações
+                    feitas por ONGs e escolher como ajudar.
+                </p>
+            </div>
+
+
+            <div class="passo">
+                <div class="numero mono">03</div>
+
+                <h3>Conecte-se e ajude</h3>
+
+                <p>
+                    Quem deseja ajudar pode demonstrar interesse em uma
+                    publicação, facilitando a conexão entre quem oferece
+                    uma doação e quem precisa dela.
+                </p>
+            </div>
+
+        </div>
+  
+
+    </section>
+
+    <section class="destaque-feed" id="ongs">
+        <div class="conteudo-feed">
+            <div>
+                <div class="textopequeno-destaque">No feed</div>
+                <h2>Cada pedido, com contexto real.</h2>
+                <p>Categoria, quantidade e distância — tudo o que um doador precisa para decidir ajudar em segundos.</p>
+                <a href="#" class="btn btn-primary btn-lg">Ver pedidos ativos</a>
+            </div>
+            <div class="post-card">
+                <div class="img-post"></div>
+                <div class="conteudo-post">
+                    <div class="info-avatar">
+                        <div class="avatar"></div>
+                        <div>
+                            <strong>Instituto Cuidar</strong><br>
+                            <span>ONG parceira · há 2h</span>
                         </div>
+                    </div>
+                    <h4>Fraldas tamanho P para a Maria e o pequeno João</h4>
+                    <div class="badges">
+                        <span class="badge">Higiene infantil</span>
+                        <span class="badge">12 unidades</span>
+                        <span class="badge">3,4 km</span>
                     </div>
                 </div>
             </div>
-        </section>
-    </div>
+        </div>
+    </section>
+
+    <section class="secao-final">
+        <div class="textopequeno-destaque" style="justify-content:center;color:var(--vinho);">Faça parte</div>
+        <h2>Sua doação pode começar com um clique — e chegar com cuidado.</h2>
+        <a href="TipoDeUsuarioCadastro.php" class="btn btn-primary btn-lg">Cadastre-se gratuitamente</a>
+        <a href="login.php" class="btn btn-ghost btn-lg">Sou uma ONG parceira</a>
+    </section>
+
 </body>
 
 </html>

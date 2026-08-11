@@ -3,12 +3,10 @@ if(session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 require '../config/conexao.php';
+require_once '../includes/autenticarUsuario.php';
+exigirLogin();// qualquer usuário logado
 $paginaAtual = "configuracoes";
 require '../includes/headers/headerPagina.php';
-if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true) {
-    header("Location: ../login.php");
-    exit;
-}
 
 $email_usuario = $_SESSION['usuario_email'];
 ?>

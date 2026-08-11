@@ -1,11 +1,11 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once '../config/conexao.php';
 
-if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true) {
-    header('Location: ../actions/logins/login.php');
-    exit;
-}
+require_once '../includes/autenticarUsuario.php';
+exigirLogin();// qualquer usuário logado
 
 $usuario_id = $_SESSION['usuario_id'];
 

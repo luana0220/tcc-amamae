@@ -1,6 +1,9 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require '../config/conexao.php';
-session_start();
+
 
 $usuario_id = $_SESSION['usuario_id'];
 

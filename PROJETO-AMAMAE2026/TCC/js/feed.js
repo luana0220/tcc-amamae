@@ -1,8 +1,25 @@
+//função para evitar ataques XSS, ela tranforma caracteres especiais em HTML puro
+function escaparHTML(caractere) {
+    if(caractere === null || caractere === undefined) {
+        return '';
+    }
 
+    return String(caractere).replace.replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
 
 //função para gerar posts
 function gerarPosts(posts) {
     const feed = document.getElementById('feed');
+    const nome = escaparHTML(post.nome);
+    const tipo = escaparHTML(post.tipo);
+    const caminho_imagem = escaparHTML(post.caminho_imagem);
+    const descricao = escaparHTML(post_descricao);
+    const categoria = escaparHTML(post.categoria);
+
     feed.innerHTML = ``;
     posts.forEach(post => {
         const data = new Date(post.criado_em.replace(' ', 'T'));
@@ -11,26 +28,26 @@ function gerarPosts(posts) {
 
             <div class="card-header">
                 <div class="info-post">
-                    <strong>${post.nome}</strong>
+                    <strong>${nome}</strong>
                     <small class="text-muted"> • ${tempoRelativo(data)}</small>
                 </div>
-                    <span class="badge meuBadge tipo">${post.tipo}</span>
+                    <span class="badge meuBadge tipo">$tipo}</span>
             </div>
 
             <div class="imagem-post">
-                <img src="${post.caminho_imagem}" alt="Imagem da doação" >
+                <img src="${caminho_imagem}" alt="Imagem da doação" >
             </div>
 
             <div class="card-body">
-                <h5 class="card-title">${post.descricao}</h5>
+                <h5 class="card-title">${descricao}</h5>
                 <div class="d-flex flex-wrap justify-content-between mt-3 w-100">
 
                     <span class="badge meuBadge infos">
-                        <i class="bi bi-tag"></i> ${post.categoria} 
+                        <i class="bi bi-tag"></i> ${categoria} 
                     </span>
 
                     <span class="badge meuBadge infos">
-                        <i class="bi bi-box-seam"></i> ${post.quantidade} unidade(s)
+                        <i class="bi bi-box-seam"></i> ${quantidade} unidade(s)
                     </span>
 
                     <span class="badge meuBadge infos">

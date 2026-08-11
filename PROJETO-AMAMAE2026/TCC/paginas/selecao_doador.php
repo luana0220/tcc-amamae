@@ -1,16 +1,11 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require '../config/conexao.php';
 
-if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true) {
-    header('Location: ../actions/logins/login_doador.php');
-    exit;
-}
-
-if ($_SESSION['usuario_tipo'] !== 'doador') {
-    header('Location: ../feed.php');
-    exit;
-}
+require_once '../includes/autenticarUsuario.php';
+exigirLogin(['doador']);// permite apenas que o doador acesse
 
 if (isset($_SESSION['tipo_doador_selecionado'])) {
     header('Location: ../feed.php');

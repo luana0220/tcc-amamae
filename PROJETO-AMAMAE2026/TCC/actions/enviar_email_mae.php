@@ -18,10 +18,10 @@ if (!isset($_SESSION['usuario_id'])) {
 }
 
 $post_id = $_POST['post_id'] ?? null;
-$item = $_POST['item'] ?? '';
-$quantidade = $_POST['quantidade'] ?? '';
+$item = htmlspecialchars($_POST['item'] ?? '', ENT_QUOTES, 'UTF-8');
+$quantidade = htmlspecialchars($_POST['quantidade'] ?? '', ENT_QUOTES, 'UTF-8');
 $resposta = $_POST['resposta'] ?? '';
-$mensagem = $_POST['mensagem'] ?? '';
+$mensagem = htmlspecialchars($_POST['mensagem'] ?? '', ENT_QUOTES, 'UTF-8');
 $data_envio = date('d/m/Y');
 $hora_envio = date('H:i:s');
 

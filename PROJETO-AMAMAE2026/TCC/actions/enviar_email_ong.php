@@ -20,13 +20,13 @@ if (!isset($_SESSION['usuario_id'])) {
 }
 
 $post_id = $_POST['post_id'] ?? null;
-$itens = $_POST['itens'] ?? '';
-$quantidade = $_POST['quantidade'] ?? '';
-$observacoes = $_POST['observacoes'] ?? '';
+$itens = htmlspecialchars($_POST['itens'] ?? '', ENT_QUOTES, 'UTF-8');
+$quantidade = htmlspecialchars($_POST['quantidade'] ?? '', ENT_QUOTES, 'UTF-8');
+$observacoes = htmlspecialchars($_POST['observacoes'] ?? '', ENT_QUOTES, 'UTF-8');
 $tipo = $_POST['tipo'] ?? '';
 $tempo_entrega = $_POST['tempo_entrega'] ?? '';
 $resposta = $_POST['resposta'] ?? '';
-$mensagem = $_POST['mensagem'] ?? '';
+$mensagem = htmlspecialchars($_POST['mensagem'] ?? '', ENT_QUOTES, 'UTF-8');
 
 $data_envio = date('d/m/Y');
 $hora_envio = date('H:i:s');

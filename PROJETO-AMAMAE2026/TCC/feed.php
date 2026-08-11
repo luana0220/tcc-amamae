@@ -1,13 +1,13 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 $paginaAtual = "feed";
 require 'includes/headers/headerFeed.php';
 
-if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true) {
-    header('Location: login.php');
-    exit;
-}
+require_once 'includes/autenticarUsuario.php';
+exigirLogin();// qualquer usuário logado
 
 $usuario_id = $_SESSION['usuario_id'];
 
