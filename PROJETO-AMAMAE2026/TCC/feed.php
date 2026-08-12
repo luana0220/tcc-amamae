@@ -19,31 +19,77 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute(['usuario_id' => $usuario_id]);
 $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
-//consulta que calcula a distância do usuário e do post, e ordena da menor para a maior
-$sqlPosts = "SELECT
-    post.*,
-    p.nome,
-    imagem.caminho_imagem,
-    (
-        6371 * ACOS(
-            COS(RADIANS(?))
-            * COS(RADIANS(post.latitude))
-            * COS(RADIANS(post.longitude) - RADIANS(?))
-            + SIN(RADIANS(?))
-            * SIN(RADIANS(post.latitude))
-        )
-    ) AS distancia
-FROM posts post
-LEFT JOIN perfis p
-    ON post.usuario_id = p.id
-LEFT JOIN postagem_imagens imagem
-    ON post.id = imagem.postagem_id
-ORDER BY distancia ASC;";
+//regular o tipo de post que cada usuário vê: mãe vê post de oferta da ONG. ONG vê post de doação de doador. Doaodr vê post de solicitação da ong
+switch ($usuario['tipo']) {
+    case 'mae':
+        $tipoPost = 'ong';
+        $subtipoPost = 'oferta';
+        break;
+    case 'doador':
+        $tipoPost = 'ong';
+        $subtipoPost = 'necessidade';
+        break;
+    case 'ong':
+        $tipoPost = 'doador';
+        $subtipoPost = 'oferta';
+        break;
+}
 
+//consulta que calcula a distância do usuário e do post, e ordena de acordo com os posts destinados a cada tipo de usuario e de menor diatncia
+$sqlPosts = "
+    SELECT
+        post.*,
+        p.nome,
+
+        (
+            SELECT pi.caminho_imagem
+            FROM postagem_imagens pi
+            WHERE pi.postagem_id = post.id
+            ORDER BY pi.ordem ASC
+            LIMIT 1
+        ) AS caminho_imagem,
+
+        (
+            6371 * ACOS(
+                LEAST(
+                    1,
+                    GREATEST(
+                        -1,
+                        COS(RADIANS(?))
+                        * COS(RADIANS(post.latitude))
+                        * COS(
+                            RADIANS(post.longitude) - RADIANS(?)
+                        )
+                        + SIN(RADIANS(?))
+                        * SIN(RADIANS(post.latitude))
+                    )
+                )
+            )
+        ) AS distancia
+
+    FROM posts post
+
+    LEFT JOIN perfis p
+        ON post.usuario_id = p.usuario_id
+
+    WHERE post.tipo = ?
+      AND post.subtipo = ?
+
+    ORDER BY distancia ASC
+";
 
 $stmtPosts = $pdo->prepare($sqlPosts);
-$stmtPosts->execute([$usuario['latitude'], $usuario['longitude'], $usuario['latitude']]);
+
+$stmtPosts->execute([
+    $usuario['latitude'],
+    $usuario['longitude'],
+    $usuario['latitude'],
+    $tipoPost,
+    $subtipoPost
+]);
+
 $posts = $stmtPosts->fetchAll(PDO::FETCH_ASSOC);
+
 
 $sqlCat = "SELECT * FROM categorias_doacoes";
 $categorias = $pdo->query($sqlCat)->fetchAll(PDO::FETCH_ASSOC);
@@ -66,6 +112,7 @@ if (!$usuario) {
     <link rel="stylesheet" href="css/formularios_Doacao.css">
     <link rel="stylesheet" href="css/postagens.css">
     <link rel="stylesheet" href="css/postagens_carrossel.css">
+    <link rel="stylesheet" href="css/formularios.css">
 
 
     <script src="js/preferencias.js"></script>
@@ -82,6 +129,7 @@ if (!$usuario) {
 </head>
 <script>
     const posts = <?= json_encode($posts) ?>;
+    console.log("POSTS RECEBIDOS:", posts);
 </script>
 
 <body>
@@ -89,22 +137,20 @@ if (!$usuario) {
 
 
 
-        <?php //include 'includes/formulario_Postagem.php'; ?>
-        <?php //include 'includes/formulario_Ong.php'; ?>
-        <?php //include 'includes/formulario_Doador.php'; ?>
-        <?php //include 'includes/formulario_Mae.php'; ?>
+        <?php if ($usuario['tipo'] !== 'mae') {
+            include 'includes/formulario_Postagem.php';
+        } ?>
 
+        <?php if ($usuario['tipo'] === 'mae') {
+            include 'includes/formulario_Mae.php';
+        } ?>
+        <?php if ($usuario['tipo'] === 'doador') {
+            include 'includes/formulario_Doador.php';
+        } ?>
+        <?php if ($usuario['tipo'] === 'ong') {
+            include 'includes/formulario_Ong.php';
+        } ?>
 
-        <!-- <?php if ($usuario['tipo'] === 'mae'): ?>
-        <button class="btn btnSolicitacao" onclick="abrirFormulario('form-mae')">oi</button>
-    <?php endif; ?>
-
-    <?php if ($usuario['tipo'] === 'ong'): ?>
-        <button class="btn btnSolicitacao" onclick="abrirFormulario('form-ong')">oi</button>
-    <?php endif; ?>
-    <?php if ($usuario['tipo'] === 'doador'): ?>
-        <button class="btn btnSolicitacao" onclick="abrirFormulario('form-doador')">oi</button>
-    <?php endif; ?>-->
 
 
         <div class="feed-container">
@@ -120,7 +166,7 @@ if (!$usuario) {
                         <?php foreach ($categorias as $categoria): ?>
 
                             <label class="filtro-option">
-                                <input type="radio" name="categoria" value="<?= $categoria['id'] ?>"
+                                <input type="radio" name="categoria" value="<?= $categoria['nome'] ?>"
                                     onchange="filtrarPorCategoria(this.value)">
                                 <span><?= htmlspecialchars($categoria['nome']) ?></span>
                             </label>
@@ -132,11 +178,11 @@ if (!$usuario) {
             </div>
             <main id="feed">
             </main>
-            <div class="barra-direita">
+            <!-- <div class="barra-direita">
                 <div id="perfisProximos">
                     <h3>Perfis próximos</h3>
                 </div>
-            </div>
+            </div> -->
 
             <div class="sidebar escondida" id="sidebar">
                 <div class="sidebar-header">
@@ -180,6 +226,8 @@ if (!$usuario) {
         <script src="js/feed_interacoes.js"></script>
         <script src="js/feed_sidebarEnotificacoes.js"></script>
         <script src="js/carrossel.js"></script>
+        <script src="js/novaPostagem.js"></script>
+        <script src="js/solicitacao.js"></script>
         <script>
             window.addEventListener("DOMContentLoaded", () => {
                 gerarPosts(posts);

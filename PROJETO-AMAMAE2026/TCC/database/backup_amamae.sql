@@ -97,9 +97,25 @@ CREATE TABLE `postagem_imagens` (
 ) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
+--categoria de doações
+
+DROP TABLE IF EXISTS `categoria_doacoes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE categorias_doacoes (
+  id INT NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(50) NOT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+ 
+INSERT INTO categorias_doacoes (nome) VALUES
+  ('Alimentos'), ('Roupas'), ('Brinquedos'), ('Itens de Higiene'),
+  ('Eletrônicos'), ('Móveis'), ('Utensílios Domésticos'), ('Outros');
 --
 -- Table structure for table `posts`
 --
+
+
 
 DROP TABLE IF EXISTS `posts`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -118,6 +134,8 @@ CREATE TABLE `posts` (
   `data_limite` date DEFAULT NULL,
   `observacoes` text COLLATE utf8mb4_general_ci,
   `tipo` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
+  subtipo ENUM('oferta','necessidade') NOT NULL DEFAULT 'oferta'
+    COMMENT 'oferta = tenho doação disponível; necessidade = preciso de doação (só ONG usa necessidade)',
   PRIMARY KEY (`id`),
   KEY `usuario_id` (`usuario_id`),
   CONSTRAINT `posts_ibfk_1` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE

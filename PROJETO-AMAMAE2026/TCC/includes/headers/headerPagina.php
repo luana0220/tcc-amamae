@@ -80,14 +80,14 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
                 <?php endif; ?>
                 <?php if ($paginaAtual !== "mensagens"): ?>
                     <button class="botao">
-                        <a href="paginas/mensagens.php">
+                        <a href="mensagens.php">
                             <img class="icone" src="../image/chat.png" alt="icone mensagem">
                         </a>
                     </button>
                 <?php endif; ?>
                 <?php if ($paginaAtual !== "configuracoes"): ?>
                     <button class="botao">
-                        <a href="paginas/configuracoes.php">
+                        <a href="configuracoes.php">
                             <img class="icone" src="../image/settings.png" alt="icone configuracao">
                         </a>
                     </button>

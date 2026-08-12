@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once '../config/conexao.php';
 
 require_once __DIR__ . '/../vendor/autoload.php';
@@ -17,11 +19,16 @@ if (!isset($_SESSION['usuario_id'])) {
     exit;
 }
 
+if (($_SESSION['usuario_tipo'] ?? '') !== 'ong') {
+    echo "<p style='color:red; text-align:center;'>Apenas ONGs podem solicitar doações de um doador.</p>";
+    exit;
+}
+
 $post_id = $_POST['post_id'] ?? null;
-$item      = htmlspecialchars($_POST['item'] ?? '', ENT_QUOTES, 'UTF-8');
+$item = htmlspecialchars($_POST['item'] ?? '', ENT_QUOTES, 'UTF-8');
 $quantidade = htmlspecialchars($_POST['quantidade'] ?? '', ENT_QUOTES, 'UTF-8');
-$resposta  = $_POST['resposta'] ?? '';
-$mensagem  = htmlspecialchars($_POST['mensagem'] ?? '', ENT_QUOTES, 'UTF-8');
+$resposta = $_POST['resposta'] ?? '';
+$mensagem = htmlspecialchars($_POST['mensagem'] ?? '', ENT_QUOTES, 'UTF-8');
 $data_envio = date('d/m/Y');
 $hora_envio = date('H:i:s');
 
@@ -58,6 +65,21 @@ if (!$user) {
     echo "<p style='color:red; text-align:center;'>Usuário não encontrado.</p>";
     exit;
 }
+
+//adiciona os dados das solicitações no banco de dados
+$dadosSolicitacao = json_encode([
+    'item' => $item,
+    'quantidade' => $quantidade,
+    'telefone_visivel' => $resposta === 'sim',
+    'mensagem' => $mensagem,
+]);
+
+$stmtSolicitacao = $pdo->prepare("
+    INSERT INTO solicitacoes (post_id, usuario_id, tipo, dados, data_solicitacao)
+    VALUES (?, ?, 'ong', ?, NOW())
+");
+
+$stmtSolicitacao->execute([$post_id, $_SESSION['usuario_id'], $dadosSolicitacao]);
 
 $corpo = "
 <html>

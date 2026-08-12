@@ -4,10 +4,11 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 require_once '../config/conexao.php';
 
-if (!isset($_SESSION['usuario_id'])) {
-    header('Location: ../actions/logins/login.php');
-    exit;
-}
+
+require_once '../includes/autenticarUsuario.php';
+
+exigirLogin(['ong']);// apenas ongs
+
 
 $sql_user = "SELECT u.tipo FROM usuarios u WHERE u.id = ?";
 $stmt_user = $pdo->prepare($sql_user);

@@ -1,5 +1,5 @@
 <style>
-    .overlay {
+    .formulario-overlay {
         display: none;
     }
 </style>

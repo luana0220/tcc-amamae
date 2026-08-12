@@ -20,16 +20,22 @@ if (!isset($_SESSION['usuario_id'])) {
 }
 
 $post_id = $_POST['post_id'] ?? null;
-$itens = htmlspecialchars($_POST['itens'] ?? '', ENT_QUOTES, 'UTF-8');
-$quantidade = htmlspecialchars($_POST['quantidade'] ?? '', ENT_QUOTES, 'UTF-8');
-$observacoes = htmlspecialchars($_POST['observacoes'] ?? '', ENT_QUOTES, 'UTF-8');
+$itens = $_POST['itens'] ?? '';
+$quantidade = $_POST['quantidade'] ?? '';
+$observacoes = $_POST['observacoes'] ?? '';
 $tipo = $_POST['tipo'] ?? '';
 $tempo_entrega = $_POST['tempo_entrega'] ?? '';
 $resposta = $_POST['resposta'] ?? '';
-$mensagem = htmlspecialchars($_POST['mensagem'] ?? '', ENT_QUOTES, 'UTF-8');
+$mensagem = $_POST['mensagem'] ?? '';
 
 $data_envio = date('d/m/Y');
 $hora_envio = date('H:i:s');
+
+$itens_html = htmlspecialchars($itens, ENT_QUOTES, 'UTF-8');
+$quantidade_html = htmlspecialchars($quantidade, ENT_QUOTES, 'UTF-8');
+$observacoes_html = htmlspecialchars($observacoes, ENT_QUOTES, 'UTF-8');
+$tipo_html = htmlspecialchars($tipo, ENT_QUOTES, 'UTF-8');
+$mensagem_html = htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8');
 
 if (!$post_id) {
     echo "<p style='color:red; text-align:center;'>ID do post não informado.</p>";

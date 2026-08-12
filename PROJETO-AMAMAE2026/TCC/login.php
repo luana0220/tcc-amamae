@@ -1,20 +1,35 @@
 <?php
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
 $erros_login = isset($_SESSION['erros_login']) ? $_SESSION['erros_login'] : [];
-$cnpj = isset($_SESSION['dados_login']['cnpj']) ? $_SESSION['dados_login']['cnpj'] : '';
+$documento_anterior = $_SESSION['dados_login']['documento'] ?? ''; //gurada o documento usado no login, seja CNPJ ou CPF
 
 unset($_SESSION['erros_login']);
 unset($_SESSION['dados_login']);
 
 $sucesso_cadastro = isset($_GET['sucesso']) && $_GET['sucesso'] == '1';
 
+
 if (isset($_SESSION['usuario_logado'])) {
     header("Location: feed.php");
     exit();
 }
+
+$tipoLogin = $_GET['tipo'] ?? 'mae';
+if (!in_array($tipoLogin, ['mae', 'doador', 'ong'], true)) {
+    $tipoLogin = 'mae';
+}
+
+//define os títulos para moldar de acordo com o tipo
+$titulos = [
+    'mae' => 'Login da Mamãe',
+    'doador' => 'Login do Doador',
+    'ong' => 'Login da ONG',
+];
+
 ?>
 
 <!DOCTYPE html>
@@ -23,7 +38,7 @@ if (isset($_SESSION['usuario_logado'])) {
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Login da ONG</title>
+    <title>Amamãe - Login</title>
     <link rel="icon" type="image/x-icon" href="image/heart.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/login.css" />
@@ -41,26 +56,43 @@ if (isset($_SESSION['usuario_logado'])) {
             <h4>Seja Bem-Vindo!</h4>
             <p>Faça Login em sua conta para continuar seu trajeto.</p>
             <small>Ainda não possui uma conta cadastrada? <br>
-                <a href="../cadastro_doador.php" class="btn btn-primary btnCad">Faça se cadastro</a>
+                <?php if ($tipoLogin === 'doador'): ?>
+
+                    <a href="actions/cadastro_doador.php" class="btn btn-primary btnCad">
+                        Faça seu cadastro
+                    </a>
+
+                <?php elseif ($tipoLogin === 'mae'): ?>
+
+                    <a href="actions/cadastro_mae.php" class="btn btn-primary btnCad">
+                        Faça seu cadastro
+                    </a>
+                <?php elseif ($tipoLogin === 'ong'): ?>
+
+                    <a href="cadastro.php" class="btn btn-primary btnCad">
+                        Faça seu cadastro
+                    </a>
+
+                <?php endif; ?>
             </small>
         </div>
-       
+
         <div class="login">
-             <div class="tabContainer">
-                <a href="actions/logins/login_mae.php" title="Login Mãe">
-                    <div class="tab">Mamãe</div>
+            <div class="tabContainer">
+                <a href="login.php" title="Login Mãe">
+                    <div class="tab <?= $tipoLogin === 'mae' ? 'active' : '' ?>">Mamãe</div>
                 </a>
-
-                <a href="actions/logins/login_doador.php" title="Login Doador">
-                    <div class="tab">Doador</div>
+                <a href="login.php" title="Login Doador">
+                    <div class="tab <?= $tipoLogin === 'doador' ? 'active' : '' ?>">Doador</div>
                 </a>
-
-                <a href="login.php" title="Login ONG">
-                    <div class="tab active">ONG</div>
+                <a href="login.php?" title="Login ONG">
+                    <div class="tab <?= $tipoLogin === 'ong' ? 'active' : '' ?>">ONG</div>
                 </a>
             </div>
             <div class="login-box">
-                <h4 class="text-center mb-4">Login da ONG</h4>
+                <h4 class="text-center mb-4">
+                    <?= htmlspecialchars($titulos[$tipoLogin]) ?>
+                </h4>
 
                 <?php if (!empty($erros_login)): ?>
                     <div class="alert alert-danger erros">
@@ -78,11 +110,15 @@ if (isset($_SESSION['usuario_logado'])) {
                     </div>
                 <?php endif; ?>
 
-                <form action="actions/processarLogin_CNPJ.php" method="POST">
+                <form action="actions/processarLogin.php" method="POST">
+                    <input type="hidden" name="tipo" value="<?= htmlspecialchars($tipoLogin) ?>">
                     <div class="mb-3">
-                        <label for="cnpj" class="form-label">CNPJ</label>
-                        <input type="text" placeholder="CNPJ" class="form-control" id="cnpj" name="cnpj"
-                            value="<?php echo htmlspecialchars($cnpj); ?>" required />
+                        <label for="documento" class="form-label">
+                            <?= $tipoLogin === 'ong' ? 'CNPJ' : 'CPF' ?>
+                        </label>
+                        <input type="text" placeholder="<?= $tipoLogin === 'ong' ? 'CNPJ' : 'CPF' ?>"
+                            class="form-control" id="documento" name="documento"
+                            value="<?php echo htmlspecialchars($documento_anterior); ?>" required />
                     </div>
                     <div class="mb-3">
                         <label for="senha" class="form-label">Senha</label>

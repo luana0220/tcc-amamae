@@ -1,5 +1,7 @@
 <?php
-session_start();
+if(session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 $erros = isset($_SESSION['erros_cadastro']) ? $_SESSION['erros_cadastro'] : [];
 $cnpj = isset($_SESSION['dados_cadastro']['cnpj']) ? $_SESSION['dados_cadastro']['cnpj'] : '';

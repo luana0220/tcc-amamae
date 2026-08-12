@@ -4,7 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once '../includes/autenticarUsuario.php';
-exigirLogin();// qualquer usuário logado
+exigirLogin(['ong']);// qualquer usuário logado
 
 $email_usuario = $_SESSION['usuario_email'];
 ?>

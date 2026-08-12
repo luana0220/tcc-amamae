@@ -5,6 +5,10 @@ if (session_status() === PHP_SESSION_NONE) {
 require '../config/conexao.php';
 
 
+require_once '../includes/autenticarUsuario.php';
+exigirLogin();// qualquer usuário logado
+
+
 $usuario_id = $_SESSION['usuario_id'];
 
 $query_user = $pdo->prepare("SELECT cidade, estado FROM perfis WHERE id = :id");

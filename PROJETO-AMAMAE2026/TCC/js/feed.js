@@ -1,69 +1,130 @@
 //função para evitar ataques XSS, ela tranforma caracteres especiais em HTML puro
 function escaparHTML(caractere) {
-    if(caractere === null || caractere === undefined) {
+    if (caractere === null || caractere === undefined) {
         return '';
     }
 
-    return String(caractere).replace.replace(/&/g, '&amp;')
+    return String(caractere).replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
 }
 
+function botaoPostForm(post_id) {
+    if (typeof usuarioTipo === 'undefined') return '';
+
+    if (usuarioTipo === 'mae') {
+        return `<button class="btn btn-primary" onclick="abrirSolicitacao(${post_id})">
+                    Quero Receber
+                </button>`;
+    }
+
+    if (usuarioTipo === 'doador') {
+        return `<button class="btn btn-primary" onclick="abrirDoacao(${post_id})">
+                    Quero Doar
+                </button>`;
+    }
+
+    if (usuarioTipo === 'ong') {
+        return `<button class="btn btn-primary" onclick="abrirRecebimento(${post_id})">
+                    Quero Receber
+                </button>`;
+    }
+
+    return '';
+}
 //função para gerar posts
 function gerarPosts(posts) {
     const feed = document.getElementById('feed');
-    const nome = escaparHTML(post.nome);
-    const tipo = escaparHTML(post.tipo);
-    const caminho_imagem = escaparHTML(post.caminho_imagem);
-    const descricao = escaparHTML(post_descricao);
-    const categoria = escaparHTML(post.categoria);
-
     feed.innerHTML = ``;
     posts.forEach(post => {
         const data = new Date(post.criado_em.replace(' ', 'T'));
+
+        const nome = escaparHTML(post.nome);
+        const tipo = escaparHTML(post.tipo);
+        const caminho_imagem = escaparHTML(post.caminho_imagem);
+        const descricao = escaparHTML(post.descricao);
+        const categoria = escaparHTML(post.categoria);
+        const observacoes = escaparHTML(post.observacoes);
+        const quantidade = escaparHTML(post.quantidade);
+
         feed.innerHTML += `
-        <div class="card shadow-sm mb-4">
+        
+        <div class="doacao-card">
 
-            <div class="card-header">
-                <div class="info-post">
-                    <strong>${nome}</strong>
-                    <small class="text-muted"> • ${tempoRelativo(data)}</small>
-                </div>
-                    <span class="badge meuBadge tipo">$tipo}</span>
-            </div>
+        <!-- Cabeçalho -->
+        <div class="doacao-header">
+            <span class="info nome">
+                <strong>Nome:</strong> ${nome}
+            </span>
 
-            <div class="imagem-post">
-                <img src="${caminho_imagem}" alt="Imagem da doação" >
-            </div>
+            <span class="info tipo">
+                <strong>Tipo:</strong> ${tipo}
+            </span>
 
-            <div class="card-body">
-                <h5 class="card-title">${descricao}</h5>
-                <div class="d-flex flex-wrap justify-content-between mt-3 w-100">
-
-                    <span class="badge meuBadge infos">
-                        <i class="bi bi-tag"></i> ${categoria} 
-                    </span>
-
-                    <span class="badge meuBadge infos">
-                        <i class="bi bi-box-seam"></i> ${quantidade} unidade(s)
-                    </span>
-
-                    <span class="badge meuBadge infos">
-                        <i class="bi bi-geo-alt"></i> ${post.distancia.toFixed(1)} km
-                    </span>
-
-                    <span class="badge meuBadge infos">
-                        <i class="bi bi-calendar"></i> ${formatarData(post.data_limite)}
-                    </span>
-                    
-                </div>
-                <div class="d-flex justify-content-center mt-3">
-                    <button class="btn btn-primary">Solicitar Doação</button>
-                </div>
-            </div>
+            <span class="info data">
+                ${tempoRelativo(data)}
+            </span>
         </div>
+
+
+        <!-- Imagens -->
+        <div class="doacao-imagens">
+
+            <img src="${caminho_imagem}" alt="Imagem da doação" class="imagem-principal">
+
+            <!-- Indicadores das imagens -->
+            <div class="indicadores">
+                <span class="indicador ativo"></span>
+                <span class="indicador"></span>
+            </div>
+
+        </div>
+
+
+        <!-- Descrição -->
+        <div class="doacao-descricao">
+            <strong>Descrição:</strong> ${descricao}
+        </div>
+
+
+        <!-- Informações -->
+        <div class="doacao-informacoes">
+
+            <div class="informacao">
+                <span class="titulo">Categoria:</span>
+                <span class="valor">${categoria}</span>
+            </div>
+
+            <div class="informacao">
+                <span class="titulo">Quantidade:</span>
+                <span class="valor">${quantidade} unidade(s)</span>
+            </div>
+
+            <div class="informacao">
+                <span class="titulo">Localização:</span>
+                <span class="valor">${post.cidade},${post.estado}</span>
+            </div>
+
+            <div class="informacao">
+                <span class="titulo">Data Limite/Entrega:</span>
+                <span class="valor">${formatarData(post.data_limite)}</span>
+            </div>
+
+        </div>
+
+
+        <!-- Observações -->
+        <div class="doacao-observacoes">
+            <strong>Observações:</strong>
+           ${observacoes}
+        </div>
+        <div class="d-flex justify-content-center mt-3">
+                    ${botaoPostForm(post.id)}
+                </div>
+
+    </div>
         `;
 
     });

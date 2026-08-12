@@ -1,3 +1,12 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once '../config/conexao.php';
+
+require_once '../includes/autenticarUsuario.php';
+exigirLogin();// qualquer usuário logado
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 

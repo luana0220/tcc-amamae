@@ -1,9 +1,9 @@
 <style>
-    .overlay {
+    .formulario-overlay {
         display: none;
     }
 </style>
-<form id="doadorForm" action="actions/enviar_email_doador.php" method="POST" class="overlay">
+<form id="doadorForm" action="actions/enviar_email_ong.php" method="POST" class="overlay">
     <input type="hidden" name="post_id" id="doador_post_id">
 
     <div id="form-doador" class="formulario-overlay">
