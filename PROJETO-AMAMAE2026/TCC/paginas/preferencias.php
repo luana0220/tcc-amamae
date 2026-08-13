@@ -4,22 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <title>Preferências</title>
+    <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/preferencias.css">
     <link rel="icon" type="../image/x-icon" href="../image/heart.png">
 </head>
 
 <body>
-    <h2>Preferências</h2>
-    <select id="fontSize">
-        <option value="14px">Pequena</option>
-        <option value="18px" selected>Média</option>
-        <option value="22px">Grande</option>
-    </select>
+    <div class="preferencias-card">
+        <h2>Preferências</h2>
+        <p class="preferencias-intro">Ajuste o site do seu jeito, com o tamanho de texto e o tema que forem mais confortáveis para você.</p>
 
-    <select id="theme">
-        <option value="light">Claro</option>
-        <option value="dark">Escuro</option>
-    </select>
+        <div class="pref-item">
+            <label for="fontSize">Tamanho da fonte</label>
+            <select id="fontSize">
+                <option value="14px">Pequena</option>
+                <option value="18px" selected>Média</option>
+                <option value="22px">Grande</option>
+            </select>
+        </div>
+
+        <div class="pref-item">
+            <label for="theme">Tema</label>
+            <select id="theme">
+                <option value="light">Claro</option>
+                <option value="dark">Escuro</option>
+            </select>
+        </div>
+    </div>
 
     <script src="../js/preferencias.js"></script>
     <script>

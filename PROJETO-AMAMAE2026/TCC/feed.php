@@ -106,13 +106,12 @@ if (!$usuario) {
 <head>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/feed.css">
     <link rel="stylesheet" href="css/novaPostagem.css">
-    <link rel="stylesheet" href="css responsivo/feed_responsivo.css">
     <link rel="stylesheet" href="css/formularios_Doacao.css">
     <link rel="stylesheet" href="css/postagens.css">
     <link rel="stylesheet" href="css/postagens_carrossel.css">
-    <link rel="stylesheet" href="css/formularios.css">
 
 
     <script src="js/preferencias.js"></script>
@@ -191,13 +190,16 @@ if (!$usuario) {
                 </div>
                 <ul class="sidebar-menu">
                     <?php if ($usuario['tipo'] !== 'mae'): ?>
-                        <li><button class="novaPostagem-btn" onclick="openNovaPostagem()">Nova Postagem de Doação</button>
+                        <li><button class="novaPostagem-btn" onclick="openNovaPostagem()">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                Nova Postagem de Doação
+                            </button>
                         </li>
                     <?php endif; ?>
                     <strong>
                         <li class="logout"><strong>
                                 <a href="actions/logins/logout.php" class="link">
-                                    <img src="image/sair.png" alt="Sair" class="icon">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M15 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2M10 8l-4 4 4 4M6 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                     Sair
                                 </a>
                         </li>
@@ -225,8 +227,7 @@ if (!$usuario) {
         <script src="js/feed.js"></script>
         <script src="js/feed_interacoes.js"></script>
         <script src="js/feed_sidebarEnotificacoes.js"></script>
-        <script src="js/carrossel.js"></script>
-        <script src="js/novaPostagem.js"></script>
+        <script src="js/carrosel.js"></script>
         <script src="js/solicitacao.js"></script>
         <script>
             window.addEventListener("DOMContentLoaded", () => {

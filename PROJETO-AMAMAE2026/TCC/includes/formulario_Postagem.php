@@ -53,14 +53,14 @@ $tipo = $_SESSION['usuario_tipo'];
             <label>Categoria *</label>
             <select name="categoria" required>
                 <option value="">Selecione a categoria</option>
-                <option value="alimentos">Alimentos</option>
-                <option value="roupas">Roupas</option>
-                <option value="brinquedos">Brinquedos</option>
-                <option value="higiene">Itens de Higiene</option>
-                <option value="eletronicos">Eletrônicos</option>
-                <option value="moveis">Móveis</option>
-                <option value="utensilios">Utensílios Domésticos</option>
-                <option value="outros">Outros</option>
+                <option value="Alimentos">Alimentos</option>
+                <option value="Roupas">Roupas</option>
+                <option value="Brinquedos">Brinquedos</option>
+                <option value="Higiene">Itens de Higiene</option>
+                <option value="Eletronicos">Eletrônicos</option>
+                <option value="Moveis">Móveis</option>
+                <option value="Utensilios">Utensílios Domésticos</option>
+                <option value="Outros">Outros</option>
             </select>
 
             <label>Quantidade necessária/disponível</label>

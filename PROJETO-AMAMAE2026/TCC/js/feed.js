@@ -39,11 +39,12 @@ function gerarPosts(posts) {
     const feed = document.getElementById('feed');
     feed.innerHTML = ``;
     posts.forEach(post => {
+        console.log(post.caminho_imagem);
         const data = new Date(post.criado_em.replace(' ', 'T'));
 
         const nome = escaparHTML(post.nome);
         const tipo = escaparHTML(post.tipo);
-        const caminho_imagem = escaparHTML(post.caminho_imagem);
+        const caminho_imagem = '../uploads/posts/' + encodeURIComponent(post.caminho_imagem.split('/').pop());
         const descricao = escaparHTML(post.descricao);
         const categoria = escaparHTML(post.categoria);
         const observacoes = escaparHTML(post.observacoes);

@@ -7,8 +7,8 @@
     <title>Tipo de Usuário</title>
     <link rel="icon" type="image/x-icon" href="image/heart.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/TipoDeUsuario.css">
-    <link rel="stylesheet" href="css responsivo/TipoDeUsuario_responsivo.css">
 </head>
 
 <body>

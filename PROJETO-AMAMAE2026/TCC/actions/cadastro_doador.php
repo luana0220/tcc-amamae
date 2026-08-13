@@ -22,18 +22,17 @@ unset($_SESSION['dados_cadastro']);
     <title>Cadastro do Doador</title>
     <link rel="icon" type="image/x-icon" href="../image/heart.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/cadastro.css">
-    <link rel="stylesheet" href="css responsivo/cadastro_responsivo.css">
 </head>
 
 <body>
     <div class="voltar">
-        <div class="voltar">
-            <a href="../home.html" class="btn-home" title="Voltar para home">
-                <img src="../image/home.png" width="60" height="60">
-            </a>
-        </div>
-        <div class="containerCadastro">
+        <a href="../home.html" class="btn-home" title="Voltar para home">
+            <img src="../image/home.png" width="60" height="60">
+        </a>
+    </div>
+    <div class="containerCadastro">
             <div class="avisoLogin">
                 <h4>Conecte-se conosco, Doador!</h4>
                 <p>Cadastre-se com seus dados e participe de nosso projeto.</p>

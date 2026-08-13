@@ -1,339 +1,221 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+/* ==========================================================================
+   Amamãe — feed.php
+   Depende de css/base.css e css/header.css (carregado via headerFeed.php).
+   ========================================================================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+body {
+    background: var(--creme);
 }
-
-:root {
-    --vinho: #7A2942;
-    --vinho-escuro: #4E1A2B;
-    --blush: #F4C9C6;
-    --salvia: #6B8F71;
-    --salvia-escuro: #4C6B52;
-    --creme: #FBF3EE;
-    --tinta: #2B1B20;
-    --dourado: #D9A441;
-    --branco: #FFFDFB;
-}
-
-/* body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Poppins', sans-serif;
-} */
 
 .container {
-    max-width: 100%;
-    padding: 0;
-    margin-top: 216px;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px 4% 60px;
 }
 
 .feed-container {
     display: grid;
-    grid-template-columns: 0.4fr 1.5fr 0.5fr;
-    gap: 20px;
-    width: 100%;
-    padding: 20px;
-    box-sizing: border-box;
+    grid-template-columns: 240px minmax(0, 1fr) 280px;
+    gap: 28px;
+    align-items: start;
 }
 
-/*estilização dos posts*/
-#feed {
-    width: 100%;
-    margin: 0 auto;
-    border-radius: 25px;
-    padding: 15px;
+/* -------- filtro (esquerda) -------- */
+.barra-esquerda {
+    position: sticky;
+    top: 100px;
 }
-
-/* .imagem-post {
-    width: 100%;
-    height: 300px;
-    background: #f3f3f3;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-}
-
-.imagem-post img {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-} */
 
 .filtro {
-    margin-top: 5px;
-    background-color: var(--vinho-escuro);
-    color: white;
-    padding: 15px;
-    align-items: center;
-    border-radius: 25px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 20px;
+    box-shadow: var(--sombra-sm);
+}
+
+.filtro h3 {
+    font-size: 15px;
+    margin-bottom: 16px;
 }
 
 .categoria-opcoes {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 15px;
-    margin: 0 auto;
+    gap: 4px;
 }
 
-.barraEsquerda {
-    width: 100%;
-    margin: 0 auto;
-    background-color: #fca9aa;
-    border-radius: 25px;
-    padding: 15px;
-}
-
-/* .meuBadge {
-    background-color: #f7dfe8;
-    color: #7d2148;
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 16px;
-    font-weight: 500;
-
-}
-
-.infos {
-    flex: 1;
-    margin-left: 8px;
-    text-align: center;
-    gap: 5px;
-}
-
-.card-header {
+.filtro-option {
     display: flex;
     align-items: center;
+    gap: 10px;
+    padding: 10px 10px;
+    border-radius: var(--raio-sm);
+    font-size: 14px;
+    color: var(--texto-suave);
+    cursor: pointer;
+    transition: background-color .15s ease;
 }
 
-.info-post {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+.filtro-option:hover {
+    background: var(--vinho-suave);
 }
 
-.tipo {
-    margin-left: auto;
+.filtro-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    accent-color: var(--vinho);
+    flex-shrink: 0;
 }
 
-.card-body {
-    padding: 24px;
-}
-
-.card {
-    margin-bottom: 30px;
-} */
-
-.doacao-card {
-    width: 100%;
-    max-width: 980px;
-    margin: 20px auto;
-    padding: 14px;
-    box-sizing: border-box;
-    background-color: var(--vinho-escuro);
-    border: 3px solid --vinho;
-    border-radius: 18px;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-}
-
-
-
-
-.doacao-header {
-    display: grid;
-
-    grid-template-columns: 1fr 1fr 1fr;
-    align-items: center;
-
-    gap: 20px;
-
-    margin-bottom: 12px;
-}
-
-.info {
-    display: inline-flex;
-    align-items: center;
-
-    width: fit-content;
-
-    padding: 7px 12px;
-
-    background-color: var(--vinho);
-
-    border-radius: 15px;
-
-    font-size: 17px;
+.filtro-option:has(input:checked) {
+    color: var(--vinho-escuro);
     font-weight: 600;
 }
 
-.info strong {
-    margin-right: 5px;
-}
-
-
-
-
-.nome {
-    justify-self: start;
-}
-
-
-
-.tipo {
-    justify-self: center;
-}
-
-
-
-
-.data {
-    justify-self: end;
-}
-
-
-
-.doacao-imagens {
-    position: relative;
-
-    width: 100%;
-    height: 280px;
-
-    overflow: hidden;
-
-    border-radius: 12px;
-
-    background-color: #ddd;
-}
-
-.imagem-principal {
-    width: 100%;
-    height: 100%;
-
-    display: block;
-
-    object-fit: cover;
-}
-
-
-.indicadores {
-    position: absolute;
-
-    bottom: 8px;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    display: flex;
-    gap: 7px;
-}
-
-.indicador {
-    width: 8px;
-    height: 8px;
-
-    border-radius: 50%;
-
-    background-color: rgba(255, 255, 255, 0.7);
-}
-
-.indicador.ativo {
-    background-color: #ffffff;
-}
-
-
-
-.doacao-descricao {
-    margin-top: 12px;
-
-    padding: 15px 14px;
-
-    background-color: var(--vinho);
-
-    border-radius: 10px;
-
-    font-size: 18px;
-    font-weight: 600;
-}
-
-
-
-.doacao-informacoes {
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, 1fr);
-
-    gap: 12px;
-
-    margin-top: 12px;
-}
-
-.informacao {
+/* -------- feed central -------- */
+#feed {
     display: flex;
     flex-direction: column;
-
-    gap: 7px;
-
-    padding: 13px 12px;
-
-    background-color: var(--vinho);
-
-    border-radius: 10px;
-
+    gap: 20px;
     min-width: 0;
 }
 
-.titulo {
+#feed:empty::before {
+    content: "Nenhuma doação disponível no momento. Volte em breve!";
+    display: block;
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--texto-fraco);
+    background: var(--branco);
+    border: 1px dashed var(--borda-forte);
+    border-radius: var(--raio);
     font-size: 15px;
-
-    color: #f4dce1;
-
-    font-weight: 600;
 }
 
-.valor {
-    font-size: 17px;
-
-    color: #ffffff;
-
-    font-weight: 700;
-
-    word-wrap: break-word;
+/* -------- perfis próximos (direita) -------- */
+.barra-direita {
+    position: sticky;
+    top: 100px;
 }
 
-
-
-.doacao-observacoes {
-    margin-top: 12px;
-
-    padding: 14px;
-
-    background-color: var(--vinho);
-
-    border-radius: 10px;
-
-    font-size: 18px;
-    font-weight: 600;
+#perfisProximos {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 20px;
+    box-shadow: var(--sombra-sm);
 }
 
+#perfisProximos h3 {
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+/* -------- sidebar "mais opções" (mobile off-canvas) -------- */
 .sidebar {
     position: fixed;
-    top: 216px;
-    right: 5px;
-    width: 300px;
-    height: calc(100vh - 216px);
-    background-color: var(--vinho-escuro);
-    transition: transform 0.3s ease;
-    border-radius: 25px;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(320px, 85vw);
+    background: var(--branco);
+    box-shadow: var(--sombra-lg);
+    z-index: 1200;
+    padding: 24px;
+    transform: translateX(0);
+    transition: transform .25s ease;
+    overflow-y: auto;
 }
-
 
 .sidebar.escondida {
     transform: translateX(100%);
-    left: -1000px;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.sidebar-close {
+    border: none;
+    background: var(--vinho-suave);
+    color: var(--vinho);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-menu .link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 12px;
+    border-radius: var(--raio-sm);
+    color: var(--texto);
+    font-weight: 500;
+    font-size: 15px;
+    transition: background-color .15s ease;
+}
+
+.sidebar-menu .link:hover {
+    background: var(--vinho-suave);
+}
+
+.sidebar-menu .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.sidebar-menu .logout .link {
+    color: var(--perigo);
+}
+
+.sidebar-menu .logout .link:hover {
+    background: var(--perigo-bg);
+}
+
+@media (max-width: 1080px) {
+    .feed-container {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .barra-direita {
+        display: none;
+    }
+}
+
+@media (max-width: 780px) {
+    .feed-container {
+        grid-template-columns: 1fr;
+    }
+
+    .barra-esquerda {
+        position: static;
+    }
+
+    .filtro {
+        padding: 14px;
+    }
+
+    .categoria-opcoes {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .container {
+        padding-top: 20px;
+    }
 }

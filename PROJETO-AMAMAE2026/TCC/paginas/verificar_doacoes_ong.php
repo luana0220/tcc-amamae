@@ -65,17 +65,8 @@ $doacoes_pendentes = $stmt_doacoes->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verificar Doações - Amamae</title>
-    <link rel="stylesheet" href="css/usuario.css">
-    <style>
-        .verificacao-container { max-width: 800px; margin: 20px auto; padding: 20px; }
-        .doacao-item { background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #8b424d; }
-        .btn-acao { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin: 5px; }
-        .btn-confirmar { background: #78b486ff; color: white; }
-        .btn-negar { background: #c78389ff; color: white; }
-        .success-message { background: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin: 15px 0; }
-        .empty-state { text-align: center; padding: 40px; color: #6c757d; }
-        .acoes { margin-top: 15px; text-align: center; }
-    </style>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/usuario.css">
 </head>
 <body>
     <div class="navbar">

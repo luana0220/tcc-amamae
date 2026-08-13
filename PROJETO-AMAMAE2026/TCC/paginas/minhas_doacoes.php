@@ -28,18 +28,8 @@ $doacoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minhas Doações - Amamae</title>
+    <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/configuracoes.css">
-    <style>
-        .doacoes-container { max-width: 800px; margin: 20px auto; padding: 20px; }
-        .doacao-item { background: #f8f9fa; padding: 15px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #8b424d; }
-        .status-confirmada { border-left-color: #28a745; }
-        .status-pendente { border-left-color: #ffc107; }
-        .status-nao_realizada { border-left-color: #dc3545; }
-        .status-badge { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
-        .confirmada { background: #d4edda; color: #155724; }
-        .pendente { background: #fff3cd; color: #856404; }
-        .nao_realizada { background: #f8d7da; color: #721c24; }
-    </style>
 </head>
 <body>
     <div class="navbar">

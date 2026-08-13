@@ -1,0 +1,339 @@
+/* ==========================================================================
+   Amamãe — paginas/usuario.php (perfil) e paginas/verificar_doacoes_ong.php
+   Depende de css/base.css.
+   ========================================================================== */
+
+body {
+    background: var(--creme);
+    min-height: 100vh;
+}
+
+/* -------- navbar simples -------- */
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 14px 6%;
+    background: var(--vinho);
+}
+
+.navbar .Logo {
+    height: 40px;
+}
+
+.main-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 6% 60px;
+}
+
+/* -------- cabeçalho do perfil -------- */
+.profile-header {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-lg);
+    box-shadow: var(--sombra-sm);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px 32px;
+    margin-bottom: 28px;
+}
+
+.profile-image-container {
+    grid-row: span 2;
+}
+
+.profile-image {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--blush);
+}
+
+.profile-name {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.profile-type {
+    font-size: 13.5px;
+    color: var(--texto-fraco);
+    text-transform: capitalize;
+    margin-bottom: 16px;
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.profile-actions button,
+.btn-mensagem,
+.btn-verificar {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alvo-toque);
+    padding: 11px 22px;
+    border-radius: var(--raio-pill);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--vinho);
+    background: var(--vinho);
+    color: var(--branco);
+    transition: background-color .15s ease;
+}
+
+.profile-actions button:hover,
+.btn-mensagem:hover,
+.btn-verificar:hover {
+    background: var(--vinho-escuro);
+    border-color: var(--vinho-escuro);
+    color: var(--branco);
+}
+
+#btnAlterarFoto {
+    background: transparent;
+    color: var(--vinho);
+}
+
+#btnAlterarFoto:hover {
+    background: var(--vinho-suave);
+    color: var(--vinho-escuro);
+}
+
+.contact-info {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--borda);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.contact-item img {
+    width: 18px;
+    height: 18px;
+    opacity: .7;
+}
+
+.contact-item p {
+    color: var(--texto);
+}
+
+/* -------- descrição (ONG) -------- */
+.description-section {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-lg);
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    box-shadow: var(--sombra-sm);
+}
+
+.description-section h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.description-content p {
+    line-height: 1.7;
+}
+
+/* -------- formulário de edição -------- */
+#containerEditarPerfil {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-lg);
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    box-shadow: var(--sombra-sm);
+}
+
+#formEditarPerfil label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vinho-escuro);
+    margin-bottom: 16px;
+}
+
+#formEditarPerfil label input,
+#formEditarPerfil label textarea {
+    margin-top: 6px;
+    font-weight: 400;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+#salvarEditarPerfil {
+    flex: 1;
+}
+
+#btnCancelarEdicao {
+    background: transparent;
+    color: var(--vinho);
+    border: 1.5px solid var(--borda-forte);
+}
+
+#btnCancelarEdicao:hover {
+    border-color: var(--vinho);
+    background: var(--vinho-suave);
+    color: var(--vinho-escuro);
+}
+
+.postagens-anteriores h2 {
+    font-size: 19px;
+}
+
+/* ==========================================================================
+   Verificar Doações (ONG) — paginas/verificar_doacoes_ong.php
+   ========================================================================== */
+
+.verificacao-container {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-lg);
+    padding: 32px;
+    box-shadow: var(--sombra-sm);
+}
+
+.verificacao-container h1 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.verificacao-container > p {
+    margin-bottom: 20px;
+}
+
+.success-message {
+    background: var(--sucesso-bg);
+    color: var(--sucesso);
+    padding: 14px 18px;
+    border-radius: var(--raio-sm);
+    margin-bottom: 18px;
+    font-weight: 500;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--texto-fraco);
+}
+
+.empty-state h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.empty-state a {
+    display: inline-block;
+    margin-top: 16px;
+    background: var(--vinho);
+    color: var(--branco);
+    padding: 12px 26px;
+    border-radius: var(--raio-pill);
+    font-weight: 600;
+}
+
+.empty-state a:hover {
+    background: var(--vinho-escuro);
+}
+
+.doacoes-list h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.doacoes-list .doacao-item {
+    background: var(--creme);
+    padding: 20px 22px;
+    margin: 0 0 14px;
+    border-radius: var(--raio);
+    border-left: 4px solid var(--dourado);
+}
+
+.doacoes-list .doacao-item h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.doacoes-list .doacao-item p {
+    font-size: 14px;
+    margin: 2px 0;
+}
+
+.acoes {
+    margin-top: 16px;
+    text-align: center;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-acao {
+    padding: 11px 22px;
+    min-height: var(--alvo-toque);
+    border: none;
+    border-radius: var(--raio-pill);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.btn-confirmar {
+    background: var(--sucesso);
+    color: var(--branco);
+}
+
+.btn-confirmar:hover {
+    background: #256b43;
+}
+
+.btn-negar {
+    background: transparent;
+    color: var(--perigo);
+    border: 1.5px solid var(--perigo);
+}
+
+.btn-negar:hover {
+    background: var(--perigo-bg);
+}
+
+@media (max-width: 620px) {
+    .profile-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .profile-image-container {
+        grid-row: auto;
+        display: flex;
+        justify-content: center;
+    }
+
+    .contact-info {
+        grid-column: 1;
+        align-items: center;
+    }
+
+    .profile-actions {
+        justify-content: center;
+    }
+}

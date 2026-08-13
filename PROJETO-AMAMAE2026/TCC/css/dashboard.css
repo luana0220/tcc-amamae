@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Amamãe — paginas/dashboard.php
+   Reveste as classes cruas do Bootstrap com os tokens da marca, sem
+   alterar o HTML. Depende de css/base.css.
+   ========================================================================== */
+
+body.bg-light {
+    background: var(--creme) !important;
+    min-height: 100vh;
+}
+
+.navbar.bg-secondary {
+    background: var(--vinho) !important;
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--branco) !important;
+}
+
+.navbar .nav-link {
+    color: var(--branco) !important;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 16px !important;
+    border-radius: var(--raio-pill);
+    transition: background-color .15s ease;
+}
+
+.navbar .nav-link:hover {
+    background: rgba(255, 253, 251, 0.16);
+}
+
+.card {
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-lg) !important;
+    box-shadow: var(--sombra-sm);
+    overflow: hidden;
+    margin-top: 24px;
+}
+
+.card-header.bg-primary {
+    background: var(--vinho) !important;
+    border: none;
+    padding: 20px 24px;
+}
+
+.card-header h5 {
+    color: var(--branco) !important;
+    margin: 0;
+    font-size: 17px;
+}
+
+.card-body {
+    padding: 28px 24px;
+}
+
+.card-body h4 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.card-body p {
+    margin-bottom: 6px;
+}
+
+.card-body .btn-danger {
+    margin-top: 8px;
+}

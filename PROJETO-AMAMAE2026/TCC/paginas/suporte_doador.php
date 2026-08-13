@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Suporte_Doador - Amamãe</title>
     <link rel="icon" type="../image/x-icon" href="../image/heart.png">
+    <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/suporte.css">
 </head>
 

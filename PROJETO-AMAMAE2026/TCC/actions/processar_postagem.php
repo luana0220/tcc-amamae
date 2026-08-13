@@ -68,31 +68,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $postagem_id = $pdo->lastInsertId();
         $imagens_salvas = [];
-
+        
         if (!empty($_FILES['imagens']['name'][0])) {
-            $uploadDir = '../uploads/posts/';
+            $uploadDir = __DIR__ . '/../uploads/posts/';
             if (!is_dir($uploadDir)) {
-                mkdir($uploadDir, 0777, true);
+
+                if (!mkdir($uploadDir, 0755, true)) {
+
+                    echo json_encode(['success' => false, 'message' => 'Não foi possível criar a pasta de uploads.']);
+                    exit;
+                }
+
+            }
+
+            if (!is_writable($uploadDir)) {
+
+                echo json_encode(['success' => false, 'message' => 'A pasta de uploads não possui permissão de escrita.']);
+                exit;
             }
 
             for ($i = 0; $i < count($_FILES['imagens']['name']); $i++) {
+
                 if ($_FILES['imagens']['error'][$i] === UPLOAD_ERR_OK) {
+
                     $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+
                     $fileType = $_FILES['imagens']['type'][$i];
 
-                    if (!in_array($fileType, $allowedTypes)) {
-                        continue;
-                    }
+                    if (!in_array($fileType, $allowedTypes, true)) {
 
-                    $extensao = pathinfo($_FILES['imagens']['name'][$i], PATHINFO_EXTENSION);
+                        continue;
+
+                    }
+                    $extensao = strtolower(pathinfo($_FILES['imagens']['name'][$i], PATHINFO_EXTENSION));
+
                     $nomeArquivo = uniqid() . '_' . $postagem_id . '.' . $extensao;
                     $caminhoCompleto = $uploadDir . $nomeArquivo;
 
                     if (move_uploaded_file($_FILES['imagens']['tmp_name'][$i], $caminhoCompleto)) {
-                        $sqlImagem = "INSERT INTO postagem_imagens (postagem_id, caminho_imagem, ordem) VALUES (?, ?, ?)";
+                        $uploadDir = __DIR__ . '/../uploads/posts/';
+                        $sqlImagem = "INSERT INTO postagem_imagens(postagem_id, caminho_imagem, ordem) VALUES (?, ?, ?)";
                         $stmtImagem = $pdo->prepare($sqlImagem);
-                        $stmtImagem->execute([$postagem_id, $caminhoCompleto, $i]);
-
+                        $stmtImagem->execute([$postagem_id, $caminhoBanco, $i]);
                         $imagens_salvas[] = $nomeArquivo;
                     }
                 }

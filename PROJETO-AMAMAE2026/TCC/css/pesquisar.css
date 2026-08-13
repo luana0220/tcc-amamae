@@ -1,87 +1,160 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+/* ==========================================================================
+   Amamãe — pesquisar.html / paginas/pesquisar.php
+   Cobre também os fragmentos AJAX perfis_proximos.php e pesquisar_config.php
+   (cards .profile-card injetados dentro de #PerfisProximos/#searchresult).
+   Depende de css/base.css.
+   ========================================================================== */
 
 body {
-    background-color: #e7b4b4;
+    background: var(--creme);
 }
 
 .conteudo {
-    margin-top: 216px;
+    padding: 100px 4% 60px;
 }
 
 .search {
     display: flex;
     align-items: center;
-    border: 1px solid #ccc;
-    background: #8b263e;
-    width: 400px;
-    /* margin: 20px auto; */
-    border-radius: 20px;
-    padding: 5px 10px;
-    color: #ccc;
-    width: 100%;
+    gap: 10px;
+    background: var(--branco);
+    border: 1.5px solid var(--borda);
+    border-radius: var(--raio-pill);
+    padding: 6px 8px 6px 18px;
+    transition: border-color .15s ease, box-shadow .15s ease;
 }
 
-#searchInput {
-    padding: 8px;
+.search:focus-within {
+    border-color: var(--vinho);
+    box-shadow: 0 0 0 4px var(--vinho-suave);
+}
+
+.search .material-symbols-outlined {
+    color: var(--vinho);
+    font-size: 22px;
+}
+
+.search input {
     border: none;
-    background-color: transparent;
-    width: 100%;
+    min-height: 40px;
+    padding: 6px 4px;
+    background: transparent;
+}
+
+.search input:focus {
+    box-shadow: none;
     outline: none;
 }
 
-.search label {
-    height: 20px;
-}
-
-input::placeholder {
-    color: white
-}
-
-/* .card-container {
+/* -------- resultado de busca em cards (pesquisar.html) -------- */
+.card-container {
+    max-width: 640px;
+    margin: 24px auto 0;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-} */
+    flex-direction: column;
+    gap: 12px;
+}
 
-/* .card {
-    width: 300px;
-    background-color: #8b424d;
-    border: 1px solid #e0e0e0;
-    border-radius: 10px;
-    margin: 10px;
-    padding: 10px 20px;
-    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
-} */
+/* -------- página completa pesquisar.php -------- */
+.conteudo .card.shadow-sm {
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-lg);
+    box-shadow: var(--sombra-sm) !important;
+}
 
-.filtro {
+aside.filtro {
+    margin: 20px 0;
+    padding: 16px;
+    background: var(--creme);
+    border-radius: var(--raio);
+}
 
-    background-color: #8b263e;
-    color: white;
-    padding: 10px;
-    align-items: center;
-    border-radius: 25px;
+aside.filtro h5,
+aside.filtro h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--vinho-escuro);
+    margin-bottom: 10px;
 }
 
 .categoria-opcoes {
-    /* flex-direction: column; */
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    padding: 15px;
-    margin: 0 auto;
-    font-weight: bold;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-/* .barraEsquerda {
-    width: 100%;
-    margin: 0 auto;
-    background-color: #fca9aa;
-    border-radius: 25px;
-    padding: 15px;
-} */
+.filtro-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--raio-pill);
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease;
+}
+
+.filtro-option:hover {
+    border-color: var(--vinho);
+}
+
+.filtro-option input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    accent-color: var(--vinho);
+}
+
+.filtro-option:has(input:checked) {
+    border-color: var(--vinho);
+    background: var(--vinho-suave);
+    color: var(--vinho-escuro);
+    font-weight: 600;
+}
+
+#searchresult,
+#PerfisProximos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* -------- cartão de perfil (fragmentos AJAX) -------- */
+.profile-card {
+    border: 1px solid var(--borda) !important;
+    border-radius: var(--raio) !important;
+    box-shadow: none !important;
+    transition: border-color .15s ease, transform .15s ease;
+}
+
+.profile-card:hover {
+    border-color: var(--vinho) !important;
+    transform: translateY(-2px);
+}
+
+.profile-card .card-body {
+    padding: 14px 16px;
+}
+
+.profile-card img.rounded-circle {
+    object-fit: cover;
+    border: 2px solid var(--blush);
+}
+
+.profile-card h6 {
+    font-size: 15px;
+    color: var(--tinta);
+}
+
+.profile-card .bi-chevron-right {
+    color: var(--texto-fraco);
+}
+
+@media (max-width: 640px) {
+    .conteudo {
+        padding-top: 84px;
+    }
+}

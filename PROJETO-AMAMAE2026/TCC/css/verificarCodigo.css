@@ -1,199 +1,121 @@
-/* body {
-    font-family: Arial, sans-serif;
-    color: #333;
-}
-
-
-.container {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 20px;
-    background: #f9f9f9;
-    border-radius: 8px;
-    align-items: center;
-    justify-content: center;
-}
-
-h2 {
-    background: #8b424d;
-    color: white;
-    padding: 10px;
-    text-align: center;
-    border-radius: 6px;
-}
-
-p {
-    font-weight: 550;
-    justify-content: center;
-    align-items: center;
-}
-
-.codigo-container {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    padding-bottom: 10px;
-}
-
-.codigo-input {
-    width: 50px;
-    height: 55px;
-
-    text-align: center;
-    font-size: 24px;
-    font-weight: bold;
-
-    border: 1px solid #ccc;
-    border-radius: 8px;
-} */
+/* ==========================================================================
+   Amamãe — actions/verificarCodigo.php
+   Depende de css/base.css.
+   ========================================================================== */
 
 body {
-    background: #f4f4f4;
+    background: var(--creme);
     min-height: 100vh;
-
     display: flex;
-    justify-content: center;
     align-items: center;
-
-    font-family: Arial, Helvetica, sans-serif;
+    justify-content: center;
+    padding: 40px 6%;
 }
 
 .container-verificacao {
     width: 100%;
-    max-width: 520px;
-    padding: 20px;
+    display: flex;
+    justify-content: center;
 }
 
 .card-verificacao {
-
-    background: #fff;
-
-    border-radius: 16px;
-
-    padding: 35px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
-
-}
-
-.cabecalho {
-
+    width: 100%;
+    max-width: 440px;
+    background: var(--branco);
+    border-radius: var(--raio-lg);
+    box-shadow: var(--sombra);
+    padding: 40px 36px;
     text-align: center;
-
-    margin-bottom: 25px;
-
 }
 
 .cabecalho h2 {
-
-    color: #8b424d;
-
-    margin-bottom: 15px;
-
+    font-size: 22px;
+    margin-bottom: 10px;
 }
 
 .descricao {
-
-    color: #666;
-
-    margin-bottom: 5px;
-
+    color: var(--texto-suave);
+    font-size: 14.5px;
+    margin-bottom: 2px;
 }
 
 .email {
-
-    font-weight: bold;
-
-    color: #8b424d;
-
-    font-size: 18px;
-
+    font-weight: 700;
+    color: var(--vinho-escuro);
+    margin-bottom: 20px;
 }
 
 .temporizador {
-
-    text-align: center;
-
-    margin-bottom: 25px;
-
-    color: #777;
-
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--aviso-bg);
+    color: var(--aviso);
+    padding: 8px 18px;
+    border-radius: var(--raio-pill);
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 24px;
 }
 
 .codigo-container {
-
     display: flex;
-
     justify-content: center;
-
     gap: 10px;
-
     margin-bottom: 20px;
-
 }
 
 .codigo-input {
-
-    width: 55px;
-
-    height: 60px;
-
-    border: 2px solid #ddd;
-
-    border-radius: 10px;
-
+    width: 46px;
+    min-height: 52px;
     text-align: center;
-
-    font-size: 26px;
-
-    font-weight: bold;
-
+    font-size: 22px;
+    font-weight: 700;
+    font-family: var(--fonte-mono);
+    padding: 0;
+    color: var(--vinho-escuro);
 }
 
-.codigo-input:focus {
-
-    border-color: #8b424d;
-
-    outline: none;
-
+.codigo-input:disabled {
+    background: var(--creme);
+    opacity: .6;
 }
 
 .tentativas {
+    font-size: 13px;
+    color: var(--texto-fraco);
+    margin-bottom: 4px;
+}
 
-    text-align: center;
-
-    margin-top: 15px;
-
-    color: #555;
-
+.tentativas strong {
+    color: var(--texto);
 }
 
 .acoes {
-
-    margin-top: 30px;
-
     display: flex;
-
-    flex-direction: column;
-
-    gap: 10px;
-
-    align-items: center;
-
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+    font-size: 13.5px;
+    flex-wrap: wrap;
 }
 
 .acoes a {
-
-    text-decoration: none;
-
-    color: #8b424d;
-
     font-weight: 600;
-
 }
 
 .acoes a:hover {
-
     text-decoration: underline;
+}
 
+@media (max-width: 460px) {
+    .card-verificacao {
+        padding: 32px 20px;
+    }
+
+    .codigo-input {
+        width: 40px;
+        min-height: 46px;
+        font-size: 19px;
+    }
 }

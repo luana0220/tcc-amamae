@@ -1,87 +1,94 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+/* ==========================================================================
+   Amamãe — TipoDeUsuarioCadastro.php / TipoDeUsuarioLogin.php
+   Depende de css/base.css.
+   ========================================================================== */
 
 body {
-    background-color: #FCA9AA;
-    font-family: 'Poppins', sans-serif;
+    background: var(--creme);
+    min-height: 100vh;
 }
 
 .container {
-    /*display: flex;*/
-    max-width: 1000px;
-    margin: 6% auto;
-    background-color: #8B263E;
-    border-radius: 15px;
-    overflow: hidden;
-    align-items: center;
-    padding: 20px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-}
-
-.container-titulo {
-    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 6% 60px;
     text-align: center;
 }
 
-
-.container-titulo p {
-    color: #c5c2c2;
-    font-weight: 600;
-    font-size: 17px;
-    margin-top: 5px;
+.container-titulo {
+    margin-bottom: 48px;
 }
 
 .titulo {
-    font-weight: bold;
-    color: #f1ede6;
-    margin-top: 15px;
-    margin-bottom: 0px;
+    font-size: clamp(26px, 3.4vw, 36px);
+    margin-bottom: 10px;
+}
+
+.container-titulo p {
+    font-size: 16px;
+    color: var(--texto-suave);
 }
 
 .container-selecao {
     display: flex;
-    justify-content: center;
-    gap: 35px;
     flex-wrap: wrap;
-    margin-top: 40px;
+    justify-content: center;
+    gap: 28px;
 }
 
-.card {
-    background-color: #FFFFFF;
-    border: none;
-    border-radius: 20px;
-    padding: 15px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-    transition: 0.3s;
+.container-selecao .card {
+    width: 260px !important;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-lg);
+    overflow: hidden;
+    background: var(--branco);
+    box-shadow: var(--sombra-sm);
+    transition: transform .2s ease, box-shadow .2s ease;
+    display: flex;
+    flex-direction: column-reverse;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+.container-selecao .card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra);
 }
 
-.card img {
-    border-radius: 15px;
+.card-img-top {
+    height: 190px;
     width: 100%;
-    height: 320px;
     object-fit: cover;
 }
 
-.card-header{
+.card-header {
     background: transparent;
     border: none;
-    text-align: center;
-    margin-bottom: 10px;
+    padding: 22px 18px;
 }
 
-.btnTipoUser{
-    background-color: #E23260;
-    color: white;
-    border-radius: 15px;
-    padding: 10px 20px;
-    font-weight: bold;
+.btnTipoUser {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    background: var(--vinho);
+    color: var(--branco);
+    border-color: var(--vinho);
+    font-size: 15px;
+    padding: 13px 16px;
 }
 
-.btnTipoUser:hover{
-    background-color: #8B263E;
-    color: white;
+.btnTipoUser:hover {
+    background: var(--vinho-escuro);
+    border-color: var(--vinho-escuro);
+    color: var(--branco);
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding-top: 84px;
+    }
+
+    .container-selecao .card {
+        width: 100% !important;
+        max-width: 320px;
+    }
 }

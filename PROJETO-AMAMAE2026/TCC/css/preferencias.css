@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Amamãe — paginas/preferencias.php
+   Depende de css/base.css.
+   ========================================================================== */
+
+body {
+    background: var(--creme);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 6%;
+}
+
+.preferencias-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--branco);
+    border-radius: var(--raio-lg);
+    box-shadow: var(--sombra);
+    padding: 40px 36px;
+}
+
+.preferencias-card h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.preferencias-intro {
+    color: var(--texto-suave);
+    font-size: 14.5px;
+    margin-bottom: 28px;
+}
+
+.pref-item {
+    margin-bottom: 20px;
+}
+
+.pref-item:last-child {
+    margin-bottom: 0;
+}
+
+.pref-item label {
+    margin-bottom: 8px;
+}

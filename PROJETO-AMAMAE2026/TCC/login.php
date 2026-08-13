@@ -41,8 +41,8 @@ $titulos = [
     <title>Amamãe - Login</title>
     <link rel="icon" type="image/x-icon" href="image/heart.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/login.css" />
-    <link rel="stylesheet" href="css responsivo/login_responsivo.css" />
 </head>
 
 <body>
@@ -79,13 +79,13 @@ $titulos = [
 
         <div class="login">
             <div class="tabContainer">
-                <a href="login.php" title="Login Mãe">
+                <a href="login.php?tipo=mae" title="Login Mãe">
                     <div class="tab <?= $tipoLogin === 'mae' ? 'active' : '' ?>">Mamãe</div>
                 </a>
-                <a href="login.php" title="Login Doador">
+                <a href="login.php?tipo=doador" title="Login Doador">
                     <div class="tab <?= $tipoLogin === 'doador' ? 'active' : '' ?>">Doador</div>
                 </a>
-                <a href="login.php?" title="Login ONG">
+                <a href="login.php?tipo=ong" title="Login ONG">
                     <div class="tab <?= $tipoLogin === 'ong' ? 'active' : '' ?>">ONG</div>
                 </a>
             </div>

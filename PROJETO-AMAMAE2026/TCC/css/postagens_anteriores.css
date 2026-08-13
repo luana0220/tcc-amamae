@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Amamãe — grade de "postagens anteriores" em paginas/usuario.php
+   Depende de css/base.css e css/postagens_carrossel.css (reaproveita
+   .imagem-post/estilos de card definidos em postagens.css quando presente).
+   ========================================================================== */
+
+.postagens-anteriores {
+    margin-top: var(--espaco-7);
+}
+
+.postagens-anteriores h3 {
+    font-size: 18px;
+    margin-bottom: var(--espaco-4);
+}
+
+.postagens-anteriores #feed {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.postagens-anteriores #feed:empty::before {
+    content: "Nenhuma postagem ainda.";
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 560px) {
+    .postagens-anteriores #feed {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,165 +1,154 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+/* ==========================================================================
+   Amamãe — cadastro.php
+   Depende de css/base.css.
+   ========================================================================== */
 
 body {
-    background-color: #FCA9AA;
-    font-family: 'Poppins', sans-serif;
+    background: var(--creme);
+    min-height: 100vh;
 }
 
 .containerCadastro {
-    max-width: 800px;
-    display: flex;
-    margin: 6% auto;
-    flex-direction: column;
-    align-items: center;
-    gap: 40px;
-    background-color: #fff3ec;
-    border-radius: 15px;
-    overflow: hidden;
-    align-items: center;
-    padding: 20px;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
 }
 
+/* -------- painel esquerdo: acolhimento -------- */
+/* sticky + altura da viewport: sem isso, o painel centraliza dentro de uma
+   coluna do grid do tamanho do formulário inteiro (que é bem mais alto que
+   a tela), então o texto de boas-vindas acaba fora da área visível. */
 .avisoLogin {
-    width: 100%;
-    max-width: 900px;
-    background-color: #8B263E;
-    color: white;
-    border-radius: 10px;
-    margin: 10px;
-    padding: 10px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: var(--vinho);
+    color: var(--branco);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 64px 8%;
 }
 
 .avisoLogin h4 {
-    font-weight: bold;
-    font-size: medium;
+    font-size: 32px;
+    color: var(--branco);
+    margin-bottom: 16px;
+}
+
+.avisoLogin p {
+    color: rgba(255, 253, 251, 0.85);
+    font-size: 16px;
+    margin-bottom: 32px;
+    max-width: 380px;
 }
 
 .avisoLogin small {
-    font-size: medium;
-    font-weight: 600;
+    color: rgba(255, 253, 251, 0.75);
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 .btnLogin {
-    background-color: #E23260;
-    color: white;
-    width: 200px;
-    height: 20px;
-    font-size: 15px;
-    border-radius: 5px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-decoration: none;
+    margin-top: 12px;
+    background: var(--branco);
+    color: var(--vinho);
+    border-color: var(--branco);
 }
 
-.cadastro-right {
-    flex: 2;
-    padding: 20px;
-    background-color: #fff3ec;
+.btnLogin:hover {
+    background: var(--blush);
+    border-color: var(--blush);
+    color: var(--vinho-escuro);
+}
+
+/* -------- painel direito: formulário -------- */
+.cadastro {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    padding: 48px 8%;
 }
 
 .tabContainer {
     display: flex;
-    gap: 10px;
-    position: absolute;
-    top: -25px;
-    left: 40px;
-    z-index: 10;
+    background: var(--branco);
+    border-radius: var(--raio-pill);
+    padding: 6px;
+    margin-bottom: 28px;
+    box-shadow: var(--sombra-sm);
+    width: 100%;
+    max-width: 440px;
 }
 
 .tabContainer a {
-    text-decoration: none;
+    flex: 1;
 }
 
 .tab {
-    background-color: #d48a85;
-    padding: 8px 26px;
-    border-radius: 22px 22px 0 0;
-    font-weight: 800;
-    color: #fff3ec;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 90px;
     text-align: center;
-    position: relative;
-    transition: top 0.12s ease, transform 0.12s ease;
-    box-shadow: none;
-    top: 0;
-}
-
-.tab.active {
-    background-color: rgb(173, 91, 91);
-    top: -2px;
-    font-size: 1.05em;
-    padding: 10px 30px;
-    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.06);
-    transform: translateY(0);
+    padding: 12px 10px;
+    border-radius: var(--raio-pill);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto-suave);
+    transition: background-color .18s ease, color .18s ease;
 }
 
 .tab:hover {
-    transform: translateY(-2px);
+    color: var(--vinho);
+}
+
+.tab.active {
+    background: var(--vinho);
+    color: var(--branco);
 }
 
 .cadastro-box {
     width: 100%;
-    max-width: 900px;
-    background-color: #8B263E;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-    position: relative;
+    max-width: 440px;
+    background: var(--branco);
+    border-radius: var(--raio-lg);
+    padding: 40px 36px;
+    box-shadow: var(--sombra);
 }
 
-.cadastro {
-    position: relative;
+.cadastro-box h4 {
+    font-size: 22px;
+    margin-bottom: 24px !important;
+}
+
+.cadastro-box .btn {
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    margin-top: 8px;
+    background: var(--vinho);
+    color: var(--branco);
+    border-color: var(--vinho);
 }
 
-.cadastro label {
-    color: #fff3ec;
-    font-weight: bold;
+.cadastro-box .btn:hover {
+    background: var(--vinho-escuro);
 }
 
-.cadastro input {
-    margin-bottom: 15px;
-}
+@media (max-width: 900px) {
+    .containerCadastro {
+        grid-template-columns: 1fr;
+    }
 
-.cadastro button {
-    background-color: #d48a85;
-    border: none;
-    font-weight: bold;
-}
+    .avisoLogin {
+        position: static;
+        height: auto;
+        padding: 48px 8% 32px;
+        text-align: center;
+        align-items: center;
+    }
 
-.cadastro button:hover {
-    background-color: #b36a65;
-}
+    .avisoLogin p {
+        max-width: none;
+    }
 
-.cadastro h4 {
-    font-weight: bold;
-    margin-bottom: 15px;
-    color: #fff3ec;
-}
-
-.btn-home {
-    display: inline-block;
-    border-radius: 6px;
-    text-decoration: none;
-    margin-top: 20px;
-    margin-left: 20px;
-}
-
-.btn-home:hover {
-    cursor: pointer;
-}
-
-.erros {
-    color: red;
+    .cadastro-box {
+        padding: 32px 24px;
+    }
 }

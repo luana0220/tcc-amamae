@@ -1,16 +1,18 @@
 <?php
 session_start();
-require_once '../config/conexao.php'; 
+require_once '../config/conexao.php';
 
-if (!isset($_SESSION['usuario_id'])) exit;
+if (!isset($_SESSION['usuario_id']))
+    exit;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['fotoPerfil'])) {
     $arquivo = $_FILES['fotoPerfil'];
     $ext = strtolower(pathinfo($arquivo['name'], PATHINFO_EXTENSION));
 
-    if ($ext !== 'jpg' && $ext !== 'jpeg') die("Apenas JPG permitido.");
+    if ($ext !== 'jpg' && $ext !== 'jpeg')
+        die("Apenas JPG permitido.");
 
-    $tamanho = 150; 
+    $tamanho = 150;
 
     $imagem = imagecreatefromjpeg($arquivo['tmp_name']);
     $largura = imagesx($imagem);
@@ -22,12 +24,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['fotoPerfil'])) {
     $nova = imagecreatetruecolor($tamanho, $tamanho);
     imagecopyresampled($nova, $imagem, 0, 0, $x, $y, $tamanho, $tamanho, $min, $min);
 
-    $pasta = 'uploads/perfis/';
-    if (!is_dir($pasta)) mkdir($pasta, 0755, true);
-    $novoNome = uniqid() . ".jpg";
+    $pasta = __DIR__ . '/../uploads/perfis/';
+    if (!is_dir($pasta)) {
+        if (!mkdir($pasta, 0755, true)) {
+            die('Não foi possível criar a pasta.');
+        }
+    }
+    $novoNome = 'perfil_' . $_SESSION['usuario_id'] . '_' . uniqid() . '.jpg';
     $caminhoCompleto = $pasta . $novoNome;
-
-    imagejpeg($nova, $caminhoCompleto, 90);
+    if (!imagejpeg($nova, $caminhoCompleto, 90)) {
+        die('Não foi possível salvar a imagem.');
+    }
 
     imagedestroy($imagem);
     imagedestroy($nova);

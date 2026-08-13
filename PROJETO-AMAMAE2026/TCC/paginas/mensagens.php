@@ -75,6 +75,7 @@ if ($destinatario_id) {
 <head>
     <meta charset="UTF-8">
     <title>Mensagens</title>
+    <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/mensagens.css">
 </head>
 

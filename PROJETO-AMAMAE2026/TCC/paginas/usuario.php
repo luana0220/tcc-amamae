@@ -55,6 +55,7 @@ $show_message_button = !$is_own_profile &&
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amamae - Perfil</title>
     <link rel="icon" type="../image/x-icon" href="../image/heart.png">
+    <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/postagens_anteriores.css">
     <link rel="stylesheet" href="../css/postagens_carrossel.css">
     <link rel="stylesheet" href="../css/usuario.css">
@@ -91,9 +92,9 @@ $show_message_button = !$is_own_profile &&
                     <div class="profile-actions">
                         <form id="formFotoPerfil" enctype="multipart/form-data" method="post" action="../actions/upload_foto.php">
                             <input type="file" id="fotoPerfil" name="fotoPerfil" accept="image/*" style="display:none" />
-                            <button type="button" id="btnAlterarFoto">Alterar Foto</button>
+                            <button type="button" id="btnAlterarFoto" onclick="openAlterarFoto()">Alterar Foto</button>
                         </form>
-                        <button id="btnEditarPerfil" type="button">Editar Perfil</button>
+                        <button id="btnEditarPerfil" type="button" onclick="openEditarPerfil()">Editar Perfil</button>
                     </div>
                 <?php elseif ($show_message_button): ?>
                     <div class="profile-actions">
@@ -220,7 +221,7 @@ $show_message_button = !$is_own_profile &&
         const usuarioId = <?php echo $profile_user_id; ?>;
         const showPosts = <?php echo $show_posts ? 'true' : 'false'; ?>;
     </script>
-    <script src="js/usuario.js"></script>
+    <script src="../js/usuario.js"></script>
 </body>
 
 </html>

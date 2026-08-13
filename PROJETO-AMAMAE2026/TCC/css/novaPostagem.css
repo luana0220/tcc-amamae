@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Amamãe — botão "nova postagem" + modal (includes/formulario_Postagem.php)
+   Depende de css/base.css e css/formularios_Doacao.css (estilo de overlay
+   compartilhado). Esta folha cuida do gatilho e das particularidades do
+   formulário de nova doação (upload de imagens).
+   ========================================================================== */
+
+.novaPostagem-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: var(--vinho);
+    color: var(--branco);
+    border: none;
+    border-radius: var(--raio-sm);
+    padding: 14px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: var(--alvo-toque);
+    transition: background-color .15s ease;
+}
+
+.novaPostagem-btn .icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.novaPostagem-btn:hover {
+    background: var(--vinho-escuro);
+}
+
+#form-nova-postagem#form-nova-postagem {
+    z-index: 1400;
+}
+
+.upload-area {
+    border: 2px dashed var(--borda-forte);
+    border-radius: var(--raio);
+    padding: 24px;
+    text-align: center;
+    margin: 8px 0 16px;
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+
+.upload-area:hover {
+    border-color: var(--vinho);
+    background: var(--vinho-suave);
+}
+
+.upload-placeholder p {
+    color: var(--vinho);
+    font-weight: 600;
+    font-size: 14.5px;
+    margin-bottom: 4px;
+}
+
+.upload-placeholder span {
+    color: var(--texto-fraco);
+    font-size: 12.5px;
+}
+
+.images-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.images-preview img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: var(--raio-sm);
+    border: 1px solid var(--borda);
+}

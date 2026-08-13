@@ -1,181 +1,167 @@
-:root {
-    --bg-body: #e7b4b4;
-    --primary-color: #8b424d;
-    --secondary-color: #732f3f;
-    --text-light: #fff4eb;
-    --button-hover: #b24755;
-    --card-bg: #e7b4b4;
-    --bg-container: #fff3ec;
-    --bg-left: #6a1e2d;
-    --color-left-text: #fff3ec;
-    --color-left-link: #fff3ec;
-    --button-bg: #d48a85;
-    --button-hover-bg: #b36a65;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html,
-body {
-    height: 100%;
-    overflow-x: hidden;
-}
+/* ==========================================================================
+   Amamãe — suporte.php (hub) + suporte_doador/mae/ong.php (FAQ)
+   Depende de css/base.css.
+   ========================================================================== */
 
 body {
-    background-color: var(--bg-body);
-    font-family: 'Arial', sans-serif;
+    background: var(--creme);
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
 }
 
+/* -------- cabeçalho simples -------- */
 .titulo {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    padding: 30px 20px;
-    color: var(--text-light);
-    text-align: center;
-    position: relative;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 6%;
+    background: var(--vinho);
+    color: var(--branco);
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .titulo h2 {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-bottom: 10px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    color: var(--branco);
+    font-size: 22px;
 }
 
 .buttons {
     display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 20px;
-    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .button {
-    background: var(--text-light);
-    color: var(--primary-color);
-    padding: 12px 25px;
-    text-decoration: none;
-    font-weight: bold;
-    font-family: 'Arial', sans-serif;
-    transition: all 0.3s ease;
-    border-radius: 25px;
-    border: 2px solid transparent;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 9px 20px;
+    border-radius: var(--raio-pill);
+    background: rgba(255, 253, 251, 0.14);
+    color: var(--branco);
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background-color .15s ease;
 }
 
 .button:hover {
-    background: var(--button-hover);
-    color: var(--text-light);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 253, 251, 0.26);
 }
 
+/* -------- hub de seleção (suporte.php) -------- */
 .container {
-    display: flex;
-    max-width: 900px;
-    width: 100%;
+    max-width: 1100px;
     margin: 0 auto;
-    background-color: var(--bg-container);
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    margin-top: 40px;
-}
-
-.container-left {
-    background-color: var(--bg-left);
-    color: var(--color-left-text);
-    flex: 1;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    padding: 64px 6%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
 }
 
 .container-left h2 {
-    color: var(--color-left-text);
-    font-weight: bold;
-    margin-bottom: 15px;
-    font-size: 22px;
+    font-size: clamp(24px, 3vw, 32px);
+    margin-bottom: 12px;
 }
 
-.container-left a {
-    color: var(--color-left-text);
-    text-decoration: underline;
+.container-left p {
+    font-size: 16px;
 }
 
-.container-right {
-    flex: 2;
-    padding: 20px;
-    display: flex;
+.div2 .buttons {
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    gap: 14px;
 }
 
 .button2 {
-    display: inline-block;
-    margin: 5px 0;
-    padding: 10px 20px;
-    text-decoration: none;
-    font-weight: bold;
-    color: var(--bg-container);
-    background-color: var(--button-bg);
-    border-radius: 25px;
-    transition: background-color 0.3s;
-    width: 100%;
-    max-width: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 58px;
+    padding: 16px 24px;
+    border-radius: var(--raio);
+    background: var(--branco);
+    border: 1.5px solid var(--borda);
+    color: var(--vinho-escuro);
+    font-weight: 600;
+    font-size: 15.5px;
+    box-shadow: var(--sombra-sm);
+    transition: border-color .15s ease, transform .15s ease, background-color .15s ease;
 }
 
 .button2:hover {
-    background-color: var(--button-hover-bg);
+    border-color: var(--vinho);
+    background: var(--vinho-suave);
+    transform: translateY(-2px);
 }
 
-.div2 {
-    background-color: var(--bg-left);
-    padding: 40px 30px;
-    border-radius: 15px;
-    width: 100%;
+/* -------- FAQ (suporte_doador/mae/ong.php) -------- */
+.faq-container {
+    max-width: 760px;
+    margin: 40px auto 60px;
+    padding: 0 6%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-}
-
-.faq-container {
-    max-width: 700px;
-    margin: 0 auto;
+    gap: 12px;
 }
 
 .item {
-    background-color: #8b424d;
-    border-radius: 10px;
-    margin-top: 10px;
-    padding: 15px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 18px 22px;
     cursor: pointer;
-    transition: background-color 0.3s;
-    color: #fff3ec;
+    box-shadow: var(--sombra-sm);
+    transition: border-color .15s ease;
 }
 
 .item:hover {
-    background-color: #d48a85;
+    border-color: var(--borda-forte);
 }
 
 .duvida {
-    font-weight: bold;
-    color: #fff3ec;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--vinho-escuro);
 }
 
+.duvida::after {
+    content: '+';
+    font-size: 20px;
+    color: var(--vinho);
+    flex-shrink: 0;
+    margin-left: 12px;
+    transition: transform .2s ease;
+}
+
+.item:has(.resposta[style*="max-height"]) .duvida::after {
+    transform: rotate(45deg);
+}
 
 .resposta {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.3s ease;
-    margin-top: 10px;
+    transition: max-height .3s ease;
+    color: var(--texto-suave);
+    font-size: 14.5px;
+    line-height: 1.7;
+    padding-top: 0;
+}
+
+.item:has(.resposta[style*="max-height"]) .resposta {
+    padding-top: 12px;
+}
+
+@media (max-width: 820px) {
+    .container {
+        grid-template-columns: 1fr;
+        padding-top: 48px;
+    }
+
+    .titulo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }

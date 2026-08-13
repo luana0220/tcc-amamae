@@ -1,106 +1,186 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
-* {
-    margin: 0;
-    padding: 0;
-    font-family: 'Poppins', sans-serif;
-    box-sizing: border-box;
-}
+/* ==========================================================================
+   Amamãe — Cabeçalho das páginas logadas
+   Usado por includes/headers/headerFeed.php e headerPagina.php
+   Requer css/base.css carregado antes.
+   ========================================================================== */
 
 header {
-    background-color: #8b263e;
-    padding: 15px;
-    position: fixed;
+    background: var(--vinho);
+    padding: 14px 6% 18px;
+    position: sticky;
     top: 0;
     left: 0;
     right: 0;
     z-index: 1000;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    box-sizing: border-box;
+    gap: 14px;
+    box-shadow: var(--sombra-sm);
 }
-
-#icon {
-    width: 90px;
-    height: 80px;
-    transition: transform 0.7s ease;
-    cursor: pointer;
-}
-
-#icon:hover {
-    transform: scale(1.2, 1.2);
-}
-
-.icones {
-    margin: 10px 5px;
-    background-color: #FCA9AA;
-    padding: 0;
-    border-radius: 20px;
-    max-width: 100%;
-    display: flex;
-    justify-content: space-between;
-}
-
-.perfil {
-    border-radius: 50%;
-    width: 80px;
-    height: 80px;
-
-    background-color: palevioletred;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 2px solid wheat;
-}
-
-.Usuario {
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    border: 2px solid #8b263e;
-}
-
-.ladoEsquerdo {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
 
 .navHeader {
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    gap: 20px;
+}
+
+.ladoEsquerdo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+#icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--branco);
+    padding: 4px;
+    border: 2px solid transparent;
+    box-sizing: border-box;
+    transition: border-color .2s ease, box-shadow .2s ease;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#icon:hover {
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.25);
 }
 
 .navlink {
-    color: #fff4eb;
+    color: var(--branco);
     text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    background-color: #732f3f;
-    padding: 10px;
-    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    background: rgba(255, 253, 251, 0.14);
+    padding: 10px 18px;
+    border-radius: var(--raio-pill);
+    white-space: nowrap;
+    transition: background-color .18s ease;
 }
 
 .navlink:hover {
-    color: #FCA9AA;
+    background: rgba(255, 253, 251, 0.26);
+}
+
+.perfil {
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+}
+
+.perfil a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.Usuario {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--blush);
+    display: block;
+}
+
+.icones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: rgba(251, 243, 238, 0.14);
+    padding: 8px 14px;
+    border-radius: var(--raio-pill);
+}
+
+.ladoPesquisa,
+.ladoDireito {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ladoDireito {
+    margin-left: auto;
 }
 
 .botao {
     border: none;
-    background-color: #FCA9AA;
+    background: transparent;
     border-radius: 50%;
-    margin: 5px;
+    width: var(--alvo-toque);
+    height: var(--alvo-toque);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+
+.botao:hover {
+    background: rgba(251, 243, 238, 0.18);
+}
+
+.botao a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
 }
 
 .icone {
-    width: 50px;
-    height: 50px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: block;
 }
 
-.ladoPesquisa {
-    margin-right: 50px;
+#badge-notificacoes {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    background: var(--dourado);
+    color: var(--vinho-escuro);
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: var(--raio-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fonte-mono);
+    border: 2px solid var(--vinho);
+}
+
+@media (max-width: 640px) {
+    header {
+        padding: 12px 4% 14px;
+    }
+
+    .navlink {
+        display: none;
+    }
+
+    #icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .icone {
+        width: 23px;
+        height: 23px;
+    }
 }

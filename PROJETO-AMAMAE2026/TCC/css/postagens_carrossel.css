@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Amamãe — carrossel de imagens de um post
+   Ainda não há implementação em JS (ver plano); estas classes seguem a
+   convenção usada no restante do projeto (BEM leve em português) e já
+   deixam o container de imagem (.imagem-post) coerente com um carrossel
+   quando ele for implementado. Depende de css/base.css.
+   ========================================================================== */
+
+.carrossel-imagens {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--blush);
+}
+
+.carrossel-imagens img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.carrossel-imagens img.ativa {
+    display: block;
+}
+
+.carrossel-seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(43, 27, 32, 0.55);
+    color: var(--branco);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.carrossel-seta:hover {
+    background: rgba(43, 27, 32, 0.8);
+}
+
+.carrossel-seta.anterior {
+    left: 10px;
+}
+
+.carrossel-seta.proxima {
+    right: 10px;
+}
+
+.carrossel-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+}
+
+.carrossel-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 253, 251, 0.6);
+    cursor: pointer;
+}
+
+.carrossel-dots span.ativa {
+    background: var(--branco);
+}

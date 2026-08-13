@@ -15,6 +15,7 @@ exigirLogin();// qualquer usuário logado
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amamae - Notificações</title>
     <link rel="icon" type="image/x-icon" href="i../mage/heart.png">
+    <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/notificacoes.css">
 </head>
 
