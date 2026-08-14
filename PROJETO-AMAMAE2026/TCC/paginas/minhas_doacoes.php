@@ -33,7 +33,7 @@ $doacoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </head>
 <body>
     <div class="navbar">
-        <img src="../image/Logo.png" alt="Logo do site" class="Logo">
+        <img src="../image/iconn.png" alt="Logo do site" class="Logo">
     </div>
     
     <div class="barra-esquerda">

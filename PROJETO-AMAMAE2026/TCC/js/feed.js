@@ -44,7 +44,7 @@ function gerarPosts(posts) {
 
         const nome = escaparHTML(post.nome);
         const tipo = escaparHTML(post.tipo);
-        const caminho_imagem = '../uploads/posts/' + encodeURIComponent(post.caminho_imagem.split('/').pop());
+        const caminho_imagem = 'uploads/posts/' + encodeURIComponent(post.caminho_imagem.split('/').pop());
         const descricao = escaparHTML(post.descricao);
         const categoria = escaparHTML(post.categoria);
         const observacoes = escaparHTML(post.observacoes);

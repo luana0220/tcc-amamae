@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $postagem_id = $pdo->lastInsertId();
         $imagens_salvas = [];
-        
+
         if (!empty($_FILES['imagens']['name'][0])) {
             $uploadDir = __DIR__ . '/../uploads/posts/';
             if (!is_dir($uploadDir)) {
@@ -78,7 +78,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     echo json_encode(['success' => false, 'message' => 'Não foi possível criar a pasta de uploads.']);
                     exit;
                 }
-
             }
 
             if (!is_writable($uploadDir)) {
@@ -98,13 +97,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if (!in_array($fileType, $allowedTypes, true)) {
 
                         continue;
-
                     }
                     $extensao = strtolower(pathinfo($_FILES['imagens']['name'][$i], PATHINFO_EXTENSION));
 
                     $nomeArquivo = uniqid() . '_' . $postagem_id . '.' . $extensao;
                     $caminhoCompleto = $uploadDir . $nomeArquivo;
-
+                    $caminhoBanco = 'uploads/posts/' . $nomeArquivo;
+                    
                     if (move_uploaded_file($_FILES['imagens']['tmp_name'][$i], $caminhoCompleto)) {
                         $uploadDir = __DIR__ . '/../uploads/posts/';
                         $sqlImagem = "INSERT INTO postagem_imagens(postagem_id, caminho_imagem, ordem) VALUES (?, ?, ?)";
@@ -122,10 +121,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'post_id' => $postagem_id,
             'imagens_salvas' => $imagens_salvas
         ]);
-
     } catch (Exception $e) {
         echo json_encode(['success' => false, 'message' => 'Erro: ' . $e->getMessage()]);
     }
     exit;
 }
-?>

@@ -22,7 +22,7 @@ exigirLogin();// qualquer usuário logado
 <body>
     <div class="navbar">
         <a href="../feed.php">
-        <img src="../image/Logo.png" alt="Logo do site" class="Logo">
+        <img src="../image/iconn.png" alt="Logo do site" class="Logo">
         </a>
     </div>
     <div class="main-container">

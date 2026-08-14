@@ -72,7 +72,7 @@ $show_message_button = !$is_own_profile &&
 <body>
     <div class="navbar">
         <a href="../feed.php">
-            <img src="../image/Logo.png" alt="Logo do site" class="Logo">
+            <img src="../image/iconn.png" alt="Logo do site" class="Logo">
         </a>
     </div>
 
@@ -80,7 +80,7 @@ $show_message_button = !$is_own_profile &&
         <div class="profile-header">
             <div class="profile-image-container">
                 <img id="imgPerfil" class="profile-image"
-                    src="<?= htmlspecialchars($profile_user['foto_perfil'] ?? '../image/perfil.png') ?>"
+                    src="../<?= htmlspecialchars($profile_user['foto_perfil'] ?? '../image/perfil.png') ?>"
                     alt="Foto do usuário" />
             </div>
 
