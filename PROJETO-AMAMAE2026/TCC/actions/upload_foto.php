@@ -24,29 +24,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['fotoPerfil'])) {
     $nova = imagecreatetruecolor($tamanho, $tamanho);
     imagecopyresampled($nova, $imagem, 0, 0, $x, $y, $tamanho, $tamanho, $min, $min);
 
-    $pasta = 'uploads/perfis/';
-    if (!is_dir($pasta)) {
-        if (!mkdir($pasta, 0755, true)) {
+    $pastaFisica = __DIR__ . '/../uploads/perfis/';
+
+    if (!is_dir($pastaFisica)) {
+        if (!mkdir($pastaFisica, 0755, true)) {
             die('Não foi possível criar a pasta.');
         }
     }
+
     $novoNome = 'perfil_' . $_SESSION['usuario_id'] . '_' . uniqid() . '.jpg';
-    $caminhoCompleto = $pasta . $novoNome;
+    $caminhoCompleto = $pastaFisica . $novoNome;
+
     if (!imagejpeg($nova, $caminhoCompleto, 90)) {
         die('Não foi possível salvar a imagem.');
     }
 
-    imagedestroy($imagem);
-    imagedestroy($nova);
+    $caminhoBanco = 'uploads/perfis/' . $novoNome;
 
     $sql = "UPDATE perfis SET foto_perfil = :foto WHERE usuario_id = :id";
     $stmt = $pdo->prepare($sql);
+
     $stmt->execute([
-        'foto' => $caminhoCompleto,
+        'foto' => $caminhoBanco,
         'id' => $_SESSION['usuario_id']
     ]);
 
     header("Location: ../paginas/usuario.php?upload=sucesso");
     exit;
 }
-?>

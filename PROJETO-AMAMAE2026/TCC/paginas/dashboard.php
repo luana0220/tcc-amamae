@@ -7,6 +7,7 @@ require_once '../includes/autenticarUsuario.php';
 exigirLogin(['ong']);// qualquer usuário logado
 
 $email_usuario = $_SESSION['usuario_email'];
+$nome_usuario = $_SESSION['usuario_nome'];
 ?>
 
 <!DOCTYPE html>
