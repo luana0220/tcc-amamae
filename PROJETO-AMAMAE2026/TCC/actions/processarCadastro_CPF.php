@@ -101,14 +101,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    $sql = "INSERT INTO perfis (usuario_id, nome, cidade, estado, latitude, longitude)
-            VALUES (:usuario_id, :nome, :cidade, :estado, :latitude, :longitude)";
+    $foto_perfil = 'image/semPerfil.png';
+
+    $sql = "INSERT INTO perfis (usuario_id, nome, cidade, estado, foto_perfil, latitude, longitude)
+            VALUES (:usuario_id, :nome, :cidade, :estado, :foto_perfil, :latitude, :longitude)";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
         'usuario_id' => $usuario_id,
-        'nome' => $nome,
+        'nome' => $responsavel,
         'cidade' => $cidade,
         'estado' => $estado,
+        'foto_perfil' => $foto_perfil,
         'latitude' => $latitude,
         'longitude' => $longitude
     ]);

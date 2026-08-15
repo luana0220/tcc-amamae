@@ -54,7 +54,7 @@ if ($destinatario_id) {
         echo '<div style="color:red; text-align:center; margin-top:20px;"> 
         Comunicação não permitida por motivos de privacidade.
         </div>';
-        
+
         return;
     }
 
@@ -75,6 +75,7 @@ if ($destinatario_id) {
 <head>
     <meta charset="UTF-8">
     <title>Mensagens</title>
+    <link rel="icon" type="image/x-icon" href="../image/heart.png">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/mensagens.css">
 </head>
@@ -82,7 +83,7 @@ if ($destinatario_id) {
 <body>
     <div class="navbar">
         <a href="../feed.php">
-        <img src="../image/Logo.png" alt="Logo do site" class="Logo">
+            <img src="../image/iconn.png" alt="Logo do site" class="Logo">
         </a>
     </div>
     <div class="chat-wrapper">
@@ -122,7 +123,7 @@ if ($destinatario_id) {
                     </div>
                 <?php endif; ?>
             </div>
-            
+
             <?php if ($destinatario_id): ?>
                 <form id="chat-form">
                     <input type="hidden" name="destinatario_id" value="<?= $destinatario_id ?>">
@@ -168,6 +169,32 @@ if ($destinatario_id) {
             });
         }
     </script>
+    <script src="../js/preferencias.js"></script>
+    <script>
+        const fontSizeSelect = document.getElementById("fontSize");
+        const themeSelect = document.getElementById("theme");
+
+        fontSizeSelect.addEventListener("change", () => {
+            localStorage.setItem("fontSize", fontSizeSelect.value);
+            aplicarPreferencias();
+        });
+
+        themeSelect.addEventListener("change", () => {
+            localStorage.setItem("theme", themeSelect.value);
+            aplicarPreferencias();
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem("fontSize")) {
+                fontSizeSelect.value = localStorage.getItem("fontSize");
+            }
+            if (localStorage.getItem("theme")) {
+                themeSelect.value = localStorage.getItem("theme");
+            }
+            aplicarPreferencias();
+        });
+    </script>
 </body>
+
 
 </html>

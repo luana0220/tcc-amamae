@@ -1,5 +1,5 @@
 <?php
-if(session_status() === PHP_SESSION_NONE) {
+if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 require '../config/conexao.php';
@@ -17,7 +17,7 @@ $email_usuario = $_SESSION['usuario_email'];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="image/heart.png">
+    <link rel="icon" type="image/x-icon" href="../image/heart.png">
     <title>Amamãe - Configurações</title>
     <link rel="stylesheet" href="../css/base.css">
     <link href="../css/configuracoes.css" rel="stylesheet">
@@ -37,12 +37,12 @@ $email_usuario = $_SESSION['usuario_email'];
                     </a>
             </li></strong>
             <?php if ($_SESSION['usuario_tipo'] === 'doador'): ?>
-            <li><strong>
-                <a href="minhas_doacoes.php" class="link">
-                    <img src="../image/doacoes.png" alt="Minhas Doações" class="icon">
-                    Minhas doações
-                </a>
-            </li></strong>
+                <li><strong>
+                        <a href="minhas_doacoes.php" class="link">
+                            <img src="../image/doacoes.png" alt="Minhas Doações" class="icon">
+                            Minhas doações
+                        </a>
+                </li></strong>
             <?php endif; ?>
             <li><strong>
                     <a href="preferencias.php" class="link">
@@ -58,6 +58,31 @@ $email_usuario = $_SESSION['usuario_email'];
             </li>
         </ul>
     </div>
+    <script src="../js/preferencias.js"></script>
+    <script>
+        const fontSizeSelect = document.getElementById("fontSize");
+        const themeSelect = document.getElementById("theme");
+
+        fontSizeSelect.addEventListener("change", () => {
+            localStorage.setItem("fontSize", fontSizeSelect.value);
+            aplicarPreferencias();
+        });
+
+        themeSelect.addEventListener("change", () => {
+            localStorage.setItem("theme", themeSelect.value);
+            aplicarPreferencias();
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem("fontSize")) {
+                fontSizeSelect.value = localStorage.getItem("fontSize");
+            }
+            if (localStorage.getItem("theme")) {
+                themeSelect.value = localStorage.getItem("theme");
+            }
+            aplicarPreferencias();
+        });
+    </script>
 </body>
 
 </html>

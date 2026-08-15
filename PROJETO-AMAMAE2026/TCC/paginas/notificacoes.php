@@ -1,11 +1,6 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-require_once '../config/conexao.php';
-
-require_once '../includes/autenticarUsuario.php';
-exigirLogin();// qualquer usuário logado
+require_once "../includes/autenticarUsuario.php";
+exigirLogin();
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -14,7 +9,7 @@ exigirLogin();// qualquer usuário logado
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amamae - Notificações</title>
-    <link rel="icon" type="image/x-icon" href="i../mage/heart.png">
+    <link rel="icon" type="image/x-icon" href="../image/heart.png">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/notificacoes.css">
 </head>
@@ -22,7 +17,7 @@ exigirLogin();// qualquer usuário logado
 <body>
     <div class="navbar">
         <a href="../feed.php">
-        <img src="../image/Logo.png" alt="Logo do site" class="Logo">
+        <img src="../image/iconn.png" alt="Logo do site" class="Logo">
         </a>
     </div>
     <div class="main-container">
@@ -38,5 +33,31 @@ exigirLogin();// qualquer usuário logado
     <div class="barra-esquerda"></div>
     <div class="barra-direita"></div>
     <script src="../js/notificacoes.js"></script>
+    <script src="../js/preferencias.js"></script>
+    <script>
+        const fontSizeSelect = document.getElementById("fontSize");
+        const themeSelect = document.getElementById("theme");
+
+        fontSizeSelect.addEventListener("change", () => {
+            localStorage.setItem("fontSize", fontSizeSelect.value);
+            aplicarPreferencias();
+        });
+
+        themeSelect.addEventListener("change", () => {
+            localStorage.setItem("theme", themeSelect.value);
+            aplicarPreferencias();
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem("fontSize")) {
+                fontSizeSelect.value = localStorage.getItem("fontSize");
+            }
+            if (localStorage.getItem("theme")) {
+                themeSelect.value = localStorage.getItem("theme");
+            }
+            aplicarPreferencias();
+        });
+    </script>
 </body>
+
 </html>

@@ -16,6 +16,7 @@ $email_usuario = $_SESSION['usuario_email'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
+    <link rel="icon" type="image/x-icon" href="../image/heart.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/dashboard.css">
@@ -50,6 +51,31 @@ $email_usuario = $_SESSION['usuario_email'];
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/preferencias.js"></script>
+    <script>
+        const fontSizeSelect = document.getElementById("fontSize");
+        const themeSelect = document.getElementById("theme");
+
+        fontSizeSelect.addEventListener("change", () => {
+            localStorage.setItem("fontSize", fontSizeSelect.value);
+            aplicarPreferencias();
+        });
+
+        themeSelect.addEventListener("change", () => {
+            localStorage.setItem("theme", themeSelect.value);
+            aplicarPreferencias();
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem("fontSize")) {
+                fontSizeSelect.value = localStorage.getItem("fontSize");
+            }
+            if (localStorage.getItem("theme")) {
+                themeSelect.value = localStorage.getItem("theme");
+            }
+            aplicarPreferencias();
+        });
+    </script>
 </body>
 
 </html>

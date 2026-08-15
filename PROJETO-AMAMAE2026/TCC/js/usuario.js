@@ -20,5 +20,12 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 function openEditarPerfil() {
-    window.location.href = '../paginas/editar_perfil.php';
+     const modal = document.getElementById('containerEditarPerfil');
+     if (modal) modal.style.display = 'block';
 }
+
+
+   
+ 
+    
+    

@@ -46,6 +46,9 @@ function previewImages(input) {
 }
 
 function enviarNovaPostagem(event) {
+    console.log('FUNÇÃO enviarNovaPostagem FOI CHAMADA');
+    event.preventDefault();
+
     event.preventDefault();
  
     const form = document.getElementById('formNovaPostagem');
@@ -57,6 +60,7 @@ function enviarNovaPostagem(event) {
         botaoSubmit.textContent = 'Publicando...';
     }
  
+    // console.log('Vou enviar para:', 'actions/processar_postagem.php');
     fetch('actions/processar_postagem.php', {
         method: 'POST',
         body: formData

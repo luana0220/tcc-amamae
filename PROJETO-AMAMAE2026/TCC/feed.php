@@ -112,6 +112,7 @@ if (!$usuario) {
     <link rel="stylesheet" href="css/formularios_Doacao.css">
     <link rel="stylesheet" href="css/postagens.css">
     <link rel="stylesheet" href="css/postagens_carrossel.css">
+    <!-- <link rel="stylesheet" href="css/preferencias.css"> -->
 
 
     <script src="js/preferencias.js"></script>
@@ -229,6 +230,7 @@ if (!$usuario) {
         <script src="js/feed_sidebarEnotificacoes.js"></script>
         <script src="js/carrosel.js"></script>
         <script src="js/solicitacao.js"></script>
+        <script src="js/preferencias.js"></script>
         <script>
             window.addEventListener("DOMContentLoaded", () => {
                 gerarPosts(posts);

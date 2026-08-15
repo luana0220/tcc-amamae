@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Amamãe — paginas/preferencias.php
-   Depende de css/base.css.
-   ========================================================================== */
+
 
 body {
     background: var(--creme);
@@ -43,3 +40,24 @@ body {
 .pref-item label {
     margin-bottom: 8px;
 }
+
+body.tema-escuro .preferencias-card {
+    background: var(--escuro-superficie);
+    box-shadow: var(--escuro-sombra);
+}
+ 
+body.tema-escuro .preferencias-card h2,
+body.tema-escuro .pref-item label {
+    color: var(--escuro-destaque);
+}
+ 
+body.tema-escuro .preferencias-intro {
+    color: var(--escuro-texto-suave);
+}
+ 
+body.tema-escuro .btn-voltar {
+    color: var(--escuro-destaque);
+}
+ 
+
+

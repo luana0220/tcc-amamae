@@ -109,6 +109,19 @@ if (!$user) {
     exit;
 }
 
+$dadosSolicitacao = json_encode([
+    'item' => $item,
+    'quantidade' => $quantidade,
+    'telefone_visivel' => $resposta === 'sim',
+    'mensagem' => $mensagem,
+]);
+
+$stmtSolicitacao = $pdo->prepare("
+    INSERT INTO solicitacoes (post_id, usuario_id, tipo, dados, data_solicitacao)
+    VALUES (?, ?, 'ong', ?, NOW())
+");
+$stmtSolicitacao->execute([$post_id, $_SESSION['usuario_id'], $dadosSolicitacao]);
+
 $corpo = "
 <html>
 <head>

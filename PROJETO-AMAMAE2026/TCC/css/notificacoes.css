@@ -1,10 +1,3 @@
-/* ==========================================================================
-   Amamãe — paginas/notificacoes.php
-   Não há JS gerando itens dinâmicos ainda (js/notificacoes.js não existe),
-   então além do estado .loading, definimos um componente .notificacao-item
-   genérico e pronto para uso quando a listagem for implementada.
-   Depende de css/base.css.
-   ========================================================================== */
 
 body {
     background: var(--creme);
@@ -39,10 +32,13 @@ body {
     border-radius: var(--raio-lg);
     box-shadow: var(--sombra-sm);
     overflow: hidden;
+    box-shadow: 0 4px 14px rgba(122, 41, 66, 0.08);
 }
 
 .notificacoes-lista {
     list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .notificacoes-lista li {
@@ -101,3 +97,39 @@ body {
     color: var(--texto-fraco);
     padding: 48px 20px;
 }
+
+body.tema-escuro .lista-container {
+    background: var(--escuro-superficie);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+ 
+body.tema-escuro .main-container h1 {
+    color: var(--escuro-destaque);
+}
+ 
+body.tema-escuro .notificacao-item {
+    border-bottom-color: var(--escuro-linha);
+}
+ 
+body.tema-escuro .notificacao-item.nao-lida {
+    background-color: rgba(244, 201, 198, 0.08);
+    border-left-color: var(--escuro-destaque);
+}
+ 
+body.tema-escuro .notificacao-mensagem {
+    color: var(--escuro-texto);
+}
+ 
+body.tema-escuro .notificacao-horario {
+    color: var(--escuro-texto-suave);
+}
+ 
+body.tema-escuro .loading,
+body.tema-escuro .vazio {
+    color: var(--escuro-texto-suave);
+}
+ 
+body.tema-escuro .erro {
+    color: #E8A0A0;
+}
+ 

@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['fotoPerfil'])) {
     $nova = imagecreatetruecolor($tamanho, $tamanho);
     imagecopyresampled($nova, $imagem, 0, 0, $x, $y, $tamanho, $tamanho, $min, $min);
 
-    $pasta = __DIR__ . '/../uploads/perfis/';
+    $pasta = 'uploads/perfis/';
     if (!is_dir($pasta)) {
         if (!mkdir($pasta, 0755, true)) {
             die('Não foi possível criar a pasta.');

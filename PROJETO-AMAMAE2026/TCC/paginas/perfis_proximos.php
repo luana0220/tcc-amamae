@@ -35,28 +35,57 @@ $result = $query->fetchAll(PDO::FETCH_ASSOC);
 if (count($result) > 0) {
     foreach ($result as $row) {
         ?>
-        <div class="card mb-2 shadow-sm profile-card mt-3 border border-light" style="cursor:pointer"
-            onclick="window.location.href='paginas/usuario.php?id=<?= $row['id'] ?>'">
 
-            <div class="card-body d-flex align-items-center gap-3">
+        <body>
+            <div class="card mb-2 shadow-sm profile-card mt-3 border border-light" style="cursor:pointer"
+                onclick="window.location.href='usuario.php?id=<?= $row['id'] ?>'">
 
-                <img src="<?= htmlspecialchars($row['foto_perfil']) ?>" class="rounded-circle" width="50" height="50"
-                    alt="Foto de perfil">
+                <div class="card-body d-flex align-items-center gap-3">
 
-                <div class="flex-grow-1">
-                    <h6 class="mb-0">
-                        <?= htmlspecialchars($row['nome']) ?>
-                    </h6>
+                    <img src="../<?= htmlspecialchars($row['foto_perfil']) ?>" class="rounded-circle" width="50" height="50"
+                        alt="Foto de perfil">
 
-                    <small class="text-muted">
-                        <?= htmlspecialchars($row['cidade']) ?>
-                    </small>
+                    <div class="flex-grow-1">
+                        <h6 class="mb-0">
+                            <?= htmlspecialchars($row['nome']) ?>
+                        </h6>
+
+                        <small class="text-muted">
+                            <?= htmlspecialchars($row['cidade']) ?>
+                        </small>
+                    </div>
+
+                    <i class="bi bi-chevron-right"></i>
+
                 </div>
-
-                <i class="bi bi-chevron-right"></i>
-
             </div>
-        </div>
+            <script src="../js/preferencias.js"></script>
+            <script>
+                const fontSizeSelect = document.getElementById("fontSize");
+                const themeSelect = document.getElementById("theme");
+
+                fontSizeSelect.addEventListener("change", () => {
+                    localStorage.setItem("fontSize", fontSizeSelect.value);
+                    aplicarPreferencias();
+                });
+
+                themeSelect.addEventListener("change", () => {
+                    localStorage.setItem("theme", themeSelect.value);
+                    aplicarPreferencias();
+                });
+
+                window.addEventListener("DOMContentLoaded", () => {
+                    if (localStorage.getItem("fontSize")) {
+                        fontSizeSelect.value = localStorage.getItem("fontSize");
+                    }
+                    if (localStorage.getItem("theme")) {
+                        themeSelect.value = localStorage.getItem("theme");
+                    }
+                    aplicarPreferencias();
+                });
+            </script>
+        </body>
+
         <?php
     }
 } else {

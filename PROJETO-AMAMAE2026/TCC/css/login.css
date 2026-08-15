@@ -131,7 +131,7 @@ body {
     background: var(--vinho-escuro);
 }
 
-.login-box > a {
+.login-box>a {
     display: block;
     text-align: center;
     margin-top: 18px;
@@ -140,8 +140,28 @@ body {
     font-weight: 500;
 }
 
-.login-box > a:hover {
+.login-box>a:hover {
     color: var(--vinho);
+}
+
+
+body.tema-escuro {
+    background-color: var(--escuro-fundo);
+}
+
+body.tema-escuro .containerLogin {
+    background-color: var(--escuro-superficie);
+}
+
+body.tema-escuro .avisoCadastro,
+body.tema-escuro .login-box {
+    background-color: var(--escuro-superficie-alt);
+}
+
+body.tema-escuro .login label,
+body.tema-escuro .login h4,
+body.tema-escuro .avisoCadastro h4 {
+    color: var(--escuro-texto);
 }
 
 @media (max-width: 900px) {

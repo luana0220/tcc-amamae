@@ -99,6 +99,6 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
         </div>
     </header>
 </body>
-
+ <script src="../js/notificacoes-badge.js"></script>
 
 </html>

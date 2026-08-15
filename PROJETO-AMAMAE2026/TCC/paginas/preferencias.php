@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Preferências</title>
+    <link rel="icon" type="image/x-icon" href="../image/heart.png">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/preferencias.css">
     <link rel="icon" type="../image/x-icon" href="../image/heart.png">
@@ -11,6 +12,7 @@
 
 <body>
     <div class="preferencias-card">
+        <a href="#" class="btn-voltar" onclick="voltarPagina(event)">&larr; Voltar</a>
         <h2>Preferências</h2>
         <p class="preferencias-intro">Ajuste o site do seu jeito, com o tamanho de texto e o tema que forem mais confortáveis para você.</p>
 

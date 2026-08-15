@@ -44,7 +44,9 @@ function gerarPosts(posts) {
 
         const nome = escaparHTML(post.nome);
         const tipo = escaparHTML(post.tipo);
-        const caminho_imagem = '../uploads/posts/' + encodeURIComponent(post.caminho_imagem.split('/').pop());
+        const imagemHTML = post.caminho_imagem
+            ? `<img src="uploads/posts/${encodeURIComponent(post.caminho_imagem.split('/').pop())}" alt="Imagem da doação" class="imagem-principal">`
+            : `<span class="sem-imagem">Imagem não disponível</span>`;
         const descricao = escaparHTML(post.descricao);
         const categoria = escaparHTML(post.categoria);
         const observacoes = escaparHTML(post.observacoes);
@@ -73,7 +75,7 @@ function gerarPosts(posts) {
         <!-- Imagens -->
         <div class="doacao-imagens">
 
-            <img src="${caminho_imagem}" alt="Imagem da doação" class="imagem-principal">
+            ${imagemHTML}
 
             <!-- Indicadores das imagens -->
             <div class="indicadores">
@@ -187,9 +189,9 @@ function tempoRelativo(dataPost) {
 }
 
 function formatarData(data) {
+    if (!data) return 'Não informado';
 
     const partes = data.split("-");
 
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
 }
-
