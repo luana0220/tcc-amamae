@@ -80,6 +80,11 @@ $stmtSolicitacao = $pdo->prepare("
 ");
 
 $stmtSolicitacao->execute([$post_id, $_SESSION['usuario_id'], $dadosSolicitacao]);
+$stmtNotificacao = $pdo->prepare("INSERT INTO notificacoes (usuario_id, mensagem) VALUES (?, ?)");
+$stmtNotificacao->execute([
+    $post['usuario_id'],
+    "Uma ONG quer receber a doação do seu post: \"{$post['descricao']}\""
+]);
 
 $corpo = "
 <html>

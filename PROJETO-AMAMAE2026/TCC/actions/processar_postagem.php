@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $imagens_salvas = [];
 
         if (!empty($_FILES['imagens']['name'][0])) {
-            $uploadDir = 'uploads/posts/';
+            $uploadDir = __DIR__ . '/../uploads/posts/';
             if (!is_dir($uploadDir)) {
 
                 if (!mkdir($uploadDir, 0755, true)) {
@@ -105,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $caminhoBanco = 'uploads/posts/' . $nomeArquivo;
                     
                     if (move_uploaded_file($_FILES['imagens']['tmp_name'][$i], $caminhoCompleto)) {
-                        $uploadDir = __DIR__ . '/../uploads/posts/';
+                        
                         $sqlImagem = "INSERT INTO postagem_imagens(postagem_id, caminho_imagem, ordem) VALUES (?, ?, ?)";
                         $stmtImagem = $pdo->prepare($sqlImagem);
                         $stmtImagem->execute([$postagem_id, $caminhoBanco, $i]);

@@ -9,6 +9,9 @@ exigirLogin();// qualquer usuário logado
 
 $usuario_id = $_SESSION['usuario_id'];
 
+if(empty(trim($usuario_id))) {
+    
+}
 $sql = "SELECT u.email, u.tipo, p.nome, p.telefone, p.cidade, p.estado, p.foto_perfil, p.descricao
         FROM usuarios u
         LEFT JOIN perfis p ON u.id = p.usuario_id
@@ -18,9 +21,25 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute(['usuario_id' => $usuario_id]);
 $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
+
 if (!$usuario) {
     echo "Usuário não encontrado.";
     exit;
+}
+
+switch ($usuario['tipo']) {
+    case 'mae':
+        $tipoPost = 'ong';
+        $subtipoPost = 'oferta';
+        break;
+    case 'doador':
+        $tipoPost = 'ong';
+        $subtipoPost = 'necessidade';
+        break;
+    case 'ong':
+        $tipoPost = 'doador';
+        $subtipoPost = 'oferta';
+        break;
 }
 
 $isOng = ($usuario['tipo'] === 'ong');
@@ -30,6 +49,42 @@ $isMae = ($usuario['tipo'] === 'mae');
 $profile_user_id = isset($_GET['id']) ? intval($_GET['id']) : $_SESSION['usuario_id'];
 $is_own_profile = ($profile_user_id == $_SESSION['usuario_id']);
 
+$sqlPostsUser = "
+    SELECT
+        post.*,
+        p.nome,
+
+        (
+            SELECT pi.caminho_imagem
+            FROM postagem_imagens pi
+            WHERE pi.postagem_id = post.id
+            ORDER BY pi.ordem ASC
+            LIMIT 1
+        ) AS caminho_imagem
+
+    FROM posts post
+
+    LEFT JOIN perfis p
+        ON post.usuario_id = p.usuario_id
+
+    WHERE post.tipo = ?
+      AND post.subtipo = ?
+      AND post.usuario_id = ?
+
+    ORDER BY post.id DESC
+";
+
+$stmtPostsUser = $pdo->prepare($sqlPostsUser);
+
+$stmtPostsUser->execute([
+    $tipoPost,
+    $subtipoPost,
+    $usuario_id
+]);
+
+$postsUser = $stmtPostsUser->fetchAll(PDO::FETCH_ASSOC);
+
+
 $sql_profile = "SELECT u.tipo, p.nome, p.foto_perfil 
                 FROM usuarios u 
                 LEFT JOIN perfis p ON u.id = p.usuario_id 
@@ -38,13 +93,18 @@ $stmt_profile = $pdo->prepare($sql_profile);
 $stmt_profile->execute(['profile_id' => $profile_user_id]);
 $profile_user = $stmt_profile->fetch(PDO::FETCH_ASSOC);
 
+if (!$profile_user) {
+    echo "Usuário não encontrado.";
+    exit;
+}
+
 $is_profile_ong = ($profile_user['tipo'] === 'ong');
 $is_profile_doador = ($profile_user['tipo'] === 'doador');
 $is_profile_mae = ($profile_user['tipo'] === 'mae');
 $show_posts = ($is_profile_ong || $is_profile_doador);
 
-$show_message_button = !$is_own_profile && 
-                !(($isMae && $is_profile_doador) || ($isDoador && $is_profile_mae));
+$show_message_button = !$is_own_profile &&
+    !(($isMae && $is_profile_doador) || ($isDoador && $is_profile_mae));
 ?>
 
 <!DOCTYPE html>
@@ -69,6 +129,10 @@ $show_message_button = !$is_own_profile &&
         </style>
     <?php endif; ?>
 </head>
+<script>
+    const posts = <?= json_encode($postsUser) ?>;
+    console.log("Posts: ", posts);
+</script>
 
 <body>
     <div class="navbar">
@@ -91,7 +155,8 @@ $show_message_button = !$is_own_profile &&
 
                 <?php if ($is_own_profile): ?>
                     <div class="profile-actions">
-                        <form id="formFotoPerfil" enctype="multipart/form-data" method="post" action="../actions/upload_foto.php">
+                        <form id="formFotoPerfil" enctype="multipart/form-data" method="post"
+                            action="../actions/upload_foto.php">
                             <input type="file" id="fotoPerfil" name="fotoPerfil" accept="image/*" style="display:none" />
                             <button type="button" id="btnAlterarFoto" onclick="openAlterarFoto()">Alterar Foto</button>
                         </form>
@@ -101,7 +166,7 @@ $show_message_button = !$is_own_profile &&
                     <div class="profile-actions">
                         <a href="mensagens.php?id=<?= $profile_user_id ?>" class="btn-mensagem">
                             <i class="bi bi-chat-dots"> Enviar Mensagem</i>
-                           
+
                         </a>
                     </div>
                 <?php endif; ?>
@@ -163,7 +228,8 @@ $show_message_button = !$is_own_profile &&
                         </label>
                         <label>
                             Descrição do trabalho:
-                            <textarea name="descricao" rows="4"><?= htmlspecialchars($usuario['descricao'] ?? '') ?></textarea>
+                            <textarea name="descricao"
+                                rows="4"><?= htmlspecialchars($usuario['descricao'] ?? '') ?></textarea>
                         </label>
 
                         <div class="form-buttons">
@@ -175,33 +241,33 @@ $show_message_button = !$is_own_profile &&
             </div>
         <?php else: ?>
             <div id="containerEditarPerfil">
-                    <form id="formEditarPerfil" method="post" action="editar_perfil.php">
-                        <label>
-                            Nome:
-                            <input type="text" name="nome" value="<?= htmlspecialchars($usuario['nome'] ?? '') ?>" required>
-                        </label>
-                        <label>
-                            Telefone:
-                            <input type="text" name="telefone" value="<?= htmlspecialchars($usuario['telefone'] ?? '') ?>">
-                        </label>
-                        <label>
-                            Cidade:
-                            <input type="text" name="cidade" value="<?= htmlspecialchars($usuario['cidade'] ?? '') ?>">
-                        </label>
-                        <label>
-                            Estado:
-                            <input type="text" name="estado" value="<?= htmlspecialchars($usuario['estado'] ?? '') ?>">
-                        </label>
-                        <label>
-                            Email:
-                            <input type="text" name="email" value="<?= htmlspecialchars($usuario['email'] ?? '') ?>">
-                        </label>
-                        <div class="form-buttons">
-                            <button type="submit" id="salvarEditarPerfil">Salvar</button>
-                            <button type="button" id="btnCancelarEdicao">Cancelar</button>
-                        </div>
-                    </form>
-                </div>
+                <form id="formEditarPerfil" method="post" action="editar_perfil.php">
+                    <label>
+                        Nome:
+                        <input type="text" name="nome" value="<?= htmlspecialchars($usuario['nome'] ?? '') ?>" required>
+                    </label>
+                    <label>
+                        Telefone:
+                        <input type="text" name="telefone" value="<?= htmlspecialchars($usuario['telefone'] ?? '') ?>">
+                    </label>
+                    <label>
+                        Cidade:
+                        <input type="text" name="cidade" value="<?= htmlspecialchars($usuario['cidade'] ?? '') ?>">
+                    </label>
+                    <label>
+                        Estado:
+                        <input type="text" name="estado" value="<?= htmlspecialchars($usuario['estado'] ?? '') ?>">
+                    </label>
+                    <label>
+                        Email:
+                        <input type="text" name="email" value="<?= htmlspecialchars($usuario['email'] ?? '') ?>">
+                    </label>
+                    <div class="form-buttons">
+                        <button type="submit" id="salvarEditarPerfil">Salvar</button>
+                        <button type="button" id="btnCancelarEdicao">Cancelar</button>
+                    </div>
+                </form>
+            </div>
         <?php endif; ?>
 
         <?php if ($show_posts): ?>
@@ -224,6 +290,12 @@ $show_message_button = !$is_own_profile &&
     </script>
     <script src="../js/usuario.js"></script>
     <script src="../js/preferencias.js"></script>
+    <script src="../js/feed.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            gerarPosts(posts);
+        });
+    </script>
     <script>
         const fontSizeSelect = document.getElementById("fontSize");
         const themeSelect = document.getElementById("theme");

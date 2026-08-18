@@ -33,7 +33,7 @@ exigirLogin();
     <div class="barra-esquerda"></div>
     <div class="barra-direita"></div>
     <script src="../js/notificacoes.js"></script>
-    <script src="../js/preferencias.js"></script>
+    <!-- <script src="../js/preferencias.js"></script> -->
     <script>
         const fontSizeSelect = document.getElementById("fontSize");
         const themeSelect = document.getElementById("theme");

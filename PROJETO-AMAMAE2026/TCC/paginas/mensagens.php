@@ -95,7 +95,7 @@ if ($destinatario_id) {
                     <li class="conversa-item">
                         <div class="usuario-img">
                             <a href="usuario.php?id=<?= $outroId ?>">
-                                <img class="Usuario" src="<?= htmlspecialchars($c['foto_perfil'] ?? 'image/perfil.png') ?>"
+                                <img class="Usuario" src="../<?= htmlspecialchars($c['foto_perfil'] ?? 'image/perfil.png') ?>"
                                     alt="Foto de perfil">
                             </a>
                         </div>

@@ -88,6 +88,12 @@ try {
         $tempo_entrega
     ]);
 
+    $stmtNotificacao = $pdo->prepare("INSERT INTO notificacoes (usuario_id, mensagem) VALUES (?, ?)");
+    $stmtNotificacao->execute([
+        $post['ong_id'],
+        "Um doador quer doar para o seu post: \"{$post['descricao']}\""
+    ]);
+
     $doacao_id = $pdo->lastInsertId();
 
 } catch (Exception $e) {

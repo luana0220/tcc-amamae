@@ -60,7 +60,8 @@ $doacoes_pendentes = $stmt_doacoes->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verificar Doações - Amamae</title>
-    <link rel="stylesheet" href="css/usuario.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/usuario.css">
     <style>
         .verificacao-container {
             max-width: 800px;

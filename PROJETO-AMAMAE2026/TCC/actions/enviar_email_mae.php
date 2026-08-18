@@ -18,10 +18,10 @@ if (!isset($_SESSION['usuario_id'])) {
 }
 
 $post_id = $_POST['post_id'] ?? null;
-$item = htmlspecialchars($_POST['item'] ?? '', ENT_QUOTES, 'UTF-8');
-$quantidade = htmlspecialchars($_POST['quantidade'] ?? '', ENT_QUOTES, 'UTF-8');
+$item = trim($_POST['item'] ?? '');
+$quantidade = trim($_POST['quantidade'] ?? '');
 $resposta = $_POST['resposta'] ?? '';
-$mensagem = htmlspecialchars($_POST['mensagem'] ?? '', ENT_QUOTES, 'UTF-8');
+$mensagem = trim($_POST['mensagem'] ?? '');
 $data_envio = date('d/m/Y');
 $hora_envio = date('H:i:s');
 
@@ -31,11 +31,11 @@ if (!$post_id) {
 }
 
 $stmt = $pdo->prepare("
-    SELECT p.id, u.email, pf.nome AS autor_nome
-    FROM posts p
-    JOIN usuarios u ON p.usuario_id = u.id
-    LEFT JOIN perfis pf ON u.id = pf.usuario_id
-    WHERE p.id = ?
+    SELECT p.id, p.usuario_id, p.descricao, u.email, pf.nome AS autor_nome
+FROM posts p
+JOIN usuarios u ON p.usuario_id = u.id
+LEFT JOIN perfis pf ON u.id = pf.usuario_id
+WHERE p.id = ?
 ");
 $stmt->execute([$post_id]);
 $post = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -64,13 +64,28 @@ $dadosSolicitacao = json_encode([
     'quantidade' => $quantidade,
     'telefone_visivel' => $resposta === 'sim',
     'mensagem' => $mensagem,
-]);
+], JSON_UNESCAPED_UNICODE);
 
 $stmtSolicitacao = $pdo->prepare("
     INSERT INTO solicitacoes (post_id, usuario_id, tipo, dados, data_solicitacao)
     VALUES (?, ?, 'ong', ?, NOW())
 ");
 $stmtSolicitacao->execute([$post_id, $_SESSION['usuario_id'], $dadosSolicitacao]);
+
+$stmtNotificacao = $pdo->prepare("INSERT INTO notificacoes (usuario_id, mensagem) VALUES (?, ?)");
+$stmtNotificacao->execute([
+    $post['usuario_id'],
+    "Uma mãe solicitou a doação do seu post: \"{$post['descricao']}\""
+]);
+
+//itens para montar o email com segurança
+$itemHtml = htmlspecialchars($_POST['item'] ?? '', ENT_QUOTES, 'UTF-8');
+$quantidadeHtml = htmlspecialchars($_POST['quantidade'] ?? '', ENT_QUOTES, 'UTF-8');
+$mensagemHtml = htmlspecialchars($_POST['mensagem'] ?? '', ENT_QUOTES, 'UTF-8');
+
+$autorNome = htmlspecialchars($post['autor_nome'] ?? '', ENT_QUOTES, 'UTF-8');
+$usuarioNome = htmlspecialchars($user['nome'] ?? '', ENT_QUOTES, 'UTF-8');
+$usuarioEmail = htmlspecialchars($user['email'] ?? '', ENT_QUOTES, 'UTF-8');
 
 $corpo = "
 <html>
@@ -88,26 +103,26 @@ $corpo = "
     <div class='container'>
         <h2>Solicitação de Doação - Amamãe</h2>
 
-        <p><b>Olá {$post['autor_nome']},</b></p>
+        <p><b>Olá {$autorNome},</b></p>
         <p>Você recebeu uma nova solicitação de doação através do sistema Amamãe.</p>
 
         <div class='user-info'>
             <h3> Interessado:</h3>
-            <p><b>Nome:</b> {$user['nome']}</p>
-            <p><b>Email:</b> {$user['email']}</p>
+            <p><b>Nome:</b> {$usuarioNome}</p>
+            <p><b>Email:</b> {$usuarioEmail}</p>
             <p><b>Telefone visível:</b> " . ($resposta === 'sim' ? 'Sim' : 'Não') . "</p>
         </div>
 
         <h3> Detalhes da solicitação:</h3>
-        <p><b>Item:</b> $item</p>
-        <p><b>Quantidade:</b> $quantidade</p>
+        <p><b>Item:</b> $itemHtml</p>
+        <p><b>Quantidade:</b> $quantidadeHtml</p>
         <p><b>Mensagem do interessado:</b></p>
-        <p><i>\"$mensagem\"</i></p>
+        <p><i>\"$mensagemHtml\"</i></p>
 
         <p> Solicitação enviada em <b>$data_envio</b> às <b>$hora_envio</b></p>
 
         <div class='footer'>
-            <p><b>💌 Responda diretamente para: {$user['email']}</b></p>
+            <p><b>💌 Responda diretamente para: {$usuarioEmail}</b></p>
             <p>Este é um e-mail automático do sistema Amamãe.</p>
         </div>
     </div>

@@ -129,7 +129,6 @@ if (!$usuario) {
 </head>
 <script>
     const posts = <?= json_encode($posts) ?>;
-    console.log("POSTS RECEBIDOS:", posts);
 </script>
 
 <body>
@@ -230,6 +229,7 @@ if (!$usuario) {
         <script src="js/feed_sidebarEnotificacoes.js"></script>
         <script src="js/carrosel.js"></script>
         <script src="js/solicitacao.js"></script>
+          <script src="js/badgeNotificacoes.js"></script>
         <script src="js/preferencias.js"></script>
         <script>
             window.addEventListener("DOMContentLoaded", () => {
