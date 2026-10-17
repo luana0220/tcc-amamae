@@ -15,7 +15,7 @@ $sql = "SELECT d.*, pf.nome as ong_nome
         LEFT JOIN perfis pf ON u.id = pf.usuario_id
         LEFT JOIN posts p ON d.post_id = p.id
         WHERE d.doador_id = ?
-        ORDER BY d.data_envio DESC";
+        ORDER BY d.criado_em DESC";
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute([$usuario_id]);
@@ -68,7 +68,7 @@ $doacoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <h4><?php echo htmlspecialchars($doacao['itens_doacao']); ?></h4>
                             <p><strong>ONG:</strong> <?php echo htmlspecialchars($doacao['ong_nome']); ?></p>
                             <p><strong>Quantidade:</strong> <?php echo htmlspecialchars($doacao['quantidade']); ?></p>
-                            <p><strong>Data de envio:</strong> <?php echo date('d/m/Y', strtotime($doacao['data_envio'])); ?>
+                            <p><strong>Data de envio:</strong> <?php echo date('d/m/Y', strtotime($doacao['criado_em'])); ?>
                             </p>
                             <p><strong>Data limite:</strong> <?php echo date('d/m/Y', strtotime($doacao['data_limite'])); ?></p>
                             <?php if ($doacao['observacoes']): ?>

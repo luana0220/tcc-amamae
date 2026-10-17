@@ -39,7 +39,7 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
                         Ver instituições de apoio
                     </a>
                 <?php elseif ($usuario['tipo'] === 'ong'): ?>
-                    <a class="navlink" href="dashboard.html">
+                    <a class="navlink" href="paginas/dashboard.php">
                         Dashboard
                     </a>
                 <?php endif; ?>
