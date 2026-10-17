@@ -36,16 +36,14 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
                 <a href="../feed.php">
                     <img src="../image/iconn.png" alt="Logo do site" id="icon">
                 </a>
-                <?php if ($paginaAtual === "feed"): ?>
-                    <?php if ($usuario['tipo'] === 'mae'): ?>
-                        <a class="navlink" href="paginas/instituicoesApoio.html">
-                            Ver instituições de apoio
-                        </a>
-                    <?php elseif ($usuario['tipo'] === 'ong'): ?>
-                        <a class="navlink" href="gerenciamentoONG/dashboard.php">
-                            Dashboard
-                        </a>
-                    <?php endif; ?>
+                <?php if ($paginaAtual === "feed" && $usuario['tipo'] === 'mae'): ?>
+                    <a class="navlink" href="paginas/instituicoesApoio.html">
+                        Ver instituições de apoio
+                    </a>
+                <?php elseif ($usuario['tipo'] === 'ong'): ?>
+                    <a class="navlink" href="dashboard.php">
+                        Dashboard
+                    </a>
                 <?php endif; ?>
             </div>
 

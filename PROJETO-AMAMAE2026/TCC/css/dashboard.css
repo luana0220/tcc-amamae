@@ -1,72 +1,205 @@
-/* ==========================================================================
-   Amamãe — paginas/dashboard.php
-   Reveste as classes cruas do Bootstrap com os tokens da marca, sem
-   alterar o HTML. Depende de css/base.css.
-   ========================================================================== */
-
-body.bg-light {
-    background: var(--creme) !important;
+body.gestao {
     min-height: 100vh;
+    background: var(--creme);
 }
 
-.navbar.bg-secondary {
-    background: var(--vinho) !important;
-    padding: 16px 0;
+.gestao-shell {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espaco-6);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--espaco-6) 4% var(--espaco-8);
 }
 
-.navbar-brand {
-    font-family: var(--fonte-titulo);
-    font-weight: 600;
-    font-size: 20px;
-    color: var(--branco) !important;
-}
-
-.navbar .nav-link {
-    color: var(--branco) !important;
-    font-weight: 600;
-    font-size: 14px;
-    padding: 8px 16px !important;
-    border-radius: var(--raio-pill);
-    transition: background-color .15s ease;
-}
-
-.navbar .nav-link:hover {
-    background: rgba(255, 253, 251, 0.16);
-}
-
-.card {
+.gestao-menu {
+    flex: 0 0 210px;
+    background: var(--branco);
     border: 1px solid var(--borda);
-    border-radius: var(--raio-lg) !important;
+    border-radius: var(--raio-lg);
+    padding: var(--espaco-3);
+}
+
+.gestao-menu ul {
+    list-style: none;
+}
+
+.gestao-menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: var(--raio-sm);
+    color: var(--texto-suave);
+    font-weight: 500;
+}
+
+.gestao-menu a:hover {
+    color: var(--vinho);
+}
+
+.gestao-menu a.ativo {
+    background: var(--vinho-suave);
+    color: var(--vinho);
+    font-weight: 700;
+}
+
+.gestao-menu li:last-child {
+    margin-top: var(--espaco-3);
+    padding-top: var(--espaco-3);
+    border-top: 1px solid var(--borda);
+}
+
+.gestao-conteudo {
+    flex: 1;
+    min-width: 0;
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-5);
+}
+
+.gestao-conteudo h1 {
+    font-size: 24px;
+    color: var(--vinho);
+}
+
+.gestao-conteudo h2 {
+    font-size: 18px;
+    margin-bottom: var(--espaco-3);
+}
+
+.gestao-conteudo .alert {
+    margin-bottom: 0;
+}
+
+.painel {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-lg);
     box-shadow: var(--sombra-sm);
-    overflow: hidden;
-    margin-top: 24px;
+    padding: 28px;
 }
 
-.card-header.bg-primary {
-    background: var(--vinho) !important;
-    border: none;
-    padding: 20px 24px;
+.painel > p + p {
+    margin-top: 6px;
 }
 
-.card-header h5 {
-    color: var(--branco) !important;
-    margin: 0;
-    font-size: 17px;
+.painel p strong {
+    color: var(--texto);
 }
 
-.card-body {
-    padding: 28px 24px;
+.numeros {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--espaco-4);
 }
 
-.card-body h4 {
-    font-size: 20px;
-    margin-bottom: 12px;
+.numero {
+    display: flex;
+    flex-direction: column;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-left: 6px solid var(--cor-numero);
+    border-radius: var(--raio-lg);
+    box-shadow: var(--sombra-sm);
+    padding: var(--espaco-5);
+    color: var(--texto-suave);
+    font-size: 14px;
 }
 
-.card-body p {
-    margin-bottom: 6px;
+.numero strong {
+    font-size: 34px;
+    line-height: 1.2;
+    color: var(--cor-numero);
 }
 
-.card-body .btn-danger {
-    margin-top: 8px;
+.numero-vinho {
+    --cor-numero: var(--vinho);
+}
+
+.numero-sucesso {
+    --cor-numero: var(--sucesso);
+}
+
+.numero-perigo {
+    --cor-numero: var(--perigo);
+}
+
+.numero-info {
+    --cor-numero: var(--info);
+}
+
+.lista {
+    list-style: none;
+}
+
+.lista li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espaco-3);
+    padding: var(--espaco-3) 0;
+    border-bottom: 1px solid var(--borda);
+    flex-wrap: wrap;
+}
+
+.lista li:last-child {
+    border-bottom: 0;
+}
+
+.lista p {
+    color: var(--texto);
+}
+
+.lista li.alerta-perigo,
+.lista li.alerta-aviso {
+    padding: var(--espaco-3) var(--espaco-4);
+    margin-bottom: var(--espaco-2);
+    border: 0;
+    border-radius: var(--raio-sm);
+}
+
+.lista li.alerta-perigo {
+    background: var(--perigo-bg);
+}
+
+.lista li.alerta-aviso {
+    background: var(--aviso-bg);
+}
+
+@media (max-width: 900px) {
+    .gestao-shell {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--espaco-4);
+        padding: var(--espaco-4) 4% var(--espaco-7);
+    }
+
+    .gestao-menu {
+        flex: none;
+        overflow-x: auto;
+        padding: var(--espaco-2);
+    }
+
+    .gestao-menu ul {
+        display: flex;
+        gap: var(--espaco-1);
+    }
+
+    .gestao-menu a {
+        white-space: nowrap;
+    }
+
+    .gestao-menu li:last-child {
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .numeros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .painel {
+        padding: var(--espaco-5);
+    }
 }
