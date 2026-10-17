@@ -2,7 +2,7 @@
 session_start();
 require_once '../config/conexao.php';
 require_once '../includes/autenticarUsuario.php';
-exigirLogin();
+exigirLogin(['ong']);
 
 $sql_user = "SELECT u.tipo FROM usuarios u WHERE u.id = ?";
 $stmt_user = $pdo->prepare($sql_user);
@@ -39,18 +39,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao'])) {
     }
 }
 
-$sql_doacoes = "SELECT d.*, pfd.nome as doador_nome, pfd.telefone as doador_telefone
+$sql_doacoes = "SELECT 
+                    d.*, 
+                    pfd.nome AS doador_nome,
+                    pfd.telefone AS doador_telefone
                 FROM doacoes d
-                JOIN usuarios ud ON d.doador_id = ud.id
-                LEFT JOIN perfis pfd ON ud.id = pfd.usuario_id
-                WHERE d.ong_id = ? 
-                AND d.status = 'pendente'
-                AND d.data_limite <= CURDATE()
-                ORDER BY d.data_limite ASC";
+                LEFT JOIN perfis pfd 
+                    ON d.doador_id = pfd.usuario_id
+                WHERE d.ong_id = ?
+                ORDER BY d.id DESC";
 
 $stmt_doacoes = $pdo->prepare($sql_doacoes);
 $stmt_doacoes->execute([$ong_id]);
+
 $doacoes_pendentes = $stmt_doacoes->fetchAll(PDO::FETCH_ASSOC);
+
+echo '<pre>';
+print_r($doacoes_pendentes);
+echo '</pre>';
 ?>
 
 <!DOCTYPE html>
@@ -176,28 +182,28 @@ $doacoes_pendentes = $stmt_doacoes->fetchAll(PDO::FETCH_ASSOC);
     </div>
     <script src="../js/preferencias.js"></script>
     <script>
-        const fontSizeSelect = document.getElementById("fontSize");
-        const themeSelect = document.getElementById("theme");
+        // const fontSizeSelect = document.getElementById("fontSize");
+        // const themeSelect = document.getElementById("theme");
 
-        fontSizeSelect.addEventListener("change", () => {
-            localStorage.setItem("fontSize", fontSizeSelect.value);
-            aplicarPreferencias();
-        });
+        // fontSizeSelect.addEventListener("change", () => {
+        //     localStorage.setItem("fontSize", fontSizeSelect.value);
+        //     aplicarPreferencias();
+        // });
 
-        themeSelect.addEventListener("change", () => {
-            localStorage.setItem("theme", themeSelect.value);
-            aplicarPreferencias();
-        });
+        // themeSelect.addEventListener("change", () => {
+        //     localStorage.setItem("theme", themeSelect.value);
+        //     aplicarPreferencias();
+        // });
 
-        window.addEventListener("DOMContentLoaded", () => {
-            if (localStorage.getItem("fontSize")) {
-                fontSizeSelect.value = localStorage.getItem("fontSize");
-            }
-            if (localStorage.getItem("theme")) {
-                themeSelect.value = localStorage.getItem("theme");
-            }
-            aplicarPreferencias();
-        });
+        // window.addEventListener("DOMContentLoaded", () => {
+        //     if (localStorage.getItem("fontSize")) {
+        //         fontSizeSelect.value = localStorage.getItem("fontSize");
+        //     }
+        //     if (localStorage.getItem("theme")) {
+        //         themeSelect.value = localStorage.getItem("theme");
+        //     }
+        //     aplicarPreferencias();
+        // });
     </script>
 </body>
 

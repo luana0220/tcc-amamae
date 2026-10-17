@@ -50,6 +50,16 @@ $sqlPosts = "
         ) AS caminho_imagem,
 
         (
+        SELECT GROUP_CONCAT(
+            pi.caminho_imagem
+            ORDER BY pi.ordem ASC
+            SEPARATOR '|||'
+        )
+        FROM postagem_imagens pi
+        WHERE pi.postagem_id = post.id
+) AS imagens,
+
+        (
             6371 * ACOS(
                 LEAST(
                     1,
@@ -89,7 +99,19 @@ $stmtPosts->execute([
 ]);
 
 $posts = $stmtPosts->fetchAll(PDO::FETCH_ASSOC);
+foreach ($posts as &$post) {
+    $post['imagens'] = !empty($post['imagens'])
+        ? explode('|||', $post['imagens'])
+        : [];
 
+    // Se por algum motivo não houver o array,
+    // usa a imagem antiga como primeira imagem
+    if (empty($post['imagens']) && !empty($post['caminho_imagem'])) {
+        $post['imagens'] = [$post['caminho_imagem']];
+    }
+}
+
+unset($post);
 
 $sqlCat = "SELECT * FROM categorias_doacoes";
 $categorias = $pdo->query($sqlCat)->fetchAll(PDO::FETCH_ASSOC);
@@ -129,6 +151,7 @@ if (!$usuario) {
 </head>
 <script>
     const posts = <?= json_encode($posts) ?>;
+    console.log(":", posts);
 </script>
 
 <body>
@@ -191,7 +214,10 @@ if (!$usuario) {
                 <ul class="sidebar-menu">
                     <?php if ($usuario['tipo'] !== 'mae'): ?>
                         <li><button class="novaPostagem-btn" onclick="openNovaPostagem()">
-                                <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" />
+                                </svg>
                                 Nova Postagem de Doação
                             </button>
                         </li>
@@ -199,7 +225,11 @@ if (!$usuario) {
                     <strong>
                         <li class="logout"><strong>
                                 <a href="actions/logins/logout.php" class="link">
-                                    <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M15 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2M10 8l-4 4 4 4M6 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                        <path d="M15 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2M10 8l-4 4 4 4M6 12h12"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
                                     Sair
                                 </a>
                         </li>
@@ -227,9 +257,9 @@ if (!$usuario) {
         <script src="js/feed.js"></script>
         <script src="js/feed_interacoes.js"></script>
         <script src="js/feed_sidebarEnotificacoes.js"></script>
-        <script src="js/carrosel.js"></script>
+        <script src="js/carrossel.js"></script>
         <script src="js/solicitacao.js"></script>
-          <script src="js/badgeNotificacoes.js"></script>
+        <script src="js/badgeNotificacoes.js"></script>
         <script src="js/preferencias.js"></script>
         <script>
             window.addEventListener("DOMContentLoaded", () => {

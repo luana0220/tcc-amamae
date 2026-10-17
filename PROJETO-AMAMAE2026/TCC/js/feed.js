@@ -44,13 +44,27 @@ function gerarPosts(posts) {
 
         const nome = escaparHTML(post.nome);
         const tipo = escaparHTML(post.tipo);
-        const imagemHTML = post.caminho_imagem
-            ? `<img src="uploads/posts/${encodeURIComponent(post.caminho_imagem.split('/').pop())}" alt="Imagem da doação" class="imagem-principal">`
-            : `<span class="sem-imagem">Imagem não disponível</span>`;
         const descricao = escaparHTML(post.descricao);
         const categoria = escaparHTML(post.categoria);
         const observacoes = escaparHTML(post.observacoes);
         const quantidade = escaparHTML(post.quantidade);
+
+        const imagens = post.imagens || [];
+
+        const imagemInicial = imagens.length > 0
+            ? imagens[0]
+            : post.caminho_imagem;
+
+        const imagemHTML = imagemInicial
+            ? `<img 
+        src="uploads/posts/${encodeURIComponent(imagemInicial.split('/').pop())}" 
+        alt="Imagem da doação" 
+        class="imagem-principal"
+      >`
+            : `<span class="sem-imagem">Imagem não disponível</span>`;
+
+        const indicadoresHTML = imagens.map((_, index) => `
+            <span class="indicador ${index === 0 ? 'ativo' : ''}"></span>`).join('');
 
         feed.innerHTML += `
         
@@ -73,15 +87,17 @@ function gerarPosts(posts) {
 
 
         <!-- Imagens -->
-        <div class="doacao-imagens">
+        <div class="imagens-slider">
 
-            ${imagemHTML}
+            <button class="ant-btn"><img src="image/arrow.png" alt="Imagem anterior"></button>
 
-            <!-- Indicadores das imagens -->
-            <div class="indicadores">
-                <span class="indicador ativo"></span>
-                <span class="indicador"></span>
+            <div class="doacao-imagens">
+                ${imagemHTML}
+
+                <div class="indicadores"> ${indicadoresHTML} </div>
             </div>
+
+            <button class="prox-btn"><img src="image/arrow.png" alt="Imagem próxima"></button>
 
         </div>
 
@@ -131,6 +147,8 @@ function gerarPosts(posts) {
         `;
 
     });
+    ativarCarrosseis();
+
 }
 
 //converte para que seja exibido a quanto tempo o post foi postado

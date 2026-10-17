@@ -187,6 +187,7 @@ body {
     background: var(--perigo-bg);
 }
 
+
 @media (max-width: 1080px) {
     .feed-container {
         grid-template-columns: 220px minmax(0, 1fr);

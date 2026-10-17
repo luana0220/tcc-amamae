@@ -9,8 +9,8 @@ exigirLogin();// qualquer usuário logado
 
 $usuario_id = $_SESSION['usuario_id'];
 
-if(empty(trim($usuario_id))) {
-    
+if (empty(trim($usuario_id))) {
+
 }
 $sql = "SELECT u.email, u.tipo, p.nome, p.telefone, p.cidade, p.estado, p.foto_perfil, p.descricao
         FROM usuarios u
@@ -26,6 +26,7 @@ if (!$usuario) {
     echo "Usuário não encontrado.";
     exit;
 }
+
 
 switch ($usuario['tipo']) {
     case 'mae':
@@ -50,41 +51,51 @@ $profile_user_id = isset($_GET['id']) ? intval($_GET['id']) : $_SESSION['usuario
 $is_own_profile = ($profile_user_id == $_SESSION['usuario_id']);
 
 $sqlPostsUser = "
-    SELECT
+    SELECT 
         post.*,
         p.nome,
 
         (
-            SELECT pi.caminho_imagem
+            SELECT GROUP_CONCAT(
+                pi.caminho_imagem
+                ORDER BY pi.ordem ASC
+                SEPARATOR '|||'
+            )
             FROM postagem_imagens pi
             WHERE pi.postagem_id = post.id
-            ORDER BY pi.ordem ASC
-            LIMIT 1
-        ) AS caminho_imagem
+        ) AS imagens
 
     FROM posts post
 
     LEFT JOIN perfis p
         ON post.usuario_id = p.usuario_id
 
-    WHERE post.tipo = ?
-      AND post.subtipo = ?
-      AND post.usuario_id = ?
+    WHERE post.usuario_id = ?
 
-    ORDER BY post.id DESC
+    ORDER BY post.criado_em DESC, post.id DESC
 ";
 
 $stmtPostsUser = $pdo->prepare($sqlPostsUser);
 
 $stmtPostsUser->execute([
-    $tipoPost,
-    $subtipoPost,
-    $usuario_id
+    $profile_user_id
 ]);
 
 $postsUser = $stmtPostsUser->fetchAll(PDO::FETCH_ASSOC);
 
+foreach ($postsUser as &$post) {
 
+    $post['imagens'] = !empty($post['imagens'])
+        ? explode('|||', $post['imagens'])
+        : [];
+
+    // Mantém compatibilidade com o código antigo
+    if (!empty($post['imagens'])) {
+        $post['caminho_imagem'] = $post['imagens'][0];
+    }
+}
+
+unset($post);
 $sql_profile = "SELECT u.tipo, p.nome, p.foto_perfil 
                 FROM usuarios u 
                 LEFT JOIN perfis p ON u.id = p.usuario_id 
@@ -117,6 +128,7 @@ $show_message_button = !$is_own_profile &&
     <link rel="icon" type="../image/x-icon" href="../image/heart.png">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet"href="../css/postagens.css">
     <link rel="stylesheet" href="../css/postagens_anteriores.css">
     <link rel="stylesheet" href="../css/postagens_carrossel.css">
     <link rel="stylesheet" href="../css/usuario.css">
@@ -131,7 +143,7 @@ $show_message_button = !$is_own_profile &&
 </head>
 <script>
     const posts = <?= json_encode($postsUser) ?>;
-    console.log("Posts: ", posts);
+    console.log(":", posts);
 </script>
 
 <body>
@@ -273,13 +285,13 @@ $show_message_button = !$is_own_profile &&
         <?php if ($show_posts): ?>
             <section class="postagens-anteriores">
                 <h2>Doações anteriores</h2>
-                <main id="feed"></main>
+                <main id="meus-posts"></main>
                 <div id="sentinela"></div>
             </section>
         <?php else: ?>
             <section class="postagens-anteriores" style="display: none;">
                 <h2>Doações anteriores</h2>
-                <main id="feed"></main>
+                <main id="meus-posts"></main>
                 <div id="sentinela"></div>
             </section>
         <?php endif; ?>
@@ -291,34 +303,35 @@ $show_message_button = !$is_own_profile &&
     <script src="../js/usuario.js"></script>
     <script src="../js/preferencias.js"></script>
     <script src="../js/feed.js"></script>
+    <script src="../js/carrossel.js"></script>
     <script>
         window.addEventListener("DOMContentLoaded", () => {
-            gerarPosts(posts);
+            gerarMeusPosts(posts);
         });
     </script>
     <script>
-        const fontSizeSelect = document.getElementById("fontSize");
-        const themeSelect = document.getElementById("theme");
+        // const fontSizeSelect = document.getElementById("fontSize");
+        // const themeSelect = document.getElementById("theme");
 
-        fontSizeSelect.addEventListener("change", () => {
-            localStorage.setItem("fontSize", fontSizeSelect.value);
-            aplicarPreferencias();
-        });
+        // fontSizeSelect.addEventListener("change", () => {
+        //     localStorage.setItem("fontSize", fontSizeSelect.value);
+        //     aplicarPreferencias();
+        // });
 
-        themeSelect.addEventListener("change", () => {
-            localStorage.setItem("theme", themeSelect.value);
-            aplicarPreferencias();
-        });
+        // themeSelect.addEventListener("change", () => {
+        //     localStorage.setItem("theme", themeSelect.value);
+        //     aplicarPreferencias();
+        // });
 
-        window.addEventListener("DOMContentLoaded", () => {
-            if (localStorage.getItem("fontSize")) {
-                fontSizeSelect.value = localStorage.getItem("fontSize");
-            }
-            if (localStorage.getItem("theme")) {
-                themeSelect.value = localStorage.getItem("theme");
-            }
-            aplicarPreferencias();
-        });
+        // window.addEventListener("DOMContentLoaded", () => {
+        //     if (localStorage.getItem("fontSize")) {
+        //         fontSizeSelect.value = localStorage.getItem("fontSize");
+        //     }
+        //     if (localStorage.getItem("theme")) {
+        //         themeSelect.value = localStorage.getItem("theme");
+        //     }
+        //     aplicarPreferencias();
+        // });
     </script>
 </body>
 

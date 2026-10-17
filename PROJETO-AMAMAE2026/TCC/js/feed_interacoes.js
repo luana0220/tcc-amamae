@@ -99,4 +99,4 @@ function filtrarPorCategoria(valor) {
     const postsFiltrados = posts.filter(post => post.categoria === valor);
     gerarPosts(postsFiltrados);
 }
- 
+
