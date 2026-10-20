@@ -1,4 +1,5 @@
 -- migracao_03_gestao_ong.sql · 2026-10-16 · depende da migracao_02_gestao_ong.sql
+USE sistema_doacoes;
 
 ALTER TABLE entregas DROP FOREIGN KEY fk_entrega_mae;
 ALTER TABLE entregas ADD CONSTRAINT fk_entrega_mae FOREIGN KEY (mae_id) REFERENCES maes_atendidas (id) ON DELETE CASCADE;

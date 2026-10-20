@@ -127,7 +127,7 @@ $titulos = [
                     </div>
                     <button type="submit" class="btn w-100 text-white">ENTRAR</button>
                 </form>
-                <a href="recuperarSenha.php">Esqueci minha senha</a>
+                <a href="actions/recuperarSenha.php">Esqueci minha senha</a>
             </div>
         </div>
     </div>

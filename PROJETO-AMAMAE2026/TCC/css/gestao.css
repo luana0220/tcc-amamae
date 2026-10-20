@@ -63,6 +63,10 @@
     gap: var(--espaco-4);
 }
 
+.campos[hidden] {
+    display: none;
+}
+
 .caixa {
     display: flex;
     align-items: center;
