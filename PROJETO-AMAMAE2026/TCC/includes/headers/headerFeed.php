@@ -35,7 +35,7 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
                 <img src="image/iconn.png" alt="Logo do site" id="icon">
 
                 <?php if ($usuario['tipo'] === 'mae'): ?>
-                    <a class="navlink" href="paginas/instituicoesApoio.html">
+                    <a class="navlink" href="paginas/instituicoesApoio.php">
                         Ver instituições de apoio
                     </a>
                 <?php elseif ($usuario['tipo'] === 'ong'): ?>

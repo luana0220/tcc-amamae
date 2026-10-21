@@ -133,3 +133,63 @@ body.tema-escuro .erro {
     color: #E8A0A0;
 }
  
+.notificacao-item {
+    align-items: center;
+}
+
+.notificacao-conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+.notificacao-mensagem {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.notificacao-chat {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0 20px;
+    margin-left: auto;
+    background: var(--vinho);
+    color: var(--branco);
+    border-radius: var(--raio-pill);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color .15s ease;
+}
+
+.notificacao-chat:hover,
+.notificacao-chat:focus-visible {
+    background: var(--vinho-escuro);
+    color: var(--branco);
+}
+
+body.tema-escuro .notificacao-chat {
+    background: var(--escuro-destaque);
+    color: var(--escuro-fundo);
+}
+
+body.tema-escuro .notificacao-chat:hover,
+body.tema-escuro .notificacao-chat:focus-visible {
+    background: var(--escuro-destaque-suave);
+    color: var(--escuro-fundo);
+}
+
+@media (max-width: 599px) {
+    .notificacao-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .notificacao-chat {
+        width: 100%;
+        margin-left: 0;
+    }
+}

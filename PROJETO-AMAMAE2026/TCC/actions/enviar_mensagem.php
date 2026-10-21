@@ -30,10 +30,11 @@ if (($remetenteTipo === 'mae' && $destinatarioTipo === 'doador') ||
 $stmt = $pdo->prepare("INSERT INTO mensagens (remetente_id, destinatario_id, mensagem) VALUES (?, ?, ?)");
 $stmt->execute([$remetente_id, $destinatario_id, $mensagem]);
 
-$sql = "INSERT INTO notificacoes (usuario_id, mensagem) VALUES (:usuario_id, :mensagem)";
+$sql = "INSERT INTO notificacoes (usuario_id, remetente_id, mensagem) VALUES (:usuario_id, :remetente_id, :mensagem)";
 $stmt = $pdo->prepare($sql);
 $stmt->execute([
-    ':usuario_id' => $destinatario_id, 
+    ':usuario_id' => $destinatario_id,
+    ':remetente_id' => $remetente_id,
     ':mensagem'   => "Você recebeu uma nova mensagem no chat!"
 ]);
 

@@ -8,7 +8,7 @@ require_once '../includes/autenticarUsuario.php';
 exigirLogin();// qualquer usuário logado
 
 $usuario_id = $_SESSION['usuario_id'];
-$destinatario_id = $_GET['id'] ?? null;
+$destinatario_id = isset($_GET['id']) ? (int) $_GET['id'] : null;
 
 $stmtMeuTipo = $pdo->prepare("SELECT tipo FROM usuarios WHERE id = ?");
 $stmtMeuTipo->execute([$usuario_id]);
@@ -41,6 +41,43 @@ $stmt->execute([
 $conversas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $mensagens = [];
+$destinatario = null;
+$tiposLabel = ['mae' => 'Mãe', 'doador' => 'Doador', 'ong' => 'ONG'];
+
+if ($destinatario_id) {
+    $stmtDestinatario = $pdo->prepare("SELECT u.id, u.tipo, p.nome, p.foto_perfil
+                                       FROM usuarios u
+                                       LEFT JOIN perfis p ON p.usuario_id = u.id
+                                       WHERE u.id = ?");
+    $stmtDestinatario->execute([$destinatario_id]);
+    $destinatario = $stmtDestinatario->fetch(PDO::FETCH_ASSOC) ?: null;
+
+    $jaNaLista = false;
+    foreach ($conversas as $c) {
+        $outroId = $c['remetente_id'] == $usuario_id ? $c['destinatario_id'] : $c['remetente_id'];
+        if ($outroId == $destinatario_id) {
+            $jaNaLista = true;
+            break;
+        }
+    }
+
+    $parBloqueado = $destinatario && (
+        ($meu_tipo === 'mae' && $destinatario['tipo'] === 'doador') ||
+        ($meu_tipo === 'doador' && $destinatario['tipo'] === 'mae')
+    );
+
+    if ($destinatario && !$jaNaLista && !$parBloqueado && $destinatario_id != $usuario_id) {
+        array_unshift($conversas, [
+            'remetente_id' => $usuario_id,
+            'destinatario_id' => $destinatario_id,
+            'tipo' => $destinatario['tipo'],
+            'nome' => $destinatario['nome'] ?? 'Usuário',
+            'foto_perfil' => $destinatario['foto_perfil'],
+            'mensagem' => '',
+            'nova' => true
+        ]);
+    }
+}
 
 if ($destinatario_id) {
     $stmtOutroTipo = $pdo->prepare("SELECT tipo FROM usuarios WHERE id = ?");
@@ -101,13 +138,33 @@ if ($destinatario_id) {
                         </div>
                         <a href="?id=<?= $outroId ?>" class="conteudo-conversa">
                             <strong><?= htmlspecialchars($c['nome']) ?> (<?= $c['tipo'] ?>)</strong>
-                            <span><?= htmlspecialchars(mb_strimwidth($c['mensagem'], 0, 40, '...')) ?></span>
+                            <?php if (!empty($c['nova'])): ?>
+                                <span>Nova conversa</span>
+                            <?php else: ?>
+                                <span><?= htmlspecialchars(mb_strimwidth($c['mensagem'], 0, 40, '...')) ?></span>
+                            <?php endif; ?>
                         </a>
                     </li>
                 <?php endforeach; ?>
             </ul>
         </div>
         <div class="chat">
+            <?php if ($destinatario_id): ?>
+                <div class="chat-cabecalho">
+                    <?php if ($destinatario): ?>
+                        <a href="usuario.php?id=<?= (int) $destinatario['id'] ?>" class="chat-cabecalho-perfil">
+                            <img class="Usuario" src="../<?= htmlspecialchars($destinatario['foto_perfil'] ?? 'image/perfil.png') ?>"
+                                alt="Foto de perfil de <?= htmlspecialchars($destinatario['nome'] ?? 'Usuário') ?>">
+                            <span class="chat-cabecalho-info">
+                                <strong><?= htmlspecialchars($destinatario['nome'] ?? 'Usuário') ?></strong>
+                                <small><?= htmlspecialchars($tiposLabel[$destinatario['tipo']] ?? $destinatario['tipo']) ?></small>
+                            </span>
+                        </a>
+                    <?php else: ?>
+                        <p class="chat-cabecalho-vazio">Usuário não encontrado</p>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
             <div class="chat-mensagens" id="chat-mensagens">
                 <?php if ($destinatario_id && !empty($mensagens)): ?>
                     <?php foreach ($mensagens as $msg): ?>
@@ -124,7 +181,7 @@ if ($destinatario_id) {
                 <?php endif; ?>
             </div>
 
-            <?php if ($destinatario_id): ?>
+            <?php if ($destinatario_id && $destinatario): ?>
                 <form id="chat-form">
                     <input type="hidden" name="destinatario_id" value="<?= $destinatario_id ?>">
                     <input type="text" name="mensagem" placeholder="Digite sua mensagem..." required>

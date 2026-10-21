@@ -29,8 +29,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 textoHorario.className = 'notificacao-horario';
                 textoHorario.textContent = notificacao.horario;
 
-                item.appendChild(textoMensagem);
-                item.appendChild(textoHorario);
+                const conteudo = document.createElement('div');
+                conteudo.className = 'notificacao-conteudo';
+                conteudo.appendChild(textoMensagem);
+                conteudo.appendChild(textoHorario);
+                item.appendChild(conteudo);
+
+                const remetenteId = parseInt(notificacao.remetente_id, 10);
+                if (notificacao.chat_permitido === true && remetenteId > 0) {
+                    const botaoChat = document.createElement('a');
+                    botaoChat.className = 'notificacao-chat';
+                    botaoChat.href = 'mensagens.php?id=' + encodeURIComponent(remetenteId);
+                    botaoChat.textContent = 'Chat';
+                    if (notificacao.remetente_nome) {
+                        botaoChat.setAttribute('aria-label', 'Abrir chat com ' + notificacao.remetente_nome);
+                    }
+                    item.appendChild(botaoChat);
+                }
+
                 lista.appendChild(item);
             });
 

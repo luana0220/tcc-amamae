@@ -222,6 +222,18 @@ if (!$usuario) {
                             </button>
                         </li>
                     <?php endif; ?>
+                    <?php if ($usuario['tipo'] === 'mae'): ?>
+                        <li>
+                            <a href="paginas/instituicoesApoio.php" class="link">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                    <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8" />
+                                </svg>
+                                Instituições de apoio
+                            </a>
+                        </li>
+                    <?php endif; ?>
                     <strong>
                         <li class="logout"><strong>
                                 <a href="actions/logins/logout.php" class="link">

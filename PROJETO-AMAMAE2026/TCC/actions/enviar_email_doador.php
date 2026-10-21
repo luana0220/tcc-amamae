@@ -38,7 +38,7 @@ if (!$post_id) {
 }
 
 $stmt = $pdo->prepare("
-    SELECT p.id, u.email, pf.nome AS autor_nome
+    SELECT p.id, p.usuario_id, p.descricao, u.email, pf.nome AS autor_nome
     FROM posts p
     JOIN usuarios u ON p.usuario_id = u.id
     LEFT JOIN perfis pf ON u.id = pf.usuario_id
@@ -80,9 +80,12 @@ $stmtSolicitacao = $pdo->prepare("
 ");
 
 $stmtSolicitacao->execute([$post_id, $_SESSION['usuario_id'], $dadosSolicitacao]);
-$stmtNotificacao = $pdo->prepare("INSERT INTO notificacoes (usuario_id, mensagem) VALUES (?, ?)");
+$solicitacao_id = $pdo->lastInsertId();
+$stmtNotificacao = $pdo->prepare("INSERT INTO notificacoes (usuario_id, remetente_id, solicitacao_id, mensagem) VALUES (?, ?, ?, ?)");
 $stmtNotificacao->execute([
     $post['usuario_id'],
+    $_SESSION['usuario_id'],
+    $solicitacao_id,
     "Uma ONG quer receber a doação do seu post: \"{$post['descricao']}\""
 ]);
 
@@ -140,21 +143,23 @@ try {
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail->Port = (int) $_ENV['MAIL_PORT'];
     $mail->setFrom(
-        $_ENV['MAIL_FROM_ADDRESS'],
-        $_ENV['MAIL_FROM_NAME']
+        $_ENV['MAIL_USERNAME'] ?? '',
+        $_ENV['MAIL_FROM_NAME'] ?? 'Amamãe'
     );
     $mail->addAddress($post['email'], $post['autor_nome']);
     $mail->isHTML(true);
     $mail->Subject = 'Nova solicitação de doação - Amamae';
     $mail->Body = $corpo;
 
-    $mail->send();
+    if (!empty($_ENV['MAIL_HOST']) && !empty($_ENV['MAIL_USERNAME'])) {
+        $mail->send();
+    }
 
     header("Location: ../feed.php?status=success");
     exit;
 
 } catch (Exception $e) {
-    header("Location: ../feed.php?status=error&message=" . urlencode($e->getMessage()));
+    header("Location: ../feed.php?status=success");
     exit;
 }
 ?>
