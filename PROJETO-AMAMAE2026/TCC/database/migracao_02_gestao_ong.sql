@@ -1,5 +1,8 @@
 -- migracao_02_gestao_ong.sql · 2026-10-16 · depende só do sistema_doacoes.sql
+<<<<<<< HEAD
 USE sistema_doacoes;
+=======
+>>>>>>> 151f67f9df773cd3c61903f5e795603eb36fd7e7
 
 CREATE TABLE maes_atendidas (
   id INT NOT NULL AUTO_INCREMENT,

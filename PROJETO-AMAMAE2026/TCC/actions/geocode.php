@@ -9,7 +9,7 @@ function geocode_nominatim($address)
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CONNECTTIMEOUT => 5,
         CURLOPT_TIMEOUT => 10,
-        CURLOPT_USERAGENT => 'Amamae/1.0 (menezesalencarsophia@gmail.com)'
+        CURLOPT_USERAGENT => $_ENV['NOMINATIM_USER_AGENT']
     ]);
     $resp = curl_exec($ch);
     $http = curl_getinfo($ch, CURLINFO_HTTP_CODE);
