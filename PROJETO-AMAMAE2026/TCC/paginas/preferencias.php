@@ -13,7 +13,7 @@
 
 <body>
     <div class="preferencias-card">
-        <a href="#" class="btn-voltar" onclick="voltarPagina(event)">&larr; Voltar</a>
+        <a href="configuracoes.php" class="btn-voltar"><span class="btn-voltar__icone" aria-hidden="true">←</span> Voltar para configurações</a>
         <h2>Preferências</h2>
         <p class="preferencias-intro">Ajuste o site do seu jeito, com o tamanho de texto e o tema que forem mais confortáveis para você.</p>
 

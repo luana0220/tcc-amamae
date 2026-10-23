@@ -35,6 +35,7 @@ try {
 
 gestaoInicio('Registrar entrega', 'entregas');
 ?>
+<a href="entregas.php" class="btn-voltar"><span class="btn-voltar__icone" aria-hidden="true">←</span> Voltar para entregas</a>
 <h1>Registrar entrega</h1>
 
 <?php if ($erroBanco): ?>

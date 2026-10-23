@@ -30,6 +30,7 @@ if (!empty($_SESSION['gestao_form_item'])) {
 $titulo = $id ? 'Editar item' : 'Cadastrar item';
 gestaoInicio($titulo, 'estoque');
 ?>
+<a href="estoque.php" class="btn-voltar"><span class="btn-voltar__icone" aria-hidden="true">←</span> Voltar para estoque</a>
 <h1><?= e($titulo) ?></h1>
 
 <?php if ($erroBanco): ?>

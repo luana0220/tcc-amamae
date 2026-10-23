@@ -512,3 +512,48 @@ html.tema-escuro .alert-success { border-color: rgba(127, 209, 160, 0.3); }
 html.tema-escuro .alert-warning { border-color: rgba(239, 195, 106, 0.3); }
 
 html.tema-escuro ::placeholder { color: var(--texto-fraco); }
+
+/* ========================================================================== 
+   Navegação de retorno — páginas secundárias
+   ========================================================================== */
+
+.btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--alvo-toque);
+    margin-bottom: var(--espaco-4);
+    padding: var(--espaco-2) var(--espaco-3);
+    border: 1px solid transparent;
+    border-radius: var(--raio-sm);
+    color: var(--destaque);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.btn-voltar:hover {
+    background: var(--vinho-suave);
+    border-color: var(--borda-forte);
+    color: var(--titulo);
+}
+
+.btn-voltar:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 2px;
+}
+
+.btn-voltar__icone {
+    flex: 0 0 auto;
+    font-size: 1.15em;
+    line-height: 1;
+}
+
+@media (max-width: 600px) {
+    .btn-voltar {
+        max-width: 100%;
+        white-space: normal;
+    }
+}

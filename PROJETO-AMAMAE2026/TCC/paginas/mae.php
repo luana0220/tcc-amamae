@@ -56,6 +56,7 @@ gestaoInicio($mae['nome'] ?? 'Mãe atendida', 'maes');
 <?php if (!$mae): ?>
     <?php avisoBanco(); ?>
 <?php else: ?>
+    <a href="maes.php" class="btn-voltar"><span class="btn-voltar__icone" aria-hidden="true">←</span> Voltar para mães atendidas</a>
     <h1><?= e($mae['nome']) ?></h1>
 
     <?php if ($erroBanco): ?>

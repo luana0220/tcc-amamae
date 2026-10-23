@@ -51,6 +51,7 @@ gestaoInicio($item['nome'] ?? 'Item do estoque', 'estoque');
     $baixo = (int) $item['quantidade_atual'] < (int) $item['estoque_minimo'];
     $sitValidade = situacaoValidade($item['validade'] ?? null);
     ?>
+    <a href="estoque.php" class="btn-voltar"><span class="btn-voltar__icone" aria-hidden="true">←</span> Voltar para estoque</a>
     <h1><?= e($item['nome']) ?></h1>
 
     <?php if ($erroBanco): ?>

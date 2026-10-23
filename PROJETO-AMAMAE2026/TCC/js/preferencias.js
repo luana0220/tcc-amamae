@@ -1,17 +1,16 @@
-// preferências do usuário: tamanho da fonte e tema (claro ou escuro).
+// Preferências do usuário: tamanho da fonte e tema (claro/escuro).
 //
 // Como funciona:
-// -escolhas salvas no localStorage aplicada em todas as páginas
-// -carregamento em todas as páginas
-function voltarPagina(event) {
-    if (event) event.preventDefault();
-
-    if (document.referrer && window.history.length > 1) {
-        window.history.back();
-    } else {
-        window.location.href = '../feed.php';
-    }
-}
+// - As escolhas ficam salvas no localStorage ('fontSize' e 'theme'), então
+//   valem para o site inteiro (mesma origem).
+// - Este script precisa ser carregado no <head> de TODA página, sem "defer":
+//   assim a preferência é aplicada antes de a página aparecer e não existe
+//   "piscada" de tema claro antes de virar escuro.
+// - Ele não mexe em elementos da página: só troca atributos/classes no <html>.
+//   O CSS (css/base.css) faz o resto:
+//     html[data-fonte="pequena|media|grande"]  -> muda a fonte-base (rem)
+//     html.tema-escuro                         -> redefine as variáveis de cor
+// - É seguro carregar duas vezes na mesma página.
 
 (function () {
     if (window.__amamaePrefs) return;
@@ -53,4 +52,3 @@ function voltarPagina(event) {
     window.addEventListener('storage', aplicarPreferencias);
     window.addEventListener('pageshow', aplicarPreferencias);
 })();
-

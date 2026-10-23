@@ -36,6 +36,7 @@ if (!empty($_SESSION['gestao_form_mae'])) {
 $titulo = $id ? 'Editar cadastro' : 'Cadastrar mãe';
 gestaoInicio($titulo, 'maes');
 ?>
+<a href="maes.php" class="btn-voltar"><span class="btn-voltar__icone" aria-hidden="true">←</span> Voltar para mães atendidas</a>
 <h1><?= e($titulo) ?></h1>
 
 <?php if ($erroBanco): ?>
