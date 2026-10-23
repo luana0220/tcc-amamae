@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Amamãe — pesquisar.html / paginas/pesquisar.php
+   Cobre também os fragmentos AJAX perfis_proximos.php e pesquisar_config.php
+   (cards .profile-card injetados dentro de #PerfisProximos/#searchresult).
+   Depende de css/base.css.
+   ========================================================================== */
+
+body {
+    background: var(--creme);
+}
+
+.conteudo {
+    padding: 100px 4% 60px;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--branco);
+    border: 1.5px solid var(--borda);
+    border-radius: var(--raio-pill);
+    padding: 6px 8px 6px 18px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.search:focus-within {
+    border-color: var(--vinho);
+    box-shadow: 0 0 0 4px var(--vinho-suave);
+}
+
+.search .material-symbols-outlined {
+    color: var(--vinho);
+    font-size: 22px;
+}
+
+.search input {
+    border: none;
+    min-height: 40px;
+    padding: 6px 4px;
+    background: transparent;
+}
+
+.search input:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+/* -------- resultado de busca em cards (pesquisar.html) -------- */
+.card-container {
+    max-width: 640px;
+    margin: 24px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* -------- página completa pesquisar.php -------- */
+.conteudo .card.shadow-sm {
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-lg);
+    box-shadow: var(--sombra-sm) !important;
+}
+
+aside.filtro {
+    margin: 20px 0;
+    padding: 16px;
+    background: var(--creme);
+    border-radius: var(--raio);
+}
+
+aside.filtro h5,
+aside.filtro h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--vinho-escuro);
+    margin-bottom: 10px;
+}
+
+.categoria-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filtro-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--raio-pill);
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease;
+}
+
+.filtro-option:hover {
+    border-color: var(--vinho);
+}
+
+.filtro-option input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    accent-color: var(--vinho);
+}
+
+.filtro-option:has(input:checked) {
+    border-color: var(--vinho);
+    background: var(--vinho-suave);
+    color: var(--vinho-escuro);
+    font-weight: 600;
+}
+
+#searchresult,
+#PerfisProximos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* -------- cartão de perfil (fragmentos AJAX) -------- */
+.profile-card {
+    border: 1px solid var(--borda) !important;
+    border-radius: var(--raio) !important;
+    box-shadow: none !important;
+    transition: border-color .15s ease, transform .15s ease;
+}
+
+.profile-card:hover {
+    border-color: var(--vinho) !important;
+    transform: translateY(-2px);
+}
+
+.profile-card .card-body {
+    padding: 14px 16px;
+}
+
+.profile-card img.rounded-circle {
+    object-fit: cover;
+    border: 2px solid var(--blush);
+}
+
+.profile-card h6 {
+    font-size: 15px;
+    color: var(--tinta);
+}
+
+.profile-card .bi-chevron-right {
+    color: var(--texto-fraco);
+}
+
+@media (max-width: 640px) {
+    .conteudo {
+        padding-top: 84px;
+    }
+}

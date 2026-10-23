@@ -13,14 +13,14 @@ body {
     justify-content: space-between;
     padding: 20px 6%;
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
     flex-wrap: wrap;
     gap: 12px;
 }
 
 .titulo h2 {
-    color: var(--branco);
-    font-size: 22px;
+    color: var(--sobre-marca);
+    font-size: 1.375rem;
 }
 
 .buttons {
@@ -35,8 +35,8 @@ body {
     padding: 9px 20px;
     border-radius: var(--raio-pill);
     background: rgba(255, 253, 251, 0.14);
-    color: var(--branco);
-    font-size: 13.5px;
+    color: var(--sobre-marca);
+    font-size: 0.8438rem;
     font-weight: 600;
     transition: background-color .15s ease;
 }
@@ -85,7 +85,7 @@ body {
 .dev-content h2 {
     font-family: var(--fonte-corpo);
     font-weight: 400;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.75;
     color: var(--texto-suave);
     letter-spacing: normal;
@@ -93,9 +93,9 @@ body {
 
 .dev-content h2::first-line {
     font-family: var(--fonte-titulo);
-    font-size: 19px;
+    font-size: 1.1875rem;
     font-weight: 600;
-    color: var(--vinho-escuro);
+    color: var(--titulo);
 }
 
 .final {
@@ -106,7 +106,7 @@ body {
 
 .final p {
     color: rgba(255, 253, 251, 0.8);
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     line-height: 1.7;
 }
 

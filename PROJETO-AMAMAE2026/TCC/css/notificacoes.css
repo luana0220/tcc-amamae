@@ -22,7 +22,7 @@ body {
 }
 
 .main-container h1 {
-    font-size: 24px;
+    font-size: 1.5rem;
     margin-bottom: 24px;
 }
 
@@ -44,7 +44,7 @@ body {
 .notificacoes-lista li {
     padding: 16px 20px;
     border-bottom: 1px solid var(--borda);
-    font-size: 14.5px;
+    font-size: 0.9062rem;
 }
 
 .notificacoes-lista li:last-child {
@@ -69,7 +69,7 @@ body {
     height: 38px;
     border-radius: 50%;
     background: var(--vinho-suave);
-    color: var(--vinho);
+    color: var(--destaque);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -82,7 +82,7 @@ body {
 }
 
 .notificacao-item .notificacao-horario {
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--texto-fraco);
     margin-top: 2px;
     display: block;
@@ -96,44 +96,7 @@ body {
     text-align: center;
     color: var(--texto-fraco);
     padding: 48px 20px;
-}
-
-body.tema-escuro .lista-container {
-    background: var(--escuro-superficie);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-}
- 
-body.tema-escuro .main-container h1 {
-    color: var(--escuro-destaque);
-}
- 
-body.tema-escuro .notificacao-item {
-    border-bottom-color: var(--escuro-linha);
-}
- 
-body.tema-escuro .notificacao-item.nao-lida {
-    background-color: rgba(244, 201, 198, 0.08);
-    border-left-color: var(--escuro-destaque);
-}
- 
-body.tema-escuro .notificacao-mensagem {
-    color: var(--escuro-texto);
-}
- 
-body.tema-escuro .notificacao-horario {
-    color: var(--escuro-texto-suave);
-}
- 
-body.tema-escuro .loading,
-body.tema-escuro .vazio {
-    color: var(--escuro-texto-suave);
-}
- 
-body.tema-escuro .erro {
-    color: #E8A0A0;
-}
- 
-.notificacao-item {
+}.notificacao-item {
     align-items: center;
 }
 
@@ -157,9 +120,9 @@ body.tema-escuro .erro {
     padding: 0 20px;
     margin-left: auto;
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
     border-radius: var(--raio-pill);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     transition: background-color .15s ease;
 }
@@ -167,21 +130,8 @@ body.tema-escuro .erro {
 .notificacao-chat:hover,
 .notificacao-chat:focus-visible {
     background: var(--vinho-escuro);
-    color: var(--branco);
-}
-
-body.tema-escuro .notificacao-chat {
-    background: var(--escuro-destaque);
-    color: var(--escuro-fundo);
-}
-
-body.tema-escuro .notificacao-chat:hover,
-body.tema-escuro .notificacao-chat:focus-visible {
-    background: var(--escuro-destaque-suave);
-    color: var(--escuro-fundo);
-}
-
-@media (max-width: 599px) {
+    color: var(--sobre-marca);
+}@media (max-width: 599px) {
     .notificacao-item {
         flex-direction: column;
         align-items: stretch;

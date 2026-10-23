@@ -88,13 +88,13 @@ img.Usuario {
 }
 
 .conteudo-conversa strong {
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     text-transform: capitalize;
-    color: var(--vinho-escuro);
+    color: var(--titulo);
 }
 
 .conteudo-conversa span {
-    font-size: 12.5px;
+    font-size: 0.7812rem;
     color: var(--texto-fraco);
     white-space: nowrap;
     overflow: hidden;
@@ -120,7 +120,7 @@ img.Usuario {
 .nenhuma-mensagem {
     margin: auto;
     color: var(--texto-fraco);
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     text-align: center;
 }
 
@@ -128,7 +128,7 @@ img.Usuario {
     max-width: 70%;
     padding: 10px 16px;
     border-radius: var(--raio);
-    font-size: 14.5px;
+    font-size: 0.9062rem;
 }
 
 .mensagem p {
@@ -138,7 +138,7 @@ img.Usuario {
 
 .mensagem span {
     display: block;
-    font-size: 11px !important;
+    font-size: 0.6875rem !important;
     opacity: .65;
     color: inherit !important;
 }
@@ -146,7 +146,7 @@ img.Usuario {
 .mensagem.minha {
     align-self: flex-end;
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
     border-bottom-right-radius: 4px;
 }
 
@@ -176,7 +176,7 @@ img.Usuario {
     min-height: var(--alvo-toque);
     padding: 0 24px;
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
     border: none;
     border-radius: var(--raio-pill);
     font-weight: 600;
@@ -231,15 +231,15 @@ img.Usuario {
 }
 
 .chat-cabecalho-info strong {
-    font-size: 15.5px;
-    color: var(--vinho-escuro);
+    font-size: 0.9688rem;
+    color: var(--titulo);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .chat-cabecalho-info small {
-    font-size: 12.5px;
+    font-size: 0.7812rem;
     color: var(--texto-fraco);
 }
 
@@ -248,21 +248,7 @@ img.Usuario {
 }
 
 .chat-cabecalho-vazio {
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     font-weight: 600;
     color: var(--texto-fraco);
-}
-
-body.tema-escuro .chat-cabecalho {
-    background: var(--escuro-superficie);
-    border-bottom-color: var(--escuro-linha);
-}
-
-body.tema-escuro .chat-cabecalho-info strong {
-    color: var(--escuro-destaque);
-}
-
-body.tema-escuro .chat-cabecalho-info small,
-body.tema-escuro .chat-cabecalho-vazio {
-    color: var(--escuro-texto-suave);
 }

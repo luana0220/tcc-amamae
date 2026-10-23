@@ -35,7 +35,7 @@ body {
 }
 
 .filtro h3 {
-    font-size: 15px;
+    font-size: 0.9375rem;
     margin-bottom: 16px;
 }
 
@@ -51,7 +51,7 @@ body {
     gap: 10px;
     padding: 10px 10px;
     border-radius: var(--raio-sm);
-    font-size: 14px;
+    font-size: 0.875rem;
     color: var(--texto-suave);
     cursor: pointer;
     transition: background-color .15s ease;
@@ -70,7 +70,7 @@ body {
 }
 
 .filtro-option:has(input:checked) {
-    color: var(--vinho-escuro);
+    color: var(--titulo);
     font-weight: 600;
 }
 
@@ -91,7 +91,7 @@ body {
     background: var(--branco);
     border: 1px dashed var(--borda-forte);
     border-radius: var(--raio);
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 /* -------- perfis próximos (direita) -------- */
@@ -109,7 +109,7 @@ body {
 }
 
 #perfisProximos h3 {
-    font-size: 15px;
+    font-size: 0.9375rem;
     margin-bottom: 14px;
 }
 
@@ -143,11 +143,11 @@ body {
 .sidebar-close {
     border: none;
     background: var(--vinho-suave);
-    color: var(--vinho);
+    color: var(--destaque);
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    font-size: 20px;
+    font-size: 1.25rem;
     cursor: pointer;
 }
 
@@ -166,7 +166,7 @@ body {
     border-radius: var(--raio-sm);
     color: var(--texto);
     font-weight: 500;
-    font-size: 15px;
+    font-size: 0.9375rem;
     transition: background-color .15s ease;
 }
 
@@ -222,8 +222,8 @@ body {
 }
 
 .sem-imagem {
-    font-size: 12px;
-    color: #888;
+    font-size: 0.75rem;
+    color: var(--texto-fraco);
     display: flex;
     justify-content: center;
     align-items: center;

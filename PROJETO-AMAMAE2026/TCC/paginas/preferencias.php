@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <script src="../js/preferencias.js"></script>
     <title>Preferências</title>
     <link rel="icon" type="image/x-icon" href="../image/heart.png">
     <link rel="stylesheet" href="../css/base.css">
@@ -19,9 +20,9 @@
         <div class="pref-item">
             <label for="fontSize">Tamanho da fonte</label>
             <select id="fontSize">
-                <option value="14px">Pequena</option>
-                <option value="18px" selected>Média</option>
-                <option value="22px">Grande</option>
+                <option value="pequena">Pequena</option>
+                <option value="media" selected>Média</option>
+                <option value="grande">Grande</option>
             </select>
         </div>
 
@@ -49,15 +50,9 @@
             aplicarPreferencias();
         });
 
-        window.addEventListener("DOMContentLoaded", () => {
-            if (localStorage.getItem("fontSize")) {
-                fontSizeSelect.value = localStorage.getItem("fontSize");
-            }
-            if (localStorage.getItem("theme")) {
-                themeSelect.value = localStorage.getItem("theme");
-            }
-            aplicarPreferencias();
-        });
+        const prefs = obterPreferencias();
+        fontSizeSelect.value = prefs.fonte;
+        themeSelect.value = prefs.tema;
     </script>
 </body>
 

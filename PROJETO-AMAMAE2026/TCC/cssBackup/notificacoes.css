@@ -1,0 +1,195 @@
+
+body {
+    background: var(--creme);
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 14px 6%;
+    background: var(--vinho);
+}
+
+.navbar .Logo {
+    height: 40px;
+}
+
+.main-container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 6% 60px;
+}
+
+.main-container h1 {
+    font-size: 24px;
+    margin-bottom: 24px;
+}
+
+.lista-container {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-lg);
+    box-shadow: var(--sombra-sm);
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(122, 41, 66, 0.08);
+}
+
+.notificacoes-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.notificacoes-lista li {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--borda);
+    font-size: 14.5px;
+}
+
+.notificacoes-lista li:last-child {
+    border-bottom: none;
+}
+
+.notificacoes-lista .loading {
+    text-align: center;
+    color: var(--texto-fraco);
+    padding: 40px 20px;
+}
+
+/* -------- item genérico, pronto para quando js/notificacoes.js existir -------- */
+.notificacao-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.notificacao-item .notificacao-icone {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--vinho-suave);
+    color: var(--vinho);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.notificacao-item .notificacao-texto {
+    flex: 1;
+    color: var(--texto);
+}
+
+.notificacao-item .notificacao-horario {
+    font-size: 12px;
+    color: var(--texto-fraco);
+    margin-top: 2px;
+    display: block;
+}
+
+.notificacao-item.nao-lida {
+    background: var(--vinho-suave);
+}
+
+.notificacoes-lista li.vazio {
+    text-align: center;
+    color: var(--texto-fraco);
+    padding: 48px 20px;
+}
+
+body.tema-escuro .lista-container {
+    background: var(--escuro-superficie);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+ 
+body.tema-escuro .main-container h1 {
+    color: var(--escuro-destaque);
+}
+ 
+body.tema-escuro .notificacao-item {
+    border-bottom-color: var(--escuro-linha);
+}
+ 
+body.tema-escuro .notificacao-item.nao-lida {
+    background-color: rgba(244, 201, 198, 0.08);
+    border-left-color: var(--escuro-destaque);
+}
+ 
+body.tema-escuro .notificacao-mensagem {
+    color: var(--escuro-texto);
+}
+ 
+body.tema-escuro .notificacao-horario {
+    color: var(--escuro-texto-suave);
+}
+ 
+body.tema-escuro .loading,
+body.tema-escuro .vazio {
+    color: var(--escuro-texto-suave);
+}
+ 
+body.tema-escuro .erro {
+    color: #E8A0A0;
+}
+ 
+.notificacao-item {
+    align-items: center;
+}
+
+.notificacao-conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+.notificacao-mensagem {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.notificacao-chat {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0 20px;
+    margin-left: auto;
+    background: var(--vinho);
+    color: var(--branco);
+    border-radius: var(--raio-pill);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color .15s ease;
+}
+
+.notificacao-chat:hover,
+.notificacao-chat:focus-visible {
+    background: var(--vinho-escuro);
+    color: var(--branco);
+}
+
+body.tema-escuro .notificacao-chat {
+    background: var(--escuro-destaque);
+    color: var(--escuro-fundo);
+}
+
+body.tema-escuro .notificacao-chat:hover,
+body.tema-escuro .notificacao-chat:focus-visible {
+    background: var(--escuro-destaque-suave);
+    color: var(--escuro-fundo);
+}
+
+@media (max-width: 599px) {
+    .notificacao-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .notificacao-chat {
+        width: 100%;
+        margin-left: 0;
+    }
+}

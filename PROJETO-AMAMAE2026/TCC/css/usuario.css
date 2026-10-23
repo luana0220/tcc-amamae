@@ -52,12 +52,12 @@ body {
 }
 
 .profile-name {
-    font-size: 24px;
+    font-size: 1.5rem;
     margin-bottom: 6px;
 }
 
 .profile-type {
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     color: var(--texto-fraco);
     text-transform: capitalize;
     margin-bottom: 16px;
@@ -78,12 +78,12 @@ body {
     min-height: var(--alvo-toque);
     padding: 11px 22px;
     border-radius: var(--raio-pill);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
     border: 1.5px solid var(--vinho);
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
     transition: background-color .15s ease;
 }
 
@@ -92,17 +92,17 @@ body {
 .btn-verificar:hover {
     background: var(--vinho-escuro);
     border-color: var(--vinho-escuro);
-    color: var(--branco);
+    color: var(--sobre-marca);
 }
 
 #btnAlterarFoto {
     background: transparent;
-    color: var(--vinho);
+    color: var(--destaque);
 }
 
 #btnAlterarFoto:hover {
     background: var(--vinho-suave);
-    color: var(--vinho-escuro);
+    color: var(--titulo);
 }
 
 .contact-info {
@@ -118,7 +118,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .contact-item img {
@@ -142,7 +142,7 @@ body {
 }
 
 .description-section h3 {
-    font-size: 16px;
+    font-size: 1rem;
     margin-bottom: 12px;
 }
 
@@ -163,9 +163,9 @@ body {
 
 #formEditarPerfil label {
     display: block;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
-    color: var(--vinho-escuro);
+    color: var(--titulo);
     margin-bottom: 16px;
 }
 
@@ -187,18 +187,18 @@ body {
 
 #btnCancelarEdicao {
     background: transparent;
-    color: var(--vinho);
+    color: var(--destaque);
     border: 1.5px solid var(--borda-forte);
 }
 
 #btnCancelarEdicao:hover {
     border-color: var(--vinho);
     background: var(--vinho-suave);
-    color: var(--vinho-escuro);
+    color: var(--titulo);
 }
 
 .postagens-anteriores h2 {
-    font-size: 19px;
+    font-size: 1.1875rem;
 }
 
 /* ==========================================================================
@@ -214,7 +214,7 @@ body {
 }
 
 .verificacao-container h1 {
-    font-size: 24px;
+    font-size: 1.5rem;
     margin-bottom: 6px;
 }
 
@@ -238,7 +238,7 @@ body {
 }
 
 .empty-state h3 {
-    font-size: 17px;
+    font-size: 1.0625rem;
     margin-bottom: 8px;
 }
 
@@ -246,7 +246,7 @@ body {
     display: inline-block;
     margin-top: 16px;
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
     padding: 12px 26px;
     border-radius: var(--raio-pill);
     font-weight: 600;
@@ -257,7 +257,7 @@ body {
 }
 
 .doacoes-list h3 {
-    font-size: 16px;
+    font-size: 1rem;
     margin-bottom: 14px;
 }
 
@@ -270,12 +270,12 @@ body {
 }
 
 .doacoes-list .doacao-item h4 {
-    font-size: 16px;
+    font-size: 1rem;
     margin-bottom: 8px;
 }
 
 .doacoes-list .doacao-item p {
-    font-size: 14px;
+    font-size: 0.875rem;
     margin: 2px 0;
 }
 
@@ -295,16 +295,16 @@ body {
     border-radius: var(--raio-pill);
     cursor: pointer;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .btn-confirmar {
     background: var(--sucesso);
-    color: var(--branco);
+    color: var(--sobre-marca);
 }
 
 .btn-confirmar:hover {
-    background: #256b43;
+    background: var(--sucesso);
 }
 
 .btn-negar {

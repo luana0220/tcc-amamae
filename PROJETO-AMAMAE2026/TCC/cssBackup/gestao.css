@@ -1,0 +1,248 @@
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espaco-3);
+    flex-wrap: wrap;
+}
+
+.topo h2 {
+    margin-bottom: 0;
+}
+
+.painel .topo + .dica,
+.painel .topo + .vazio,
+.painel .topo + .tabela {
+    margin-top: var(--espaco-3);
+}
+
+.dica {
+    font-size: 13.5px;
+    color: var(--texto-fraco);
+}
+
+.vazio {
+    color: var(--texto-fraco);
+}
+
+.filtros {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--espaco-4);
+    flex-wrap: wrap;
+}
+
+.filtros label,
+.form-gestao label {
+    flex: 1 1 180px;
+    margin-bottom: 0;
+}
+
+.filtros label input,
+.filtros label select,
+.form-gestao label input,
+.form-gestao label select,
+.form-gestao label textarea {
+    margin-top: 6px;
+    font-weight: 400;
+}
+
+.form-gestao {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+}
+
+.form-gestao h2 {
+    margin: var(--espaco-2) 0 0;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espaco-4);
+}
+
+.campos[hidden] {
+    display: none;
+}
+
+.caixa {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    font-weight: 500;
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.caixa input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--vinho);
+}
+
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-4);
+    flex-wrap: wrap;
+}
+
+.painel > .acoes,
+.painel > form {
+    margin-top: var(--espaco-4);
+}
+
+.acoes .caixa {
+    font-size: 13px;
+    margin: 0;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.tabela th,
+.tabela td {
+    padding: 12px 10px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--borda);
+}
+
+.tabela thead th {
+    background: var(--vinho-suave);
+    color: var(--vinho);
+}
+
+.tabela tr.problema {
+    background: var(--perigo-bg);
+}
+
+.tabela tfoot th {
+    color: var(--texto);
+    border-bottom: 0;
+}
+
+.tabela .num {
+    text-align: right;
+}
+
+.tabela .acoes {
+    gap: var(--espaco-2);
+    justify-content: flex-end;
+}
+
+.tabela + .dica {
+    margin-top: var(--espaco-3);
+}
+
+.campo-qtd {
+    max-width: 110px;
+}
+
+.badge-sucesso {
+    background: var(--sucesso-bg);
+    color: var(--sucesso);
+}
+
+.badge-aviso {
+    background: var(--aviso-bg);
+    color: var(--aviso);
+}
+
+.badge-perigo {
+    background: var(--perigo-bg);
+    color: var(--perigo);
+}
+
+.badge-info {
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+.gestao .btn-outline {
+    border-color: var(--vinho);
+}
+
+.gestao button.btn-danger[type="submit"] {
+    background: var(--perigo);
+    border-color: var(--perigo);
+}
+
+.so-impressao {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .tabela thead {
+        display: none;
+    }
+
+    .tabela tr,
+    .tabela td,
+    .tabela th {
+        display: block;
+        width: 100%;
+    }
+
+    .tabela tr {
+        padding: var(--espaco-2);
+        border-bottom: 1px solid var(--borda);
+    }
+
+    .tabela td,
+    .tabela th {
+        border: 0;
+        padding: 4px 0;
+        text-align: left;
+    }
+
+    .tabela .num {
+        text-align: left;
+    }
+
+    .tabela td[data-rotulo]::before {
+        content: attr(data-rotulo) ": ";
+        font-weight: 600;
+    }
+
+    .tabela .acoes {
+        justify-content: flex-start;
+    }
+}
+
+@media print {
+    header,
+    .gestao-menu,
+    .nao-imprimir,
+    .alert {
+        display: none !important;
+    }
+
+    .so-impressao {
+        display: block;
+    }
+
+    body.gestao {
+        background: #fff;
+    }
+
+    .gestao-shell {
+        display: block;
+        padding: 0;
+    }
+
+    .painel {
+        box-shadow: none;
+        margin-bottom: 16px;
+        break-inside: avoid;
+    }
+}

@@ -192,6 +192,7 @@ function gestaoInicio(string $titulo, string $secao): void
 
 <head>
     <meta charset="UTF-8">
+    <script src="js/preferencias.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($titulo) ?> | Amamãe</title>
     <link rel="icon" type="image/x-icon" href="../image/heart.png">

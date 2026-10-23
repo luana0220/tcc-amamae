@@ -1,3 +1,5 @@
+USE sistema_doacoes;
+
 CREATE TABLE instituicoes_apoio (
   id INT AUTO_INCREMENT PRIMARY KEY,
   tipo ENUM('creche','ong','cras','escola') NOT NULL,

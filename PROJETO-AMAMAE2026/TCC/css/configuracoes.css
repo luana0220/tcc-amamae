@@ -16,7 +16,7 @@ body {
 }
 
 .conteudo h1 {
-    font-size: 26px;
+    font-size: 1.625rem;
     margin-bottom: 28px;
 }
 
@@ -44,13 +44,13 @@ body {
     min-height: var(--alvo-toque);
     color: var(--texto);
     font-weight: 600;
-    font-size: 15.5px;
+    font-size: 0.9688rem;
     transition: background-color .15s ease;
 }
 
 .config-lista .link:hover {
     background: var(--vinho-suave);
-    color: var(--vinho-escuro);
+    color: var(--titulo);
 }
 
 .config-lista .icon {
@@ -92,9 +92,9 @@ body {
     border-radius: var(--raio-pill);
     background: var(--branco);
     border: 1px solid var(--borda);
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     font-weight: 600;
-    color: var(--vinho-escuro);
+    color: var(--titulo);
 }
 
 .menu-lista a:hover {
@@ -115,7 +115,7 @@ body {
 }
 
 .doacoes-container h1 {
-    font-size: 24px;
+    font-size: 1.5rem;
     margin-bottom: 20px;
 }
 
@@ -134,12 +134,12 @@ body {
 }
 
 .doacao-item h4 {
-    font-size: 16.5px;
+    font-size: 1.0312rem;
     margin-bottom: 8px;
 }
 
 .doacao-item p {
-    font-size: 14px;
+    font-size: 0.875rem;
     margin: 2px 0;
 }
 
@@ -164,7 +164,7 @@ body {
     align-items: center;
     padding: 5px 14px;
     border-radius: var(--raio-pill);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
 }
 

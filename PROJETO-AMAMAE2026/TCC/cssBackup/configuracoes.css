@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Amamãe — paginas/configuracoes.php e paginas/minhas_doacoes.php
+   Depende de css/base.css (e de css/header.css via headerPagina.php,
+   em configuracoes.php).
+   ========================================================================== */
+
+body {
+    background: var(--creme);
+    min-height: 100vh;
+}
+
+.conteudo {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 6% 60px;
+}
+
+.conteudo h1 {
+    font-size: 26px;
+    margin-bottom: 28px;
+}
+
+/* -------- lista de configurações -------- */
+.config-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.config-lista li {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra-sm);
+    overflow: hidden;
+}
+
+.config-lista .link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    min-height: var(--alvo-toque);
+    color: var(--texto);
+    font-weight: 600;
+    font-size: 15.5px;
+    transition: background-color .15s ease;
+}
+
+.config-lista .link:hover {
+    background: var(--vinho-suave);
+    color: var(--vinho-escuro);
+}
+
+.config-lista .icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* -------- navbar simples (minhas_doacoes.php) -------- */
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 14px 6%;
+    background: var(--vinho);
+}
+
+.navbar .Logo {
+    height: 40px;
+}
+
+.barra-esquerda {
+    max-width: 720px;
+    margin: 20px auto 0;
+    padding: 0 6%;
+}
+
+.menu-lista {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.menu-lista a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--raio-pill);
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--vinho-escuro);
+}
+
+.menu-lista a:hover {
+    border-color: var(--vinho);
+    background: var(--vinho-suave);
+}
+
+.menu-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* -------- minhas doações -------- */
+.doacoes-container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 0 60px;
+}
+
+.doacoes-container h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.doacoes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.doacao-item {
+    background: var(--branco);
+    padding: 20px 22px;
+    border-radius: var(--raio);
+    border-left: 4px solid var(--borda-forte);
+    box-shadow: var(--sombra-sm);
+}
+
+.doacao-item h4 {
+    font-size: 16.5px;
+    margin-bottom: 8px;
+}
+
+.doacao-item p {
+    font-size: 14px;
+    margin: 2px 0;
+}
+
+.doacao-item p strong {
+    color: var(--texto);
+}
+
+.status-confirmada {
+    border-left-color: var(--sucesso);
+}
+
+.status-pendente {
+    border-left-color: var(--aviso);
+}
+
+.status-nao_realizada {
+    border-left-color: var(--perigo);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
+    border-radius: var(--raio-pill);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-badge.confirmada {
+    background: var(--sucesso-bg);
+    color: var(--sucesso);
+}
+
+.status-badge.pendente {
+    background: var(--aviso-bg);
+    color: var(--aviso);
+}
+
+.status-badge.nao_realizada {
+    background: var(--perigo-bg);
+    color: var(--perigo);
+}
+
+.doacoes-container > p,
+.doacoes-container div[style*="text-align"] {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--texto-fraco);
+    background: var(--branco);
+    border: 1px dashed var(--borda-forte);
+    border-radius: var(--raio);
+}

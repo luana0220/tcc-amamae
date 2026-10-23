@@ -17,7 +17,7 @@
 }
 
 .dica {
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     color: var(--texto-fraco);
 }
 
@@ -95,14 +95,14 @@
 }
 
 .acoes .caixa {
-    font-size: 13px;
+    font-size: 0.8125rem;
     margin: 0;
 }
 
 .tabela {
     width: 100%;
     border-collapse: collapse;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 .tabela th,
@@ -115,7 +115,7 @@
 
 .tabela thead th {
     background: var(--vinho-suave);
-    color: var(--vinho);
+    color: var(--destaque);
 }
 
 .tabela tr.problema {

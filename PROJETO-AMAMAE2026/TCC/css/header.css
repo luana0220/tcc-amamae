@@ -38,7 +38,7 @@ header {
     height: 52px;
     border-radius: 50%;
     object-fit: cover;
-    background: var(--branco);
+    background: var(--sobre-marca);
     padding: 4px;
     border: 2px solid transparent;
     box-sizing: border-box;
@@ -53,9 +53,9 @@ header {
 }
 
 .navlink {
-    color: var(--branco);
+    color: var(--sobre-marca);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     background: rgba(255, 253, 251, 0.14);
     padding: 10px 18px;
@@ -154,8 +154,8 @@ header {
     height: 18px;
     padding: 0 4px;
     background: var(--dourado);
-    color: var(--vinho-escuro);
-    font-size: 10.5px;
+    color: var(--titulo);
+    font-size: 0.6562rem;
     font-weight: 700;
     border-radius: var(--raio-pill);
     display: flex;

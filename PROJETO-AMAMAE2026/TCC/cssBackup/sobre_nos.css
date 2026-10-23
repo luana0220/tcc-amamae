@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Amamãe — sobre_nos.html
+   Depende de css/base.css.
+   ========================================================================== */
+
+body {
+    background: var(--creme);
+}
+
+.titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 6%;
+    background: var(--vinho);
+    color: var(--branco);
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.titulo h2 {
+    color: var(--branco);
+    font-size: 22px;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 9px 20px;
+    border-radius: var(--raio-pill);
+    background: rgba(255, 253, 251, 0.14);
+    color: var(--branco);
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background-color .15s ease;
+}
+
+.button:hover {
+    background: rgba(255, 253, 251, 0.26);
+}
+
+.main-content {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 56px 6%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.dev-card {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    align-items: center;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-lg);
+    box-shadow: var(--sombra-sm);
+    padding: 28px;
+}
+
+.dev-card:nth-child(even) {
+    grid-template-columns: 1fr 220px;
+}
+
+.dev-card:nth-child(even) img {
+    order: 2;
+}
+
+.dev-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--raio-lg);
+    border: 3px solid var(--blush);
+}
+
+.dev-content h2 {
+    font-family: var(--fonte-corpo);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--texto-suave);
+    letter-spacing: normal;
+}
+
+.dev-content h2::first-line {
+    font-family: var(--fonte-titulo);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--vinho-escuro);
+}
+
+.final {
+    background: var(--vinho-escuro);
+    padding: 32px 6%;
+    text-align: center;
+}
+
+.final p {
+    color: rgba(255, 253, 251, 0.8);
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+    .dev-card,
+    .dev-card:nth-child(even) {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .dev-card img,
+    .dev-card:nth-child(even) img {
+        order: 0;
+        max-width: 200px;
+        margin: 0 auto;
+    }
+}

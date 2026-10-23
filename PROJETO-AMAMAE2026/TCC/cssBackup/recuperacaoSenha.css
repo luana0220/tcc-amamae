@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Amamãe — actions/recuperarSenha.php
+   Depende de css/base.css.
+   ========================================================================== */
+
+body {
+    background: var(--creme);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.container.mt-5 {
+    margin-top: 0 !important;
+}
+
+.card.shadow-sm {
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-lg);
+    box-shadow: var(--sombra) !important;
+    padding: 40px 36px !important;
+}
+
+.card.shadow-sm h3 {
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.card.shadow-sm .btn-success {
+    width: 100%;
+}

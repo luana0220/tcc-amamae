@@ -18,17 +18,13 @@
     --dourado-escuro: #A87A22;
     --branco: #FFFDFB;
 
-    /*paleta para modo escur*/
-    --escuro-fundo: #1E1417;
-    --escuro-superficie: #2B1B20;
-    --escuro-superficie-alt: #3A2530;
-    --escuro-texto: #F4E9E5;
-    --escuro-texto-suave: rgba(244, 233, 229, 0.65);
-    --escuro-destaque: #F4C9C6;
-    --escuro-destaque-suave: #E8A0B3;
-    --escuro-salvia: #9BC4A0;
-    --escuro-linha: rgba(244, 233, 229, 0.18);
-    --escuro-sombra: 0 12px 30px -8px rgba(0, 0, 0, 0.5);
+    /* -------- tokens semânticos (o modo escuro redefine só estes + as cores acima) -------- */
+    --sobre-marca: #FFFDFB;      /* texto sobre fundo vinho/verde (sempre claro) */
+    --destaque: var(--vinho);    /* links e texto de destaque */
+    --titulo: var(--vinho-escuro);/* títulos */
+    --blush-claro: #F4C9C6;      /* texto rosado sobre fundos escuros de marca */
+    --creme-claro: #FBF3EE;      /* texto creme sobre fundos escuros de marca */
+    --salvia-solida: #4C6B52;    /* fundo verde sólido com texto branco */
 
     /* -------- cores semânticas (checadas para contraste AA em fundo claro) -------- */
     --sucesso: #2E7D4F;
@@ -92,11 +88,18 @@
 html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    font-size: 100%;            /* Média (padrão do navegador = 16px) */
 }
+
+/* Preferência de tamanho da fonte (definida por js/preferencias.js).
+   Todos os font-size do site usam rem, então tudo escala junto. */
+html[data-fonte="pequena"] { font-size: 87.5%; }   /* 14px */
+html[data-fonte="media"]   { font-size: 100%; }    /* 16px */
+html[data-fonte="grande"]  { font-size: 125%; }    /* 20px */
 
 body {
     font-family: var(--fonte-corpo);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.65;
     color: var(--texto);
     background: var(--creme);
@@ -107,7 +110,7 @@ h1, h2, h3, h4, h5, h6 {
     font-family: var(--fonte-titulo);
     font-weight: 600;
     letter-spacing: -0.01em;
-    color: var(--vinho-escuro);
+    color: var(--titulo);
     line-height: 1.2;
 }
 
@@ -116,7 +119,7 @@ p {
 }
 
 a {
-    color: var(--vinho);
+    color: var(--destaque);
     text-decoration: none;
 }
 
@@ -185,7 +188,7 @@ textarea:focus-visible,
     border-radius: var(--raio-pill);
     border: 1.5px solid transparent;
     font-family: var(--fonte-corpo);
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 600;
     cursor: pointer;
     transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .1s ease;
@@ -201,7 +204,7 @@ textarea:focus-visible,
 .btn-success,
 button[type="submit"]:not(.btn-ghost):not(.btn-outline) {
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
     border-color: var(--vinho);
 }
 
@@ -209,7 +212,7 @@ button[type="submit"]:not(.btn-ghost):not(.btn-outline) {
 .btn-success:hover {
     background: var(--vinho-escuro);
     border-color: var(--vinho-escuro);
-    color: var(--branco);
+    color: var(--sobre-marca);
 }
 
 .btn-ghost,
@@ -217,7 +220,7 @@ button[type="submit"]:not(.btn-ghost):not(.btn-outline) {
 .btn-secondary {
     background: transparent;
     border-color: var(--borda-forte);
-    color: var(--vinho);
+    color: var(--destaque);
 }
 
 .btn-ghost:hover,
@@ -225,12 +228,12 @@ button[type="submit"]:not(.btn-ghost):not(.btn-outline) {
 .btn-secondary:hover {
     border-color: var(--vinho);
     background: var(--vinho-suave);
-    color: var(--vinho-escuro);
+    color: var(--titulo);
 }
 
 .btn-danger {
     background: var(--perigo);
-    color: var(--branco);
+    color: var(--sobre-marca);
     border-color: var(--perigo);
 }
 
@@ -241,13 +244,13 @@ button[type="submit"]:not(.btn-ghost):not(.btn-outline) {
 
 .btn-lg {
     padding: 15px 30px;
-    font-size: 16px;
+    font-size: 1rem;
 }
 
 .btn-sm {
     min-height: 36px;
     padding: 8px 16px;
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 
 .btn:disabled,
@@ -264,9 +267,9 @@ button[type="submit"]:not(.btn-ghost):not(.btn-outline) {
 label,
 .form-label {
     display: block;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
-    color: var(--vinho-escuro);
+    color: var(--titulo);
     margin-bottom: 6px;
 }
 
@@ -284,7 +287,7 @@ textarea,
     min-height: var(--alvo-toque);
     padding: 12px 16px;
     font-family: var(--fonte-corpo);
-    font-size: 15.5px;
+    font-size: 0.9688rem;
     color: var(--texto);
     background: var(--branco);
     border: 1.5px solid var(--borda);
@@ -321,7 +324,7 @@ textarea:focus,
     gap: 10px;
     padding: 14px 18px;
     border-radius: var(--raio-sm);
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     font-weight: 500;
     border: 1.5px solid transparent;
     margin-bottom: var(--espaco-4);
@@ -354,12 +357,12 @@ textarea:focus,
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
     padding: 6px 12px;
     border-radius: var(--raio-pill);
     background: var(--vinho-suave);
-    color: var(--vinho-escuro);
+    color: var(--titulo);
     font-family: var(--fonte-mono);
 }
 
@@ -418,11 +421,11 @@ textarea:focus,
     height: var(--alvo-toque);
     border-radius: 50%;
     background: var(--branco);
-    color: var(--vinho);
+    color: var(--destaque);
     box-shadow: var(--sombra-sm);
     border: 1px solid var(--borda);
     text-decoration: none;
-    font-size: 18px;
+    font-size: 1.125rem;
     transition: transform .15s ease, box-shadow .15s ease;
 }
 
@@ -436,23 +439,76 @@ textarea:focus,
 .btn-home:hover {
     transform: translateY(-2px);
     box-shadow: var(--sombra);
-    color: var(--vinho-escuro);
+    color: var(--titulo);
 }
 
-body.tema-escuro {
-    background-color: var(--escuro-fundo);
-    color: var(--escuro-texto);
+/* ==========================================================================
+   Modo escuro
+   Ativado por js/preferencias.js (classe .tema-escuro no <html>).
+   Em vez de reescrever cada página, redefinimos as variáveis: tudo que usa
+   var(--...) troca de cor sozinho, em todas as páginas.
+   ========================================================================== */
+
+html.tema-escuro {
+    color-scheme: dark;
+
+    /* superfícies */
+    --creme: #171113;              /* fundo da página */
+    --branco: #231A1E;             /* cards, inputs, painéis */
+    --blush: #3B2630;
+    --blush-escuro: #D98BA0;
+
+    /* marca */
+    --vinho: #9A3A57;              /* fundo de botões/cabeçalho (texto branco: 6.7:1) */
+    --vinho-escuro: #7A2942;       /* hover */
+    --vinho-suave: rgba(239, 163, 184, 0.12);
+    --destaque: #EFA3B8;           /* links e acentos (9:1 sobre o fundo) */
+    --titulo: #F7CFD3;
+    --salvia: #5E8A66;
+    --salvia-escuro: #9CCBA3;
+    --dourado: #E0B04F;
+    --dourado-escuro: #E0B04F;
+
+    /* texto */
+    --tinta: #F3E9E6;
+    --texto: #F3E9E6;
+    --texto-suave: rgba(243, 233, 230, 0.78);
+    --texto-fraco: rgba(243, 233, 230, 0.60);
+    --borda: rgba(243, 233, 230, 0.14);
+    --borda-forte: rgba(239, 163, 184, 0.36);
+
+    /* estados */
+    --sucesso: #7FD1A0;  --sucesso-bg: #1B3326;
+    --perigo: #FF9E96;   --perigo-bg: #43201E;
+    --aviso: #EFC36A;    --aviso-bg: #3A2D12;
+    --info: #8EBDE8;     --info-bg: #1C3045;
+
+    /* sombras */
+    --sombra-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.55);
+    --sombra: 0 12px 30px -10px rgba(0, 0, 0, 0.65);
+    --sombra-lg: 0 30px 60px -20px rgba(0, 0, 0, 0.75);
+
+    /* Bootstrap 5.3 (carregado em várias páginas) */
+    --bs-body-bg: var(--creme);
+    --bs-body-color: var(--texto);
+    --bs-border-color: var(--borda);
+    --bs-secondary-color: var(--texto-suave);
+    --bs-tertiary-bg: var(--branco);
 }
- 
-body.tema-escuro select,
-body.tema-escuro input,
-body.tema-escuro textarea {
-    background-color: var(--escuro-superficie);
-    color: var(--escuro-texto);
-    border-color: var(--escuro-linha);
+
+html.tema-escuro body {
+    background-color: var(--creme);
+    color: var(--texto);
 }
- 
-body.tema-escuro a {
-    color: var(--escuro-destaque);
+
+/* o logo do cabeçalho fica sempre num círculo claro, senão some no escuro */
+html.tema-escuro #icon {
+    background: var(--sobre-marca);
 }
- 
+
+html.tema-escuro .alert-danger,
+html.tema-escuro .erros { border-color: rgba(255, 158, 150, 0.3); }
+html.tema-escuro .alert-success { border-color: rgba(127, 209, 160, 0.3); }
+html.tema-escuro .alert-warning { border-color: rgba(239, 195, 106, 0.3); }
+
+html.tema-escuro ::placeholder { color: var(--texto-fraco); }

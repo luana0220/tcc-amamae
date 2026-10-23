@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Amamãe — overlays de formulário (Doador, Mãe, ONG, Nova Postagem)
+   includes/formulario_Doador.php, _Mae.php, _Ong.php, _Postagem.php
+   Depende de css/base.css.
+
+   Nota: o CSS embutido em cada include define ".overlay { display: none }"
+   para esconder o <form> por padrão; a UI de abrir/fechar é feita via JS
+   (abrirFormulario/closeFormulario/openNovaPostagem), que hoje troca essa
+   classe/estilo. Este arquivo cuida da aparência do modal em si.
+   ========================================================================== */
+
+.formulario-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 27, 32, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1300;
+    padding: 20px;
+}
+
+.formulario-content,
+#formulario-content {
+    background: var(--branco);
+    border-radius: var(--raio-lg);
+    padding: 32px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: var(--sombra-lg);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.formulario-content h2,
+#formulario-content h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+    padding-right: 28px;
+}
+
+.formulario-content label,
+#formulario-content label {
+    margin-top: 12px;
+}
+
+.formulario-content input[type="radio"] {
+    width: auto;
+    min-height: 0;
+    margin-right: 6px;
+    accent-color: var(--vinho);
+}
+
+.formulario-content label:has(input[type="radio"]) {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 500;
+    color: var(--texto);
+    margin-right: 18px;
+}
+
+.tipo-postagem-info {
+    background: var(--vinho-suave);
+    color: var(--vinho-escuro);
+    padding: 8px 12px;
+    border-radius: var(--raio-sm);
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+#subtipo-postagem-wrapper {
+    margin-top: 4px;
+}
+
+.preview-thumb {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: var(--raio-sm);
+    border: 1px solid var(--borda);
+}
+
+.fechar {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--vinho-suave);
+    color: var(--vinho);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.fechar:hover {
+    background: var(--blush);
+}
+
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.formulario-content button[type="submit"],
+#formulario-content button[type="submit"] {
+    width: 100%;
+    min-height: var(--alvo-toque);
+    margin-top: 20px;
+    background: var(--vinho);
+    color: var(--branco);
+    border: none;
+    border-radius: var(--raio-pill);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.formulario-content button[type="submit"]:hover,
+#formulario-content button[type="submit"]:hover {
+    background: var(--vinho-escuro);
+}
+
+.form-buttons button[type="button"] {
+    width: 100%;
+    min-height: var(--alvo-toque);
+    background: transparent;
+    border: 1.5px solid var(--borda-forte);
+    border-radius: var(--raio-pill);
+    color: var(--vinho);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-buttons button[type="button"]:hover {
+    border-color: var(--vinho);
+    background: var(--vinho-suave);
+}
+
+@media (max-width: 520px) {
+    .formulario-content,
+    #formulario-content {
+        padding: 24px 20px;
+    }
+}

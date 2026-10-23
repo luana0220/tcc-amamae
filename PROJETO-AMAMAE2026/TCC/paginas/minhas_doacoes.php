@@ -27,6 +27,7 @@ $doacoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <head>
     <meta charset="UTF-8">
+    <script src="../js/preferencias.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minhas Doações - Amamae</title>
     <link rel="icon" type="image/x-icon" href="../image/heart.png">
@@ -57,7 +58,7 @@ $doacoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <h1>Minhas Doações</h1>
 
             <?php if (empty($doacoes)): ?>
-                <div style="text-align: center; padding: 40px; color: #6c757d;">
+                <div style="text-align: center; padding: 40px; color: var(--texto-fraco);">
                     <h3>Nenhuma doação encontrada</h3>
                     <p>Você ainda não fez nenhuma doação.</p>
                 </div>

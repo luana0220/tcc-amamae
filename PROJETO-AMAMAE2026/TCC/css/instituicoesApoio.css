@@ -3,13 +3,13 @@
 }
 
 .instituicoes-topo h1 {
-    font-size: 26px;
+    font-size: 1.625rem;
     margin-bottom: 6px;
 }
 
 .instituicoes-topo p {
     max-width: 640px;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 .localizacao {
@@ -30,9 +30,9 @@
 .localizacao .localizacao-texto {
     flex: 1 1 240px;
     margin: 0;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
-    color: var(--vinho-escuro);
+    color: var(--titulo);
 }
 
 .localizacao[data-estado="erro"] .localizacao-texto {
@@ -42,19 +42,19 @@
 .localizacao .localizacao-botao {
     min-height: 44px;
     padding: 10px 20px;
-    font-size: 14px;
+    font-size: 0.875rem;
     flex-shrink: 0;
 }
 
 .localizacao .btn-outline {
     background: var(--branco);
     border-color: var(--vinho);
-    color: var(--vinho);
+    color: var(--destaque);
 }
 
 .localizacao .btn-outline:hover {
     background: var(--vinho-suave);
-    color: var(--vinho-escuro);
+    color: var(--titulo);
 }
 
 .instituicoes-container {
@@ -77,7 +77,7 @@
     background: var(--branco);
     border: 1px dashed var(--borda-forte);
     border-radius: var(--raio);
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 .instituicoes-estado.erro {
@@ -119,7 +119,7 @@
 }
 
 .instituicao-card .doacao-descricao {
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     font-weight: 400;
 }
 
@@ -137,7 +137,7 @@
 
 .instituicao-acoes .btn-primary,
 .instituicao-acoes .btn-primary:hover {
-    color: var(--branco);
+    color: var(--sobre-marca);
 }
 
 @media (max-width: 780px) {
@@ -151,7 +151,7 @@
     }
 
     .instituicoes-topo h1 {
-        font-size: 22px;
+        font-size: 1.375rem;
     }
 
     .localizacao {
@@ -179,97 +179,4 @@
     .instituicao-card .doacao-header .info.data {
         margin-left: 0;
     }
-}
-
-body.tema-escuro .instituicoes-topo h1,
-body.tema-escuro .filtro h3 {
-    color: var(--escuro-destaque);
-}
-
-body.tema-escuro .instituicoes-topo p,
-body.tema-escuro .filtro-option {
-    color: var(--escuro-texto-suave);
-}
-
-body.tema-escuro .filtro-option:has(input:checked) {
-    color: var(--escuro-texto);
-}
-
-body.tema-escuro .filtro,
-body.tema-escuro .instituicao-card,
-body.tema-escuro .instituicoes-estado {
-    background: var(--escuro-superficie);
-    border-color: var(--escuro-linha);
-    color: var(--escuro-texto);
-    box-shadow: var(--escuro-sombra);
-}
-
-body.tema-escuro .localizacao {
-    background: var(--escuro-superficie);
-    border-color: var(--escuro-linha);
-    box-shadow: var(--escuro-sombra);
-}
-
-body.tema-escuro .localizacao .localizacao-texto {
-    color: var(--escuro-texto);
-}
-
-body.tema-escuro .localizacao[data-estado="erro"] .localizacao-texto {
-    color: #E8A0A0;
-}
-
-body.tema-escuro .localizacao .btn-primary {
-    background: var(--escuro-destaque);
-    border-color: var(--escuro-destaque);
-    color: var(--escuro-fundo);
-}
-
-body.tema-escuro .localizacao .btn-outline {
-    background: transparent;
-    border-color: var(--escuro-destaque);
-    color: var(--escuro-destaque);
-}
-
-body.tema-escuro .instituicoes-estado.erro {
-    color: #E8A0A0;
-}
-
-body.tema-escuro .instituicao-card .doacao-header .info {
-    background: var(--escuro-superficie-alt);
-    color: var(--escuro-texto);
-}
-
-body.tema-escuro .instituicao-card .doacao-header .info.nome {
-    background: var(--escuro-destaque);
-    color: var(--escuro-fundo);
-}
-
-body.tema-escuro .instituicao-card .doacao-header .info.data {
-    background: transparent;
-    color: var(--escuro-texto-suave);
-}
-
-body.tema-escuro .instituicao-card .doacao-descricao,
-body.tema-escuro .instituicao-card .doacao-informacoes .informacao {
-    background: var(--escuro-superficie-alt);
-    color: var(--escuro-texto);
-}
-
-body.tema-escuro .instituicao-card .doacao-informacoes .titulo {
-    color: var(--escuro-texto-suave);
-}
-
-body.tema-escuro .instituicao-card .doacao-informacoes .valor {
-    color: var(--escuro-texto);
-}
-
-body.tema-escuro .instituicao-acoes .btn-primary {
-    background: var(--escuro-destaque);
-    border-color: var(--escuro-destaque);
-    color: var(--escuro-fundo);
-}
-
-body.tema-escuro .instituicao-acoes .btn-outline {
-    border-color: var(--escuro-linha);
-    color: var(--escuro-destaque);
 }

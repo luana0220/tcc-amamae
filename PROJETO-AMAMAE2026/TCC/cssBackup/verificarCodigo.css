@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Amamãe — actions/verificarCodigo.php
+   Depende de css/base.css.
+   ========================================================================== */
+
+body {
+    background: var(--creme);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 6%;
+}
+
+.container-verificacao {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.card-verificacao {
+    width: 100%;
+    max-width: 440px;
+    background: var(--branco);
+    border-radius: var(--raio-lg);
+    box-shadow: var(--sombra);
+    padding: 40px 36px;
+    text-align: center;
+}
+
+.cabecalho h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.descricao {
+    color: var(--texto-suave);
+    font-size: 14.5px;
+    margin-bottom: 2px;
+}
+
+.email {
+    font-weight: 700;
+    color: var(--vinho-escuro);
+    margin-bottom: 20px;
+}
+
+.temporizador {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--aviso-bg);
+    color: var(--aviso);
+    padding: 8px 18px;
+    border-radius: var(--raio-pill);
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.codigo-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.codigo-input {
+    width: 46px;
+    min-height: 52px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    font-family: var(--fonte-mono);
+    padding: 0;
+    color: var(--vinho-escuro);
+}
+
+.codigo-input:disabled {
+    background: var(--creme);
+    opacity: .6;
+}
+
+.tentativas {
+    font-size: 13px;
+    color: var(--texto-fraco);
+    margin-bottom: 4px;
+}
+
+.tentativas strong {
+    color: var(--texto);
+}
+
+.acoes {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+    font-size: 13.5px;
+    flex-wrap: wrap;
+}
+
+.acoes a {
+    font-weight: 600;
+}
+
+.acoes a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 460px) {
+    .card-verificacao {
+        padding: 32px 20px;
+    }
+
+    .codigo-input {
+        width: 40px;
+        min-height: 46px;
+        font-size: 19px;
+    }
+}

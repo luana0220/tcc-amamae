@@ -88,7 +88,7 @@ if ($destinatario_id) {
         ($meu_tipo === 'mae' && $outroTipo === 'doador') ||
         ($meu_tipo === 'doador' && $outroTipo === 'mae')
     ) {
-        echo '<div style="color:red; text-align:center; margin-top:20px;"> 
+        echo '<div style="color:var(--perigo); text-align:center; margin-top:20px;"> 
         Comunicação não permitida por motivos de privacidade.
         </div>';
 
@@ -111,6 +111,7 @@ if ($destinatario_id) {
 
 <head>
     <meta charset="UTF-8">
+    <script src="../js/preferencias.js"></script>
     <title>Mensagens</title>
     <link rel="icon" type="image/x-icon" href="../image/heart.png">
     <link rel="stylesheet" href="../css/base.css">
@@ -171,7 +172,7 @@ if ($destinatario_id) {
                         <div class="mensagem <?= $msg['remetente_id'] == $usuario_id ? 'minha' : 'outra' ?>">
                             <p><?= htmlspecialchars($msg['mensagem']) ?></p>
                             <span
-                                style="font-size:0.7em; color:#555"><?= date("d/m H:i", strtotime($msg['data_envio'])) ?></span>
+                                style="font-size:0.7em; color:var(--texto-fraco)"><?= date("d/m H:i", strtotime($msg['data_envio'])) ?></span>
                         </div>
                     <?php endforeach; ?>
                 <?php else: ?>

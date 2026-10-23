@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Amamãe — feed.php
+   Depende de css/base.css e css/header.css (carregado via headerFeed.php).
+   ========================================================================== */
+
+body {
+    background: var(--creme);
+}
+
+.container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px 4% 60px;
+}
+
+.feed-container {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) 280px;
+    gap: 28px;
+    align-items: start;
+}
+
+/* -------- filtro (esquerda) -------- */
+.barra-esquerda {
+    position: sticky;
+    top: 100px;
+}
+
+.filtro {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 20px;
+    box-shadow: var(--sombra-sm);
+}
+
+.filtro h3 {
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.categoria-opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.filtro-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px;
+    border-radius: var(--raio-sm);
+    font-size: 14px;
+    color: var(--texto-suave);
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+
+.filtro-option:hover {
+    background: var(--vinho-suave);
+}
+
+.filtro-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    accent-color: var(--vinho);
+    flex-shrink: 0;
+}
+
+.filtro-option:has(input:checked) {
+    color: var(--vinho-escuro);
+    font-weight: 600;
+}
+
+/* -------- feed central -------- */
+#feed {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+#feed:empty::before {
+    content: "Nenhuma doação disponível no momento. Volte em breve!";
+    display: block;
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--texto-fraco);
+    background: var(--branco);
+    border: 1px dashed var(--borda-forte);
+    border-radius: var(--raio);
+    font-size: 15px;
+}
+
+/* -------- perfis próximos (direita) -------- */
+.barra-direita {
+    position: sticky;
+    top: 100px;
+}
+
+#perfisProximos {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 20px;
+    box-shadow: var(--sombra-sm);
+}
+
+#perfisProximos h3 {
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+/* -------- sidebar "mais opções" (mobile off-canvas) -------- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(320px, 85vw);
+    background: var(--branco);
+    box-shadow: var(--sombra-lg);
+    z-index: 1200;
+    padding: 24px;
+    transform: translateX(0);
+    transition: transform .25s ease;
+    overflow-y: auto;
+}
+
+.sidebar.escondida {
+    transform: translateX(100%);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.sidebar-close {
+    border: none;
+    background: var(--vinho-suave);
+    color: var(--vinho);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-menu .link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 12px;
+    border-radius: var(--raio-sm);
+    color: var(--texto);
+    font-weight: 500;
+    font-size: 15px;
+    transition: background-color .15s ease;
+}
+
+.sidebar-menu .link:hover {
+    background: var(--vinho-suave);
+}
+
+.sidebar-menu .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.sidebar-menu .logout .link {
+    color: var(--perigo);
+}
+
+.sidebar-menu .logout .link:hover {
+    background: var(--perigo-bg);
+}
+
+
+@media (max-width: 1080px) {
+    .feed-container {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .barra-direita {
+        display: none;
+    }
+}
+
+@media (max-width: 780px) {
+    .feed-container {
+        grid-template-columns: 1fr;
+    }
+
+    .barra-esquerda {
+        position: static;
+    }
+
+    .filtro {
+        padding: 14px;
+    }
+
+    .categoria-opcoes {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .container {
+        padding-top: 20px;
+    }
+}
+
+.sem-imagem {
+    font-size: 12px;
+    color: #888;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}

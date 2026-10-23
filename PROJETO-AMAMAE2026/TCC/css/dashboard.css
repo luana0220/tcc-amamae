@@ -33,12 +33,12 @@ body.gestao {
 }
 
 .gestao-menu a:hover {
-    color: var(--vinho);
+    color: var(--destaque);
 }
 
 .gestao-menu a.ativo {
     background: var(--vinho-suave);
-    color: var(--vinho);
+    color: var(--destaque);
     font-weight: 700;
 }
 
@@ -58,12 +58,12 @@ body.gestao {
 }
 
 .gestao-conteudo h1 {
-    font-size: 24px;
-    color: var(--vinho);
+    font-size: 1.5rem;
+    color: var(--destaque);
 }
 
 .gestao-conteudo h2 {
-    font-size: 18px;
+    font-size: 1.125rem;
     margin-bottom: var(--espaco-3);
 }
 
@@ -103,11 +103,11 @@ body.gestao {
     box-shadow: var(--sombra-sm);
     padding: var(--espaco-5);
     color: var(--texto-suave);
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .numero strong {
-    font-size: 34px;
+    font-size: 2.125rem;
     line-height: 1.2;
     color: var(--cor-numero);
 }

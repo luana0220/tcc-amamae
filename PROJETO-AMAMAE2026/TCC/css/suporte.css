@@ -15,14 +15,14 @@ body {
     justify-content: space-between;
     padding: 20px 6%;
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
     flex-wrap: wrap;
     gap: 12px;
 }
 
 .titulo h2 {
-    color: var(--branco);
-    font-size: 22px;
+    color: var(--sobre-marca);
+    font-size: 1.375rem;
 }
 
 .buttons {
@@ -37,8 +37,8 @@ body {
     padding: 9px 20px;
     border-radius: var(--raio-pill);
     background: rgba(255, 253, 251, 0.14);
-    color: var(--branco);
-    font-size: 13.5px;
+    color: var(--sobre-marca);
+    font-size: 0.8438rem;
     font-weight: 600;
     transition: background-color .15s ease;
 }
@@ -64,7 +64,7 @@ body {
 }
 
 .container-left p {
-    font-size: 16px;
+    font-size: 1rem;
 }
 
 .div2 .buttons {
@@ -81,9 +81,9 @@ body {
     border-radius: var(--raio);
     background: var(--branco);
     border: 1.5px solid var(--borda);
-    color: var(--vinho-escuro);
+    color: var(--titulo);
     font-weight: 600;
-    font-size: 15.5px;
+    font-size: 0.9688rem;
     box-shadow: var(--sombra-sm);
     transition: border-color .15s ease, transform .15s ease, background-color .15s ease;
 }
@@ -123,14 +123,14 @@ body {
     align-items: center;
     justify-content: space-between;
     font-weight: 600;
-    font-size: 15.5px;
-    color: var(--vinho-escuro);
+    font-size: 0.9688rem;
+    color: var(--titulo);
 }
 
 .duvida::after {
     content: '+';
-    font-size: 20px;
-    color: var(--vinho);
+    font-size: 1.25rem;
+    color: var(--destaque);
     flex-shrink: 0;
     margin-left: 12px;
     transition: transform .2s ease;
@@ -145,7 +145,7 @@ body {
     overflow: hidden;
     transition: max-height .3s ease;
     color: var(--texto-suave);
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     line-height: 1.7;
     padding-top: 12px;
     box-sizing: border-box;

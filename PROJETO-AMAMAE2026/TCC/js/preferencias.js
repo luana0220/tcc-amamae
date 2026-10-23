@@ -1,8 +1,8 @@
-// Volta pra página anterior do site, se houver uma no histórico do
-// navegador. Se a pessoa abriu a tela de preferências direto (por link
-// externo, favorito, ou digitando a URL), não existe "página anterior" —
-// nesse caso manda pro feed como destino padrão, em vez de deixar o botão
-// sem fazer nada.
+// preferências do usuário: tamanho da fonte e tema (claro ou escuro).
+//
+// Como funciona:
+// -escolhas salvas no localStorage aplicada em todas as páginas
+// -carregamento em todas as páginas
 function voltarPagina(event) {
     if (event) event.preventDefault();
 
@@ -13,32 +13,44 @@ function voltarPagina(event) {
     }
 }
 
-// Aplica as preferências salvas no localStorage (tamanho de fonte e tema).
-//
-// Esse script é carregado em duas situações diferentes:
-// 1. Na própria página de preferências (paginas/preferencias.php), onde o
-//    script embutido chama aplicarPreferencias() sempre que o usuário muda
-//    um dos <select>.
-// 2. Em outras páginas (como feed.php), só pra aplicar automaticamente o
-//    que já foi salvo antes — por isso a função não pode depender de
-//    elementos que só existem na tela de preferências.
+(function () {
+    if (window.__amamaePrefs) return;
+    window.__amamaePrefs = true;
 
-function aplicarPreferencias() {
-    const fontSize = localStorage.getItem('fontSize');
-    const theme = localStorage.getItem('theme');
+    // Versões antigas guardavam o tamanho em px ("14px", "18px", "22px").
+    var FONTES_VALIDAS = ['pequena', 'media', 'grande'];
+    var LEGADO = { '14px': 'pequena', '18px': 'media', '22px': 'grande' };
 
-    if (fontSize) {
-        document.body.style.fontSize = fontSize;
+    function ler(chave) {
+        try { return localStorage.getItem(chave); } catch (e) { return null; }
     }
 
-    if (theme === 'dark') {
-        document.body.classList.add('tema-escuro');
-    } else {
-        document.body.classList.remove('tema-escuro');
+    function obterPreferencias() {
+        var f = ler('fontSize');
+        if (LEGADO[f]) f = LEGADO[f];
+        if (FONTES_VALIDAS.indexOf(f) === -1) f = 'media';
+        return { fonte: f, tema: ler('theme') === 'dark' ? 'dark' : 'light' };
     }
-}
 
-// Aplica assim que a página carrega, em qualquer lugar que este script
-// esteja incluído — é isso que faz a preferência "seguir" o usuário pelo
-// site, e não só funcionar dentro da própria tela de Preferências.
-document.addEventListener('DOMContentLoaded', aplicarPreferencias);
+    function aplicarPreferencias() {
+        var p = obterPreferencias();
+        var root = document.documentElement;
+        var escuro = p.tema === 'dark';
+
+        root.setAttribute('data-fonte', p.fonte);
+        root.classList.toggle('tema-escuro', escuro);
+        // faz os componentes do Bootstrap 5.3 (cards, modais...) acompanharem
+        root.setAttribute('data-bs-theme', escuro ? 'dark' : 'light');
+    }
+
+    window.obterPreferencias = obterPreferencias;
+    window.aplicarPreferencias = aplicarPreferencias;
+
+    // aplica imediatamente (estamos no <head>, o <html> já existe)
+    aplicarPreferencias();
+
+    // mudou em outra aba, ou voltou pelo botão "voltar" (cache do navegador)
+    window.addEventListener('storage', aplicarPreferencias);
+    window.addEventListener('pageshow', aplicarPreferencias);
+})();
+

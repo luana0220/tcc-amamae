@@ -1,0 +1,95 @@
+.imagens-slider {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.doacao-imagens {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--raio);
+    background: var(--blush);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* TODAS as imagens começam escondidas */
+.imagem-principal {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+}
+
+/* SOMENTE a imagem atual aparece */
+.imagem-principal.ativa {
+    display: block;
+}
+
+
+/* SETAS */
+
+.ant-btn,
+.prox-btn {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+    border: none;
+    background-color: transparent;
+
+    cursor: pointer;
+}
+
+.ant-btn img,
+.prox-btn img {
+    width: 100%;
+    height: 100%;
+}
+
+.ant-btn {
+    transform: rotate(180deg);
+}
+
+
+/* INDICADORES */
+
+.indicadores {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 6px;
+
+    z-index: 10;
+}
+
+.indicador {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .6);
+
+    cursor: pointer;
+}
+
+.indicador.ativo {
+    background: var(--branco);
+}

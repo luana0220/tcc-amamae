@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Amamãe — login.php
+   Depende de css/base.css.
+   ========================================================================== */
+
+body {
+    background: var(--creme);
+    min-height: 100vh;
+}
+
+.containerLogin {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+}
+
+/* -------- painel esquerdo: acolhimento -------- */
+/* sticky + altura da viewport: sem isso, o painel centraliza dentro de uma
+   coluna do grid do tamanho do formulário inteiro (que é bem mais alto que
+   a tela), então o texto de boas-vindas acaba fora da área visível. */
+.avisoCadastro {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: var(--vinho);
+    color: var(--branco);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 64px 8%;
+}
+
+.avisoCadastro h4 {
+    font-size: 32px;
+    color: var(--branco);
+    margin-bottom: 16px;
+}
+
+.avisoCadastro p {
+    color: rgba(255, 253, 251, 0.85);
+    font-size: 16px;
+    margin-bottom: 32px;
+    max-width: 380px;
+}
+
+.avisoCadastro small {
+    color: rgba(255, 253, 251, 0.75);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.btnCad {
+    margin-top: 12px;
+    background: var(--branco);
+    color: var(--vinho);
+    border-color: var(--branco);
+}
+
+.btnCad:hover {
+    background: var(--blush);
+    border-color: var(--blush);
+    color: var(--vinho-escuro);
+}
+
+/* -------- painel direito: formulário -------- */
+.login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 8%;
+}
+
+.tabContainer {
+    display: flex;
+    background: var(--branco);
+    border-radius: var(--raio-pill);
+    padding: 6px;
+    margin-bottom: 28px;
+    box-shadow: var(--sombra-sm);
+    width: 100%;
+    max-width: 420px;
+}
+
+.tabContainer a {
+    flex: 1;
+}
+
+.tab {
+    text-align: center;
+    padding: 12px 10px;
+    border-radius: var(--raio-pill);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto-suave);
+    transition: background-color .18s ease, color .18s ease;
+}
+
+.tab:hover {
+    color: var(--vinho);
+}
+
+.tab.active {
+    background: var(--vinho);
+    color: var(--branco);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    background: var(--branco);
+    border-radius: var(--raio-lg);
+    padding: 40px 36px;
+    box-shadow: var(--sombra);
+}
+
+.login-box h4 {
+    font-size: 22px;
+    margin-bottom: 24px !important;
+}
+
+.login-box .btn {
+    width: 100%;
+    margin-top: 8px;
+    background: var(--vinho);
+    color: var(--branco);
+    border-color: var(--vinho);
+}
+
+.login-box .btn:hover {
+    background: var(--vinho-escuro);
+}
+
+.login-box>a {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13.5px;
+    color: var(--texto-suave);
+    font-weight: 500;
+}
+
+.login-box>a:hover {
+    color: var(--vinho);
+}
+
+
+body.tema-escuro {
+    background-color: var(--escuro-fundo);
+}
+
+body.tema-escuro .containerLogin {
+    background-color: var(--escuro-superficie);
+}
+
+body.tema-escuro .avisoCadastro,
+body.tema-escuro .login-box {
+    background-color: var(--escuro-superficie-alt);
+}
+
+body.tema-escuro .login label,
+body.tema-escuro .login h4,
+body.tema-escuro .avisoCadastro h4 {
+    color: var(--escuro-texto);
+}
+
+@media (max-width: 900px) {
+    .containerLogin {
+        grid-template-columns: 1fr;
+    }
+
+    .avisoCadastro {
+        position: static;
+        height: auto;
+        padding: 48px 8% 32px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .avisoCadastro p {
+        max-width: none;
+    }
+
+    .login-box {
+        padding: 32px 24px;
+    }
+}

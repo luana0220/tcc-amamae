@@ -38,7 +38,7 @@
 
 .formulario-content h2,
 #formulario-content h2 {
-    font-size: 21px;
+    font-size: 1.3125rem;
     margin-bottom: 18px;
     padding-right: 28px;
 }
@@ -65,10 +65,10 @@
 
 .tipo-postagem-info {
     background: var(--vinho-suave);
-    color: var(--vinho-escuro);
+    color: var(--titulo);
     padding: 8px 12px;
     border-radius: var(--raio-sm);
-    font-size: 12.5px;
+    font-size: 0.7812rem;
     font-weight: 600;
     margin-top: 4px;
 }
@@ -96,9 +96,9 @@
     justify-content: center;
     border-radius: 50%;
     background: var(--vinho-suave);
-    color: var(--vinho);
+    color: var(--destaque);
     cursor: pointer;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1;
 }
 
@@ -118,7 +118,7 @@
     min-height: var(--alvo-toque);
     margin-top: 20px;
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
     border: none;
     border-radius: var(--raio-pill);
     font-weight: 600;
@@ -136,7 +136,7 @@
     background: transparent;
     border: 1.5px solid var(--borda-forte);
     border-radius: var(--raio-pill);
-    color: var(--vinho);
+    color: var(--destaque);
     font-weight: 600;
     cursor: pointer;
 }

@@ -16,12 +16,14 @@ $email_usuario = $_SESSION['usuario_email'];
 
 <head>
     <meta charset="UTF-8">
+    <script src="../js/preferencias.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="../image/heart.png">
     <title>Amamãe - Configurações</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/base.css">
     <link href="../css/configuracoes.css" rel="stylesheet">
-    <script src="js/preferencias.js"></script>
 </head>
 
 <body>
@@ -30,59 +32,34 @@ $email_usuario = $_SESSION['usuario_email'];
             <h1>Configurações</h1>
         </div>
         <ul class="config-lista">
-            <li><strong>
-                    <a href="editar_perfil.php" class="link">
-                        <img src="../image/editarPerfil.png" alt="Editar Perfil" class="icon">
-                        Editar perfil
-                    </a>
-            </li></strong>
+            <li>
+                <a href="editar_perfil.php" class="link">
+                    <i class="bi bi-person-circle icon" aria-hidden="true"></i>
+                    Editar perfil
+                </a>
+            </li>
             <?php if ($_SESSION['usuario_tipo'] === 'doador'): ?>
-                <li><strong>
-                        <a href="minhas_doacoes.php" class="link">
-                            <img src="../image/doacoes.png" alt="Minhas Doações" class="icon">
-                            Minhas doações
-                        </a>
-                </li></strong>
+                <li>
+                    <a href="minhas_doacoes.php" class="link">
+                        <i class="bi bi-gift icon" aria-hidden="true"></i>
+                        Minhas doações
+                    </a>
+                </li>
             <?php endif; ?>
-            <li><strong>
-                    <a href="preferencias.php" class="link">
-                        <img src="../image/preferencias.png" alt="Preferências" class="icon">
-                        Preferências
-                    </a>
-            </li></strong>
-            <li><strong>
-                    <a href="suporte.php" class="link">
-                        <img src="../image/ajuda.png" alt="Ajuda" class="icon">
-                        Ajuda
-                    </a>
+            <li>
+                <a href="preferencias.php" class="link">
+                    <i class="bi bi-sliders icon" aria-hidden="true"></i>
+                    Preferências
+                </a>
+            </li>
+            <li>
+                <a href="suporte.php" class="link">
+                    <i class="bi bi-question-circle icon" aria-hidden="true"></i>
+                    Ajuda
+                </a>
             </li>
         </ul>
     </div>
-    <script src="../js/preferencias.js"></script>
-    <script>
-        const fontSizeSelect = document.getElementById("fontSize");
-        const themeSelect = document.getElementById("theme");
-
-        fontSizeSelect.addEventListener("change", () => {
-            localStorage.setItem("fontSize", fontSizeSelect.value);
-            aplicarPreferencias();
-        });
-
-        themeSelect.addEventListener("change", () => {
-            localStorage.setItem("theme", themeSelect.value);
-            aplicarPreferencias();
-        });
-
-        window.addEventListener("DOMContentLoaded", () => {
-            if (localStorage.getItem("fontSize")) {
-                fontSizeSelect.value = localStorage.getItem("fontSize");
-            }
-            if (localStorage.getItem("theme")) {
-                themeSelect.value = localStorage.getItem("theme");
-            }
-            aplicarPreferencias();
-        });
-    </script>
 </body>
 
 </html>

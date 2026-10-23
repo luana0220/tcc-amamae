@@ -12,11 +12,11 @@
     width: 100%;
     text-align: left;
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
     border: none;
     border-radius: var(--raio-sm);
     padding: 14px 16px;
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     font-weight: 600;
     cursor: pointer;
     min-height: var(--alvo-toque);
@@ -53,15 +53,15 @@
 }
 
 .upload-placeholder p {
-    color: var(--vinho);
+    color: var(--destaque);
     font-weight: 600;
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     margin-bottom: 4px;
 }
 
 .upload-placeholder span {
     color: var(--texto-fraco);
-    font-size: 12.5px;
+    font-size: 0.7812rem;
 }
 
 .images-preview {

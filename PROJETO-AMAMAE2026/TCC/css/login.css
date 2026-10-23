@@ -23,7 +23,7 @@ body {
     top: 0;
     height: 100vh;
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -31,35 +31,35 @@ body {
 }
 
 .avisoCadastro h4 {
-    font-size: 32px;
-    color: var(--branco);
+    font-size: 2rem;
+    color: var(--sobre-marca);
     margin-bottom: 16px;
 }
 
 .avisoCadastro p {
     color: rgba(255, 253, 251, 0.85);
-    font-size: 16px;
+    font-size: 1rem;
     margin-bottom: 32px;
     max-width: 380px;
 }
 
 .avisoCadastro small {
     color: rgba(255, 253, 251, 0.75);
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.8;
 }
 
 .btnCad {
     margin-top: 12px;
     background: var(--branco);
-    color: var(--vinho);
+    color: var(--destaque);
     border-color: var(--branco);
 }
 
 .btnCad:hover {
     background: var(--blush);
     border-color: var(--blush);
-    color: var(--vinho-escuro);
+    color: var(--titulo);
 }
 
 /* -------- painel direito: formulário -------- */
@@ -90,19 +90,19 @@ body {
     text-align: center;
     padding: 12px 10px;
     border-radius: var(--raio-pill);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--texto-suave);
     transition: background-color .18s ease, color .18s ease;
 }
 
 .tab:hover {
-    color: var(--vinho);
+    color: var(--destaque);
 }
 
 .tab.active {
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
 }
 
 .login-box {
@@ -115,7 +115,7 @@ body {
 }
 
 .login-box h4 {
-    font-size: 22px;
+    font-size: 1.375rem;
     margin-bottom: 24px !important;
 }
 
@@ -123,7 +123,7 @@ body {
     width: 100%;
     margin-top: 8px;
     background: var(--vinho);
-    color: var(--branco);
+    color: var(--sobre-marca);
     border-color: var(--vinho);
 }
 
@@ -135,36 +135,14 @@ body {
     display: block;
     text-align: center;
     margin-top: 18px;
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     color: var(--texto-suave);
     font-weight: 500;
 }
 
 .login-box>a:hover {
-    color: var(--vinho);
-}
-
-
-body.tema-escuro {
-    background-color: var(--escuro-fundo);
-}
-
-body.tema-escuro .containerLogin {
-    background-color: var(--escuro-superficie);
-}
-
-body.tema-escuro .avisoCadastro,
-body.tema-escuro .login-box {
-    background-color: var(--escuro-superficie-alt);
-}
-
-body.tema-escuro .login label,
-body.tema-escuro .login h4,
-body.tema-escuro .avisoCadastro h4 {
-    color: var(--escuro-texto);
-}
-
-@media (max-width: 900px) {
+    color: var(--destaque);
+}@media (max-width: 900px) {
     .containerLogin {
         grid-template-columns: 1fr;
     }
