@@ -35,10 +35,10 @@ try {
     $erroBanco = true;
 }
 
-gestaoInicio('Mães atendidas', 'maes');
+gestaoInicio('Mães cadastradas', 'maes');
 ?>
 <div class="topo">
-    <h1>Mães atendidas</h1>
+    <h1>Mães cadastradas</h1>
     <a class="btn btn-primary" href="mae_form.php">Cadastrar mãe</a>
 </div>
 

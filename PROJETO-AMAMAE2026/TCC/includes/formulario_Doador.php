@@ -11,8 +11,7 @@
             <span class="fechar" onclick="closeFormulario()">✖</span>
             <h2>Formulário de Doação</h2>
 
-            <label>Qual(is) item(s) você vai doar?</label>
-            <input type="text" name="itens" required>
+            <p class="item-do-post">Item: <strong id="doador_item_nome"></strong></p>
 
             <label>Quantidade:</label>
             <input type="number" name="quantidade" min="1" required>

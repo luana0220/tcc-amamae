@@ -2,6 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const infoTipo = document.getElementById('tipo-postagem-info');
     const hiddenTipo = document.getElementById('tipo-postagem-hidden'); //tipo de post(ong / doador)
     const subtipoWrapper = document.getElementById('subtipo-postagem-wrapper');
+    const entregaWrapper = document.getElementById('entrega-wrapper');
+    const validadeWrapper = document.getElementById('validade-wrapper');
+    const categoriaSelect = document.getElementById('categoria-postagem');
  
     if (hiddenTipo && typeof usuarioTipo !== 'undefined') {
         hiddenTipo.value = usuarioTipo;
@@ -13,6 +16,25 @@ document.addEventListener('DOMContentLoaded', () => {
         if (infoTipo) infoTipo.textContent = 'Publicando como ONG.';
     } else if (infoTipo) {
         infoTipo.textContent = 'Publicando como Doador — descreva o que você quer doar. Visível apenas para ONGs.';
+    }
+
+    if (entregaWrapper && typeof usuarioTipo !== 'undefined' && usuarioTipo === 'doador') {
+        entregaWrapper.style.display = 'block';
+        entregaWrapper.querySelectorAll('input[name="entrega"]').forEach(radio => {
+            radio.required = true;
+        });
+    }
+
+    if (categoriaSelect && validadeWrapper) {
+        categoriaSelect.addEventListener('change', () => {
+            const validade = validadeWrapper.querySelector('input[name="data_limite"]');
+            if (categoriaSelect.value === 'Alimentos') {
+                validadeWrapper.style.display = 'block';
+            } else {
+                validadeWrapper.style.display = 'none';
+                if (validade) validade.value = '';
+            }
+        });
     }
 });
 

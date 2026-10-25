@@ -51,29 +51,64 @@ $tipo = $_SESSION['usuario_tipo'];
             <?//php endif; ?>
 
             <label>Categoria *</label>
-            <select name="categoria" required>
+            <select name="categoria" id="categoria-postagem" required>
                 <option value="">Selecione a categoria</option>
-                <option value="Alimentos">Alimentos</option>
-                <option value="Roupas">Roupas</option>
-                <option value="Brinquedos">Brinquedos</option>
-                <option value="Higiene">Itens de Higiene</option>
-                <option value="Eletronicos">Eletrônicos</option>
-                <option value="Moveis">Móveis</option>
-                <option value="Utensilios">Utensílios Domésticos</option>
-                <option value="Outros">Outros</option>
+                <?php foreach ($categorias as $categoriaPost): ?>
+                    <option value="<?= htmlspecialchars($categoriaPost['nome']) ?>"><?= htmlspecialchars($categoriaPost['nome']) ?></option>
+                <?php endforeach; ?>
             </select>
 
             <label>Quantidade necessária/disponível</label>
             <input type="number" name="quantidade" min="1" placeholder="Ex.: 10, 5, 1...">
 
+            <div id="validade-wrapper" style="display:none;">
+                <label>Data de validade</label>
+                <input type="date" name="data_limite">
+            </div>
+
+            <label>Estado *</label>
+            <select name="estado" required>
+                <option value="">Selecione o estado</option>
+                <option value="AC">AC</option>
+                <option value="AL">AL</option>
+                <option value="AP">AP</option>
+                <option value="AM">AM</option>
+                <option value="BA">BA</option>
+                <option value="CE">CE</option>
+                <option value="DF">DF</option>
+                <option value="ES">ES</option>
+                <option value="GO">GO</option>
+                <option value="MA">MA</option>
+                <option value="MT">MT</option>
+                <option value="MS">MS</option>
+                <option value="MG">MG</option>
+                <option value="PA">PA</option>
+                <option value="PB">PB</option>
+                <option value="PR">PR</option>
+                <option value="PE">PE</option>
+                <option value="PI">PI</option>
+                <option value="RJ">RJ</option>
+                <option value="RN">RN</option>
+                <option value="RS">RS</option>
+                <option value="RO">RO</option>
+                <option value="RR">RR</option>
+                <option value="SC">SC</option>
+                <option value="SP">SP</option>
+                <option value="SE">SE</option>
+                <option value="TO">TO</option>
+            </select>
+
             <label>Cidade *</label>
             <input type="text" name="cidade" placeholder="Ex.: São Paulo" required>
 
-            <label>Estado *</label>
-            <input type="text" name="estado" placeholder="Ex.: SP" required>
+            <label>Bairro *</label>
+            <input type="text" name="bairro" placeholder="Ex.: Centro" required>
 
-            <label>Data limite/entrega</label>
-            <input type="date" name="data_limite">
+            <div id="entrega-wrapper" style="display:none;">
+                <label>Entrega *</label>
+                <label><input type="radio" name="entrega" value="consigo_entregar"> Consigo entregar</label>
+                <label><input type="radio" name="entrega" value="preciso_que_busquem"> Preciso que busquem</label>
+            </div>
 
             <label>Observações adicionais</label>
             <textarea name="observacoes" rows="3" placeholder="Ex.: Tamanho, cor, estado do item..."></textarea>

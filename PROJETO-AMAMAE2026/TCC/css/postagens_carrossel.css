@@ -93,3 +93,12 @@
 .indicador.ativo {
     background: var(--branco);
 }
+
+@media (max-width: 900px) {
+    .ant-btn,
+    .prox-btn {
+        width: 40px;
+        height: 40px;
+        padding: 5px;
+    }
+}

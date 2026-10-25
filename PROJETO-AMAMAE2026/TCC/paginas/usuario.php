@@ -159,7 +159,7 @@ $show_message_button = !$is_own_profile &&
         <div class="profile-header">
             <div class="profile-image-container">
                 <img id="imgPerfil" class="profile-image"
-                    src="../<?= htmlspecialchars($profile_user['foto_perfil'] ?? '../image/perfil.png') ?>"
+                    src="../<?= htmlspecialchars($profile_user['foto_perfil'] ?? 'image/semPerfil.png') ?>"
                     alt="Foto do usuário" />
             </div>
 

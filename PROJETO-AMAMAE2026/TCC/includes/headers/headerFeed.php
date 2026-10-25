@@ -47,7 +47,7 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
             <div class="perfil">
                 <a href="paginas/usuario.php">
-                    <img class="Usuario" src="<?= htmlspecialchars($usuario['foto_perfil'] ?? 'image/perfil.png') ?>"
+                    <img class="Usuario" src="<?= htmlspecialchars($usuario['foto_perfil'] ?? 'image/semPerfil.png') ?>"
                         alt="Foto do usuário">
                 </a>
             </div>

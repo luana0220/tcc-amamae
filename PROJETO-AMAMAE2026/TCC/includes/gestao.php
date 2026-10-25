@@ -211,10 +211,86 @@ function gestaoInicio(string $titulo, string $secao): void
     <?php
 }
 
+function solicitacoesMaes(): ?array
+{
+    global $pdo, $ongId;
+    try {
+        $stmt = $pdo->prepare("SELECT s.usuario_id, s.dados, s.data_solicitacao, p.descricao, pf.nome
+                               FROM solicitacoes s
+                               JOIN posts p ON p.id = s.post_id AND p.usuario_id = :ong
+                               JOIN usuarios u ON u.id = s.usuario_id AND u.tipo = 'mae'
+                               JOIN perfis pf ON pf.usuario_id = s.usuario_id
+                               WHERE s.tipo = 'mae' AND s.status = 'pendente'
+                               ORDER BY s.data_solicitacao DESC
+                               LIMIT 20");
+        $stmt->execute(['ong' => $ongId]);
+        $linhas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $stmt = $pdo->prepare("SELECT nome, quantidade_atual FROM estoque_itens WHERE ong_id = ? AND ativo = 1 ORDER BY nome");
+        $stmt->execute([$ongId]);
+        $estoque = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $ex) {
+        return null;
+    }
+
+    $lista = [];
+    foreach ($linhas as $linha) {
+        $dados = json_decode((string) $linha['dados'], true);
+        $quantidade = is_array($dados) && isset($dados['quantidade']) && $dados['quantidade'] !== '' ? $dados['quantidade'] : null;
+        $descricao = (string) $linha['descricao'];
+        $emEstoque = null;
+        foreach ($estoque as $item) {
+            $nome = (string) $item['nome'];
+            if ($nome !== '' && $descricao !== '' && (mb_stripos($descricao, $nome) !== false || mb_stripos($nome, $descricao) !== false)) {
+                $emEstoque = (int) $item['quantidade_atual'];
+                break;
+            }
+        }
+        $lista[] = [
+            'usuario_id' => (int) $linha['usuario_id'],
+            'nome' => $linha['nome'],
+            'descricao' => $descricao,
+            'quantidade' => $quantidade,
+            'em_estoque' => $emEstoque,
+            'data' => $linha['data_solicitacao'],
+        ];
+    }
+    return $lista;
+}
+
+function gestaoLateral(): void
+{
+    $solicitacoes = solicitacoesMaes();
+    ?>
+        <aside class="gestao-lateral" aria-label="Solicitações de mães pendentes">
+            <h2>Solicitações de mães <?php if ($solicitacoes !== null): ?><span class="badge badge-info"><?= count($solicitacoes) ?></span><?php endif; ?></h2>
+            <?php if ($solicitacoes === null): ?>
+                <p class="vazio">Não foi possível carregar.</p>
+            <?php elseif (empty($solicitacoes)): ?>
+                <p class="vazio">Nenhuma solicitação pendente.</p>
+            <?php else: ?>
+                <ul class="lateral-lista">
+                    <?php foreach ($solicitacoes as $sol): ?>
+                        <li>
+                            <p class="lateral-nome"><?= e($sol['nome']) ?></p>
+                            <p>Pediu: <?= e($sol['descricao']) ?></p>
+                            <p>Quantidade pedida: <?= $sol['quantidade'] !== null ? e($sol['quantidade']) : '-' ?></p>
+                            <p>Em estoque: <?= $sol['em_estoque'] !== null ? numeroBr($sol['em_estoque']) : 'sem item no estoque' ?></p>
+                            <p class="dica"><?= e(dataBr($sol['data'])) ?></p>
+                            <a class="btn btn-outline lateral-chat" href="mensagens.php?id=<?= $sol['usuario_id'] ?>">Chat</a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </aside>
+    <?php
+}
+
 function gestaoFim(): void
 {
     ?>
         </main>
+        <?php gestaoLateral(); ?>
     </div>
     <script src="../js/preferencias.js"></script>
 </body>

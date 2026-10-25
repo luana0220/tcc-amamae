@@ -302,6 +302,24 @@ function gerarMeusPosts(posts) {
         const categoria = escaparHTML(post.categoria);
         const observacoes = escaparHTML(post.observacoes);
         const quantidade = escaparHTML(post.quantidade);
+        const localizacao = (post.bairro ? escaparHTML(post.bairro) + ', ' : '')
+            + escaparHTML(post.cidade) + '/' + escaparHTML(post.estado);
+        const rotulosEntrega = {
+            consigo_entregar: 'Consigo entregar',
+            preciso_que_busquem: 'Preciso que busquem'
+        };
+        const validadeHTML = post.categoria === 'Alimentos' && post.data_limite
+            ? `<div class="informacao">
+                    <span class="titulo">Validade:</span>
+                    <span class="valor">${formatarData(post.data_limite)}</span>
+                </div>`
+            : '';
+        const entregaHTML = rotulosEntrega[post.entrega]
+            ? `<div class="informacao">
+                    <span class="titulo">Entrega:</span>
+                    <span class="valor">${rotulosEntrega[post.entrega]}</span>
+                </div>`
+            : '';
 
         const imagens = Array.isArray(post.imagens)
             ? post.imagens
@@ -416,19 +434,13 @@ function gerarMeusPosts(posts) {
                 <div class="informacao">
                     <span class="titulo">Localização:</span>
                     <span class="valor">
-                        ${post.cidade}, ${post.estado}
+                        ${localizacao}
                     </span>
                 </div>
 
-                <div class="informacao">
-                    <span class="titulo">
-                        Data Limite/Entrega:
-                    </span>
+                ${validadeHTML}
 
-                    <span class="valor">
-                        ${formatarData(post.data_limite)}
-                    </span>
-                </div>
+                ${entregaHTML}
 
             </div>
 

@@ -34,22 +34,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $quantidade = $_POST['quantidade'] ?? null;
     $cidade = trim($_POST['cidade'] ?? '');
     $estado = trim($_POST['estado'] ?? '');
+    $bairro = trim($_POST['bairro'] ?? '');
     $data_limite = $_POST['data_limite'] ?? null;
     $observacoes = $_POST['observacoes'] ?? null;
 
-    if (empty($descricao) || empty($tipo) || empty($categoria) || empty($cidade) || empty($estado)) {
+    if ($categoria !== 'Alimentos' || $data_limite === '') {
+        $data_limite = null;
+    }
+
+    if (empty($descricao) || empty($tipo) || empty($categoria)) {
         echo json_encode(['success' => false, 'message' => 'Preencha todos os campos obrigatórios']);
         exit;
     }
 
+    if (empty($estado) || empty($cidade) || empty($bairro)) {
+        echo json_encode(['success' => false, 'message' => 'Preencha estado, cidade e bairro.']);
+        exit;
+    }
+
+    $entrega = null;
+    if ($tipo === 'doador') {
+        $entrega = $_POST['entrega'] ?? '';
+        if (!in_array($entrega, ['consigo_entregar', 'preciso_que_busquem'], true)) {
+            echo json_encode(['success' => false, 'message' => 'Escolha se consegue entregar ou precisa que busquem.']);
+            exit;
+        }
+    }
+
     //pega as coordenadas para exibir no feed os posts masi próximos ao usuário
-    $coordenadas = geocode_nominatim("$cidade, $estado, Brasil");
+    $coordenadas = geocode_nominatim("$bairro, $cidade, $estado, Brasil");
+    if ($coordenadas === null) {
+        $coordenadas = geocode_nominatim("$cidade, $estado, Brasil");
+    }
     $latitude = $coordenadas['lat'] ?? null;
     $longitude = $coordenadas['lon'] ?? null;
 
     try {
-        $sql = "INSERT INTO posts (usuario_id, descricao, tipo, subtipo, categoria, quantidade, cidade, estado, latitude, longitude, data_limite, observacoes) 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO posts (usuario_id, descricao, tipo, subtipo, categoria, quantidade, entrega, cidade, bairro, estado, latitude, longitude, data_limite, observacoes) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
             $usuario_id,
@@ -58,7 +80,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $subtipo,
             $categoria,
             $quantidade,
+            $entrega,
             $cidade,
+            $bairro,
             $estado,
             $latitude,
             $longitude,

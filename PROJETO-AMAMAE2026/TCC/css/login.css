@@ -163,3 +163,13 @@ body {
         padding: 32px 24px;
     }
 }
+
+@media (max-width: 900px) {
+    .login-box>a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        margin-top: 10px;
+    }
+}

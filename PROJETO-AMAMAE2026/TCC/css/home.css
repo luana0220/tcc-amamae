@@ -600,3 +600,43 @@ nav a:hover {
         padding: 0 20px 0 0;
     }
 }
+
+@media (max-width: 860px) {
+    .rodape-coluna {
+        gap: 2px;
+    }
+
+    .rodape-coluna a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 14px 16px;
+        gap: 10px;
+    }
+
+    .logo {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .logo-texto {
+        font-size: 18px;
+    }
+
+    .header-acoes {
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .header-acoes .btn {
+        padding-left: 14px;
+        padding-right: 14px;
+        white-space: nowrap;
+        font-size: 14px;
+    }
+}

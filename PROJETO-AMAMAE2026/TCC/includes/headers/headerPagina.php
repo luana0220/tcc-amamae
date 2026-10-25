@@ -49,9 +49,9 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
             </div>
 
             <div class="perfil">
-                <a href="paginas/usuario.php" title="Ir para o perfil">
+              <a href="<?= $paginaAtual === 'instituicoes' ? 'usuario.php' : 'paginas/usuario.php' ?>" title="Ir para o perfil">
                     <img class="Usuario"
-                        src="../<?= htmlspecialchars($usuario['foto_perfil'] ?? '/image/perfil.png') ?>"
+                        src="../<?= htmlspecialchars($profile_user['foto_perfil'] ?? 'image/semPerfil.png') ?>"
                         alt="Foto do usuário">
                 </a>
             </div>
@@ -99,5 +99,4 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
     </header>
 </body>
  <script src="../js/notificacoes-badge.js"></script>
-
 </html>

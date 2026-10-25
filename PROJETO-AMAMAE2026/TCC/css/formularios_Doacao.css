@@ -152,3 +152,45 @@
         padding: 24px 20px;
     }
 }
+
+@media (max-width: 900px) {
+    .formulario-content label:has(input[type="radio"]),
+    #formulario-content label:has(input[type="radio"]) {
+        min-height: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .formulario-overlay {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .formulario-content,
+    #formulario-content {
+        max-width: none;
+        height: 100%;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+        padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+        overscroll-behavior: contain;
+    }
+
+    .formulario-content h2,
+    #formulario-content h2 {
+        padding-right: 52px;
+    }
+
+    .fechar {
+        top: 14px;
+        right: 14px;
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .form-buttons {
+        flex-direction: column-reverse;
+    }
+}

@@ -252,3 +252,60 @@ img.Usuario {
     font-weight: 600;
     color: var(--texto-fraco);
 }
+
+@media (max-width: 760px) {
+    .chat-wrapper {
+        margin: 0;
+        height: auto;
+        min-height: calc(100dvh - 68px);
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .chat-wrapper:not(:has(.chat-cabecalho)) .conversas {
+        display: block;
+        border-right: none;
+    }
+
+    .chat-wrapper:not(:has(.chat-cabecalho)) .chat {
+        display: none;
+    }
+
+    .chat-wrapper:has(.chat-cabecalho) {
+        height: calc(100dvh - 68px);
+    }
+
+    .conversa-item {
+        min-height: 64px;
+    }
+
+    .chat-mensagens {
+        padding: 16px;
+    }
+
+    .mensagem {
+        max-width: 85%;
+    }
+
+    .chat-cabecalho {
+        padding: 10px 16px;
+        min-height: 64px;
+    }
+
+    #chat-form,
+    .form-desativado {
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+
+    #chat-form input,
+    .form-desativado input {
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    #chat-form button,
+    .form-desativado button {
+        padding: 0 18px;
+    }
+}

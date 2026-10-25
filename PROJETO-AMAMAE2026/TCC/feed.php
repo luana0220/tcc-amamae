@@ -138,16 +138,6 @@ if (!$usuario) {
 
 
     <script src="js/preferencias.js"></script>
-    <?php
-    if (isset($_GET['status'])) {
-        if ($_GET['status'] === 'success') {
-            echo "<script>alert('Solicitação enviada com sucesso!');</script>";
-        } else if ($_GET['status'] === 'error') {
-            $erro = $_GET['message'] ?? 'Erro desconhecido';
-            echo "<script>alert('Erro: $erro');</script>";
-        }
-    }
-    ?>
 </head>
 <script>
     const posts = <?= json_encode($posts) ?>;
@@ -176,6 +166,14 @@ if (!$usuario) {
 
 
         <div class="feed-container">
+            <?php if (isset($_SESSION['aviso_feed'])): ?>
+                <div class="aviso-feed" role="status"><?= htmlspecialchars($_SESSION['aviso_feed']) ?></div>
+                <?php unset($_SESSION['aviso_feed']); ?>
+            <?php endif; ?>
+            <?php if (isset($_SESSION['erro_feed'])): ?>
+                <div class="aviso-feed erro" role="status"><?= htmlspecialchars($_SESSION['erro_feed']) ?></div>
+                <?php unset($_SESSION['erro_feed']); ?>
+            <?php endif; ?>
             <div class="barra-esquerda">
                 <aside class="filtro">
                     <h3>Filtrar por Categoria</h3>
@@ -188,7 +186,7 @@ if (!$usuario) {
                         <?php foreach ($categorias as $categoria): ?>
 
                             <label class="filtro-option">
-                                <input type="radio" name="categoria" value="<?= $categoria['nome'] ?>"
+                                <input type="radio" name="categoria" value="<?= htmlspecialchars($categoria['nome']) ?>"
                                     onchange="filtrarPorCategoria(this.value)">
                                 <span><?= htmlspecialchars($categoria['nome']) ?></span>
                             </label>

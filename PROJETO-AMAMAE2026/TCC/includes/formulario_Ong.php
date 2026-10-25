@@ -13,8 +13,7 @@
             <span class="fechar" onclick="closeFormulario()">✖</span>
             <h2>Solicitação de Doação</h2>
 
-            <label>Qual item você gostaria de solicitar?</label>
-            <input type="text" name="item" required>
+            <p class="item-do-post">Item: <strong id="ong_item_nome"></strong></p>
 
             <label>Quantidade:</label>
             <input type="number" name="quantidade" min="1" required>

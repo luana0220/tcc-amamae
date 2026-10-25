@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/gestao.php';
 validarPost();
 
-$voltar = '../paginas/doacoesRecebidas.php';
+$voltar = ($_POST['voltar'] ?? '') === 'recebidas' ? '../paginas/doacoesRecebidas.php' : '../paginas/doacoesPendentes.php';
 
 $doacaoId = inteiroPost('doacao_id');
 $acao = $_POST['acao'] ?? '';

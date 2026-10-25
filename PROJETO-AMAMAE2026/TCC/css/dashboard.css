@@ -4,16 +4,16 @@ body.gestao {
 }
 
 .gestao-shell {
-    display: flex;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr) 300px;
+    align-items: start;
     gap: var(--espaco-6);
-    max-width: 1200px;
+    max-width: 1440px;
     margin: 0 auto;
     padding: var(--espaco-6) 4% var(--espaco-8);
 }
 
 .gestao-menu {
-    flex: 0 0 210px;
     background: var(--branco);
     border: 1px solid var(--borda);
     border-radius: var(--raio-lg);
@@ -49,7 +49,6 @@ body.gestao {
 }
 
 .gestao-conteudo {
-    flex: 1;
     min-width: 0;
     max-width: 960px;
     display: flex;
@@ -89,7 +88,7 @@ body.gestao {
 
 .numeros {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: var(--espaco-4);
 }
 
@@ -126,6 +125,10 @@ body.gestao {
 
 .numero-info {
     --cor-numero: var(--info);
+}
+
+.numero-aviso {
+    --cor-numero: var(--aviso);
 }
 
 .lista {
@@ -166,16 +169,29 @@ body.gestao {
     background: var(--aviso-bg);
 }
 
+@media (max-width: 1399px) {
+    .gestao-shell {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .gestao-lateral {
+        grid-column: 2;
+    }
+}
+
 @media (max-width: 900px) {
     .gestao-shell {
-        flex-direction: column;
+        grid-template-columns: minmax(0, 1fr);
         align-items: stretch;
         gap: var(--espaco-4);
         padding: var(--espaco-4) 4% var(--espaco-7);
     }
 
+    .gestao-lateral {
+        grid-column: auto;
+    }
+
     .gestao-menu {
-        flex: none;
         overflow-x: auto;
         padding: var(--espaco-2);
     }
@@ -201,5 +217,36 @@ body.gestao {
 
     .painel {
         padding: var(--espaco-5);
+    }
+}
+
+@media (max-width: 900px) {
+    .gestao-menu {
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .gestao-menu a {
+        display: flex;
+        align-items: center;
+        min-height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .numero {
+        padding: var(--espaco-4);
+    }
+
+    .numero strong {
+        font-size: 28px;
+    }
+
+    .painel {
+        padding: var(--espaco-4);
+    }
+
+    .gestao-conteudo h1 {
+        font-size: 21px;
     }
 }

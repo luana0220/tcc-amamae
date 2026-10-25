@@ -1,8 +1,9 @@
 <?php
 $itensMenu = [
     'dashboard' => ['dashboard.php', 'Visão geral'],
-    'maes' => ['maes.php', 'Mães atendidas'],
+    'maes' => ['maes.php', 'Mães cadastradas'],
     'estoque' => ['estoque.php', 'Estoque'],
+    'pendentes' => ['doacoesPendentes.php', 'Doações pendentes'],
     'doacoes' => ['doacoesRecebidas.php', 'Doações recebidas'],
     'entregas' => ['entregas.php', 'Entregas'],
     'atendimentos' => ['atendimentos.php', 'Atendimentos'],

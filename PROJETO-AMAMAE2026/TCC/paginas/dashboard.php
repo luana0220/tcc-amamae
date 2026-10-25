@@ -2,7 +2,7 @@
 require_once '../includes/gestao.php';
 
 $erroBanco = false;
-$numeros = ['maes' => 0, 'itens' => 0, 'tipos' => 0, 'alertas' => 0, 'entregas' => 0];
+$numeros = ['maes' => 0, 'itens' => 0, 'tipos' => 0, 'alertas' => 0, 'entregas' => 0, 'pendentes' => 0];
 $baixos = [];
 $vencendo = [];
 $ultimasEntregas = [];
@@ -29,6 +29,10 @@ try {
     $stmt = $pdo->prepare("SELECT COUNT(*) FROM entregas WHERE ong_id = ? AND data_entrega >= ? AND data_entrega < ?");
     $stmt->execute([$ongId, $inicioMes, $inicioProximoMes]);
     $numeros['entregas'] = (int) $stmt->fetchColumn();
+
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM doacoes WHERE ong_id = ? AND status = 'pendente'");
+    $stmt->execute([$ongId]);
+    $numeros['pendentes'] = (int) $stmt->fetchColumn();
 
     $stmt = $pdo->prepare("SELECT id, nome, quantidade_atual, validade, dias_para_vencer FROM v_estoque_vencendo
                            WHERE ong_id = ? ORDER BY validade ASC");
@@ -77,6 +81,10 @@ gestaoInicio('Gestão da ONG', 'dashboard');
     <a class="numero numero-info" href="entregas.php">
         <strong><?= numeroBr($numeros['entregas']) ?></strong>
         <span>Entregas no mês</span>
+    </a>
+    <a class="numero numero-aviso" href="doacoesPendentes.php">
+        <strong><?= numeroBr($numeros['pendentes']) ?></strong>
+        <span>Doações pendentes</span>
     </a>
 </section>
 

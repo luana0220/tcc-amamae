@@ -6,11 +6,17 @@ $filtro = $_GET['filtro'] ?? 'ativos';
 if (!in_array($filtro, ['ativos', 'baixo', 'validade', 'inativos'], true)) {
     $filtro = 'ativos';
 }
+$categoria = (string) ($_GET['categoria'] ?? 'todas');
+if ($categoria !== 'sem' && !ctype_digit($categoria)) {
+    $categoria = 'todas';
+}
 
 $erroBanco = false;
 $itens = [];
+$categorias = [];
 
 try {
+    $categorias = $pdo->query("SELECT id, nome FROM categorias_doacoes ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
     $sql = "SELECT i.id, i.nome, i.quantidade_atual, i.estoque_minimo, i.validade, i.ativo, c.nome AS categoria
             FROM estoque_itens i
             LEFT JOIN categorias_doacoes c ON c.id = i.categoria_id
@@ -26,6 +32,12 @@ try {
     } elseif ($filtro === 'validade') {
         $sql .= " AND i.validade IS NOT NULL AND i.validade <= DATE_ADD(CURDATE(), INTERVAL " . GESTAO_DIAS_VALIDADE . " DAY)";
     }
+    if ($categoria === 'sem') {
+        $sql .= " AND i.categoria_id IS NULL";
+    } elseif ($categoria !== 'todas') {
+        $sql .= " AND i.categoria_id = :cat";
+        $params['cat'] = (int) $categoria;
+    }
     if ($busca !== '') {
         $sql .= " AND i.nome LIKE :busca";
         $params['busca'] = '%' . $busca . '%';
@@ -37,6 +49,12 @@ try {
 } catch (PDOException $ex) {
     $erroBanco = true;
 }
+
+$opcoesCategoria = ['todas' => 'Todas'];
+foreach ($categorias as $cat) {
+    $opcoesCategoria[(string) $cat['id']] = $cat['nome'];
+}
+$opcoesCategoria['sem'] = 'Sem categoria';
 
 gestaoInicio('Estoque', 'estoque');
 ?>
@@ -61,8 +79,16 @@ gestaoInicio('Estoque', 'estoque');
             <option value="inativos" <?= $filtro === 'inativos' ? 'selected' : '' ?>>Desativados</option>
         </select>
     </label>
+    <input type="hidden" name="categoria" value="<?= e($categoria) ?>">
     <button type="submit" class="btn btn-primary">Filtrar</button>
 </form>
+
+<nav class="filtro-categorias" aria-label="Filtrar por categoria">
+    <?php foreach ($opcoesCategoria as $valor => $rotulo): ?>
+        <?php $link = 'estoque.php?' . http_build_query(['categoria' => $valor, 'filtro' => $filtro, 'busca' => $busca]); ?>
+        <a href="<?= e($link) ?>" class="btn btn-outline<?= $categoria === (string) $valor ? ' ativo' : '' ?>"<?= $categoria === (string) $valor ? ' aria-current="true"' : '' ?>><?= e($rotulo) ?></a>
+    <?php endforeach; ?>
+</nav>
 
 <section class="painel">
     <?php if (empty($itens)): ?>

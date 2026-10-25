@@ -42,7 +42,7 @@ if (count($result) > 0) {
 
                 <div class="card-body d-flex align-items-center gap-3">
 
-                    <img src="../<?= htmlspecialchars($row['foto_perfil']) ?>" class="rounded-circle" width="50" height="50"
+                    <img src="../<?= htmlspecialchars($profile_user['foto_perfil'] ?? 'image/semPerfil.png') ?>" class="rounded-circle" width="50" height="50"
                         alt="Foto de perfil">
 
                     <div class="flex-grow-1">
