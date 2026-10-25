@@ -28,13 +28,19 @@ $tipos = [
 </head>
 
 <body>
+
     <div class="container instituicoes-pagina">
+        <a href="../feed.php" class="btn-voltar"><span class="btn-voltar__icone" aria-hidden="true">←</span> Voltar para
+            o feed</a>
         <div class="instituicoes-topo">
             <h1>Instituições de apoio perto de você</h1>
-            <p>Creches, ONGs, CRAS e escolas públicas de educação infantil, ordenadas pela distância do seu endereço.</p>
+            <p>Creches, ONGs, CRAS e escolas públicas de educação infantil, ordenadas pela distância do seu endereço.
+            </p>
             <div class="localizacao" id="localizacao">
-                <p class="localizacao-texto" id="localizacao-texto" role="status">Ordenado pelo endereço do seu cadastro.</p>
-                <button type="button" class="btn btn-primary localizacao-botao" id="localizacao-botao">Usar minha localização</button>
+                <p class="localizacao-texto" id="localizacao-texto" role="status">Ordenado pelo endereço do seu
+                    cadastro.</p>
+                <button type="button" class="btn btn-primary localizacao-botao" id="localizacao-botao">Usar minha
+                    localização</button>
             </div>
         </div>
 

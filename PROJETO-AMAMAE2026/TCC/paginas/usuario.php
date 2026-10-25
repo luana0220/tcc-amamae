@@ -149,12 +149,13 @@ $show_message_button = !$is_own_profile &&
 
 <body>
     <div class="navbar">
-        <a href="../feed.php">
+        <a href="../feed.php" title="Ir para o feed">
             <img src="../image/iconn.png" alt="Logo do site" class="Logo">
         </a>
     </div>
 
     <div class="main-container">
+        <a href="../feed.php" class="btn-voltar" title="Voltar para o feed"><span class="btn-voltar__icone" aria-hidden="true">←</span> Voltar para o feed</a>
         <div class="profile-header">
             <div class="profile-image-container">
                 <img id="imgPerfil" class="profile-image"

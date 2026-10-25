@@ -39,6 +39,7 @@ function previewImages(input) {
             const img = document.createElement('img');
             img.src = e.target.result;
             img.className = 'preview-thumb';
+            img.alt = "Imagem da doação";
             preview.appendChild(img);
         };
         reader.readAsDataURL(file);

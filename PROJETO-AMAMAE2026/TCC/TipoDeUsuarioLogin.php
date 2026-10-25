@@ -28,19 +28,19 @@
         <div class="container-selecao">
             <div class="card" style="width: 18rem;">
                 <div class="card-header">
-                    <a href="login.php?tipo=mae" class="btn btnTipoUser">Sou uma Mamãe!</a>
+                    <a href="login.php?tipo=mae" class="btn btnTipoUser" title="Ir para o login da mamãe">Sou uma Mamãe!</a>
                 </div>
                 <img src="image/download.jpg" class="card-img-top" alt="imagem mamãe">
             </div>
             <div class="card" style="width: 18rem;">
                 <div class="card-header">
-                    <a href="login.php?tipo=doador" class="btn btnTipoUser">Sou um Doador!</a>
+                    <a href="login.php?tipo=doador" class="btn btnTipoUser" title="Ir para o login do doador">Sou um Doador!</a>
                 </div>
                 <img src="image/download.jpg" class="card-img-top" alt="imagem doador">
             </div>
             <div class="card" style="width: 18rem;">
                 <div class="card-header">
-                    <a href="login.php?tipo=ong" class="btn btnTipoUser">Sou uma ONG!</a>
+                    <a href="login.php?tipo=ong" class="btn btnTipoUser" title="Ir para o login da ONG">Sou uma ONG!</a>
                 </div>
                 <img src="image/download.jpg" class="card-img-top" alt="imagem ong">
             </div>

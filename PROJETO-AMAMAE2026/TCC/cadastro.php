@@ -31,7 +31,7 @@ unset($_SESSION['dados_cadastro']);
 <body>
     <div class="voltar">
         <a href="home.html" class="btn-home" title="Voltar para home">
-            <img src="image/home.png" width="60" height="60">
+            <img src="image/home.png" width="60" height="60" alt="Imagem 'home' do site">
         </a>
     </div>
    <div class="containerCadastro">
@@ -39,7 +39,7 @@ unset($_SESSION['dados_cadastro']);
             <h4>Conecte-se conosco, ONG!</h4>
             <p>Cadastre-se com seus dados e participe de nosso projeto.</p>
             <small>Já possui uma conta cadastrada? <br>
-                <a href="login.php" class="btn btn-primary btnLogin">Faça o Login</a>
+                <a href="login.php" class="btn btn-primary btnLogin" title="Ir para a página de login">Faça o Login</a>
             </small>
         </div>
         <div class="cadastro">

@@ -120,10 +120,12 @@ if ($destinatario_id) {
 
 <body>
     <div class="navbar">
-        <a href="../feed.php">
+        <a href="../feed.php" title="Ir para o feed">
             <img src="../image/iconn.png" alt="Logo do site" class="Logo">
         </a>
+        
     </div>
+    
     <div class="chat-wrapper">
         <div class="conversas">
             <ul>
@@ -132,12 +134,12 @@ if ($destinatario_id) {
                     ?>
                     <li class="conversa-item">
                         <div class="usuario-img">
-                            <a href="usuario.php?id=<?= $outroId ?>">
+                            <a href="usuario.php?id=<?= $outroId ?>" title="Ver este perfil>
                                 <img class="Usuario" src="../<?= htmlspecialchars($c['foto_perfil'] ?? 'image/perfil.png') ?>"
                                     alt="Foto de perfil">
                             </a>
                         </div>
-                        <a href="?id=<?= $outroId ?>" class="conteudo-conversa">
+                        <a href="?id=<?= $outroId ?>" class="conteudo-conversa" title="Ver conversas">
                             <strong><?= htmlspecialchars($c['nome']) ?> (<?= $c['tipo'] ?>)</strong>
                             <?php if (!empty($c['nova'])): ?>
                                 <span>Nova conversa</span>
@@ -153,7 +155,8 @@ if ($destinatario_id) {
             <?php if ($destinatario_id): ?>
                 <div class="chat-cabecalho">
                     <?php if ($destinatario): ?>
-                        <a href="usuario.php?id=<?= (int) $destinatario['id'] ?>" class="chat-cabecalho-perfil">
+                        
+                        <a href="usuario.php?id=<?= (int) $destinatario['id'] ?>" class="chat-cabecalho-perfil" title="Ver perfil">
                             <img class="Usuario" src="../<?= htmlspecialchars($destinatario['foto_perfil'] ?? 'image/perfil.png') ?>"
                                 alt="Foto de perfil de <?= htmlspecialchars($destinatario['nome'] ?? 'Usuário') ?>">
                             <span class="chat-cabecalho-info">

@@ -17,11 +17,12 @@ exigirLogin();
 
 <body>
     <div class="navbar">
-        <a href="../feed.php">
+        <a href="../feed.php" title="Ir para o feed">
         <img src="../image/iconn.png" alt="Logo do site" class="Logo">
         </a>
     </div>
     <div class="main-container">
+         <a href="../feed.php" class="btn-voltar" title="Voltar feed"><span class="btn-voltar__icone" aria-hidden="true">←</span> Voltar para o feed</a>
         <div class="container">
             <h1>Notificações</h1>
         </div>

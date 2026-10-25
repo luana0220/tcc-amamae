@@ -46,7 +46,7 @@ if (isset($_SESSION['usuario_logado']) && $_SESSION['usuario_logado'] === true) 
             <h4>Seja Bem-Vindo!</h4>
             <p>Faça Login em sua conta para continuar seu trajeto.</p>
             <small>Ainda não possui uma conta cadastrada? <br>
-                <a href="../cadastro_doador.php" class="btn btn-primary btnCad">Faça se cadastro</a>
+                <a href="../cadastro_doador.php" class="btn btn-primary btnCad" title="Fazer cadastro">Faça se cadastro</a>
             </small>
         </div>
        

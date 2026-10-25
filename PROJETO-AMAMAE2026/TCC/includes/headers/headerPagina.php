@@ -33,22 +33,23 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
         <div class="navHeader">
             <div class="ladoEsquerdo">
-                <a href="../feed.php">
+                <a href="../feed.php" title="Ir para o feed">
                     <img src="../image/iconn.png" alt="Logo do site" id="icon">
                 </a>
                 <?php if ($paginaAtual === "feed" && $usuario['tipo'] === 'mae'): ?>
-                    <a class="navlink" href="instituicoesApoio.php">
+                    <a class="navlink" href="instituicoesApoio.php" title="Ver instituições de apoio">
                         Ver instituições de apoio
                     </a>
                 <?php elseif ($usuario['tipo'] === 'ong'): ?>
-                    <a class="navlink" href="dashboard.php">
+                    <a class="navlink" href="dashboard.php" title="Ir para o dashboard">
                         Dashboard
                     </a>
                 <?php endif; ?>
+                
             </div>
 
             <div class="perfil">
-                <a href="paginas/usuario.php">
+                <a href="paginas/usuario.php" title="Ir para o perfil">
                     <img class="Usuario"
                         src="../<?= htmlspecialchars($usuario['foto_perfil'] ?? '/image/perfil.png') ?>"
                         alt="Foto do usuário">
@@ -59,7 +60,7 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
             <div class="ladoPesquisa">
                 <?php if ($paginaAtual !== "pesquisar"): ?>
                     <button class="botao">
-                        <a href="pesquisar.php">
+                        <a href="pesquisar.php" title="Pesquisar perfis">
                             <img class="icone" src="../image/search.png" alt="icone pesquisar">
 
                         </a>
@@ -70,7 +71,7 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
                 <?php if ($paginaAtual !== "notificacoes"): ?>
                     <button class="botao">
 
-                        <a href="notificacoes.php">
+                        <a href="notificacoes.php" title="Ver notificações">
                             <img class="icone" src="../image/notificacoes.png" alt="icone notificacoes">
                             <span id="badge-notificacoes" class="badge" style="display: none;">0</span>
                         </a>
@@ -78,14 +79,14 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
                 <?php endif; ?>
                 <?php if ($paginaAtual !== "mensagens"): ?>
                     <button class="botao">
-                        <a href="mensagens.php">
+                        <a href="mensagens.php" title="Ver mensagens">
                             <img class="icone" src="../image/chat.png" alt="icone mensagem">
                         </a>
                     </button>
                 <?php endif; ?>
                 <?php if ($paginaAtual !== "configuracoes"): ?>
                     <button class="botao">
-                        <a href="configuracoes.php">
+                        <a href="configuracoes.php" title="Ir para as configuracões">
                             <img class="icone" src="../image/settings.png" alt="icone configuracao">
                         </a>
                     </button>

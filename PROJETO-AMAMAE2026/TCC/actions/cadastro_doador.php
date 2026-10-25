@@ -37,7 +37,7 @@ unset($_SESSION['dados_cadastro']);
                 <h4>Conecte-se conosco, Doador!</h4>
                 <p>Cadastre-se com seus dados e participe de nosso projeto.</p>
                 <small>Já possui uma conta cadastrada? <br>
-                    <a href="logins/login_doador.php" class="btn btn-primary btnLogin">Faça o Login</a>
+                    <a href="logins/login_doador.php" class="btn btn-primary btnLogin" title="Fazer login">Faça o Login</a>
                 </small>
             </div>
             <div class="cadastro">
