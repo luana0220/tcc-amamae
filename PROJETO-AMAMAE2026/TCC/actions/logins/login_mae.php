@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../includes/csrf.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -79,6 +80,8 @@ if (isset($_SESSION['usuario_logado'])) {
                 <?php endif; ?>
 
                 <form action="../processarLogin_CPF.php" method="POST">
+    <?= csrf_campo() ?>
+                    <?= csrf_campo() ?>
                     <div class="mb-3">
                         <label for="cpf" class="form-label">CPF</label>
                         <input type="text" placeholder="CPF" class="form-control" id="cpf" name="cpf"

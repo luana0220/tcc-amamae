@@ -52,6 +52,8 @@ try {
     echo json_encode($posts);
 
 } catch (Exception $e) {
-    echo json_encode(['error' => $e->getMessage()]);
+    error_log('Erro em api_perfil.php: ' . $e->getMessage());
+    http_response_code(500);
+    echo json_encode(['error' => 'Não foi possível carregar os dados agora.']);
 }
 ?>

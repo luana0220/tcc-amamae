@@ -1,9 +1,12 @@
+<?php require_once __DIR__ . '/csrf.php';
+ ?>
 <style>
     .formulario-overlay {
         display: none;
     }
 </style>
 <form id="doadorForm" action="actions/enviar_email_ong.php" method="POST" class="overlay">
+    <?= csrf_campo() ?>
     <input type="hidden" name="post_id" id="doador_post_id">
 
     <div id="form-doador" class="formulario-overlay">

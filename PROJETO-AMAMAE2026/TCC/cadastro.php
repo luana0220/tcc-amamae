@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/includes/csrf.php';
+
 if(session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -71,6 +73,7 @@ unset($_SESSION['dados_cadastro']);
                 <?php endif; ?>
 
                <form action="actions/processarCadastro_CNPJ.php" method="POST">
+    <?= csrf_campo() ?>
                     <div class="mb-3">
                         <label for="cnpj" class="form-label">CNPJ</label>
                         <input type="text" placeholder="CNPJ" class="form-control" id="cnpj" name="cnpj"

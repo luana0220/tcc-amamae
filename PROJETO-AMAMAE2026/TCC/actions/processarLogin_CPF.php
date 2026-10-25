@@ -1,8 +1,11 @@
 <?php
 session_start();
 require_once '../config/conexao.php';
+require_once '../includes/csrf.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_exigir();
+
     $cpf = preg_replace('/\D/', '', $_POST['cpf']); //remove qualquer caracter que não seja número
     $senha = $_POST['senha']; 
     $erros = [];
@@ -39,7 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $erros[] = "CPF ou senha incorretos.";
             }
         } catch (PDOException $e) {
-            $erros[] = "Erro ao acessar o banco: " . $e->getMessage();
+            $erros[] = 'Não foi possível concluir o login agora. Tente novamente em instantes.';
+        error_log('Erro de banco no login (' . basename(__FILE__) . '): ' . $e->getMessage());
         }
     }
 

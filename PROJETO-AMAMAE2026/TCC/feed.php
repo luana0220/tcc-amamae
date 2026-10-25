@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/includes/csrf.php';
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -126,6 +128,7 @@ if (!$usuario) {
 <html lang="pt-BR">
 
 <head>
+    <?= csrf_meta() ?>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/base.css">
@@ -135,8 +138,7 @@ if (!$usuario) {
     <link rel="stylesheet" href="css/postagens.css">
     <link rel="stylesheet" href="css/postagens_carrossel.css">
     <!-- <link rel="stylesheet" href="css/preferencias.css"> -->
-
-
+    <link rel="icon" type="image/x-icon" href="image/heart.png">
     <script src="js/preferencias.js"></script>
 </head>
 <script>
@@ -207,43 +209,23 @@ if (!$usuario) {
             <div class="sidebar escondida" id="sidebar">
                 <div class="sidebar-header">
                     <h3>Mais Opções</h3>
-                    <button class="sidebar-close" id="sidebar-close">&times;</button>
+                    <button type="button" class="sidebar-close" id="sidebar-close">&times;</button>
                 </div>
                 <ul class="sidebar-menu">
-                    <?php if ($usuario['tipo'] !== 'mae'): ?>
-                        <li><button class="novaPostagem-btn" onclick="openNovaPostagem()">
-                                <svg class="icon" viewBox="0 0 24 24" fill="none">
-                                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8"
-                                        stroke-linecap="round" />
-                                </svg>
-                                Nova Postagem de Doação
-                            </button>
-                        </li>
-                    <?php endif; ?>
                     <?php if ($usuario['tipo'] === 'mae'): ?>
-                        <li>
-                            <a href="paginas/instituicoesApoio.php" class="link">
-                                <svg class="icon" viewBox="0 0 24 24" fill="none">
-                                    <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor"
-                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                                    <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8" />
-                                </svg>
-                                Instituições de apoio
-                            </a>
-                        </li>
+                        <li><a href="paginas/instituicoesApoio.php" class="link">Instituições de apoio</a></li>
+                    <?php elseif ($usuario['tipo'] === 'ong'): ?>
+                        <li><a href="paginas/dashboard.php" class="link">Dashboard</a></li>
+                        <li><button type="button" class="novaPostagem-btn" onclick="openNovaPostagem()">Nova Postagem de Doação</button></li>
+                    <?php elseif ($usuario['tipo'] === 'doador'): ?>
+                        <li><button type="button" class="novaPostagem-btn" onclick="openNovaPostagem()">Nova Postagem de Doação</button></li>
                     <?php endif; ?>
-                    <strong>
-                        <li class="logout"><strong>
-                                <a href="actions/logins/logout.php" class="link">
-                                    <svg class="icon" viewBox="0 0 24 24" fill="none">
-                                        <path d="M15 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2M10 8l-4 4 4 4M6 12h12"
-                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                            stroke-linejoin="round" />
-                                    </svg>
-                                    Sair
-                                </a>
-                        </li>
-                    </strong>
+                    <li class="logout">
+                        <form action="actions/logins/logout.php" method="POST">
+                            <?= csrf_campo() ?>
+                            <button type="submit" class="link">Sair</button>
+                        </form>
+                    </li>
                 </ul>
             </div>
 
@@ -284,6 +266,15 @@ if (!$usuario) {
             });
         </script>
     </div>
+    <script src="js/logout-seguro.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('nova_postagem') === '1' && typeof openNovaPostagem === 'function') {
+        openNovaPostagem();
+    }
+});
+</script>
 </body>
 
 </html>

@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once '../config/conexao.php';
+require_once '../includes/csrf.php';
 
 
 
@@ -19,7 +20,10 @@ if (!isset($_SESSION['usuario_id'])) {
     exit;
 }
 
+csrf_exigir();
+
 $post_id = $_POST['post_id'] ?? null;
+$itens = $_POST['itens'] ?? '';
 $quantidade = $_POST['quantidade'] ?? '';
 $observacoes = $_POST['observacoes'] ?? '';
 $tipo = $_POST['tipo'] ?? '';
@@ -30,6 +34,7 @@ $mensagem = $_POST['mensagem'] ?? '';
 $data_envio = date('d/m/Y');
 $hora_envio = date('H:i:s');
 
+$itens_html = htmlspecialchars($itens, ENT_QUOTES, 'UTF-8');
 $quantidade_html = htmlspecialchars($quantidade, ENT_QUOTES, 'UTF-8');
 $observacoes_html = htmlspecialchars($observacoes, ENT_QUOTES, 'UTF-8');
 $tipo_html = htmlspecialchars($tipo, ENT_QUOTES, 'UTF-8');
@@ -54,9 +59,6 @@ if (!$post) {
     echo "<p style='color:red; text-align:center;'>Post não encontrado.</p>";
     exit;
 }
-
-$itens = $post['descricao'];
-$itens_html = htmlspecialchars($itens, ENT_QUOTES, 'UTF-8');
 
 $stmt_user = $pdo->prepare("
     SELECT u.email, pf.nome 
@@ -100,7 +102,8 @@ try {
     $doacao_id = $pdo->lastInsertId();
 
 } catch (Exception $e) {
-    echo "<p style='color:red; text-align:center;'>Erro ao salvar doação: " . $e->getMessage() . "</p>";
+    error_log('Erro ao salvar doação (enviar_email_ong.php): ' . $e->getMessage());
+    echo "<p style='color:red; text-align:center;'>Não foi possível registrar a doação agora. Tente novamente em instantes.</p>";
     exit;
 }
 
@@ -119,7 +122,7 @@ if (!$user) {
 }
 
 $dadosSolicitacao = json_encode([
-    'item' => $post['descricao'],
+    'item' => $item,
     'quantidade' => $quantidade,
     'telefone_visivel' => $resposta === 'sim',
     'mensagem' => $mensagem,
@@ -127,7 +130,7 @@ $dadosSolicitacao = json_encode([
 
 $stmtSolicitacao = $pdo->prepare("
     INSERT INTO solicitacoes (post_id, usuario_id, tipo, dados, data_solicitacao)
-    VALUES (?, ?, 'doador', ?, NOW())
+    VALUES (?, ?, 'ong', ?, NOW())
 ");
 $stmtSolicitacao->execute([$post_id, $_SESSION['usuario_id'], $dadosSolicitacao]);
 $solicitacao_id = $pdo->lastInsertId();
@@ -162,7 +165,7 @@ $corpo = "
 
         <div class='doacao-info'>
             <h3> Itens para Doação:</h3>
-            <p><b>Itens:</b> $itens_html</p>
+            <p><b>Itens:</b> $itens</p>
             <p><b>Quantidade:</b> $quantidade</p>
             " . ($observacoes ? "<p><b>Observações:</b> $observacoes</p>" : "") . "
             <p><b>Tipo de recebimento:</b> $tipo</p>
@@ -208,13 +211,11 @@ try {
         $mail->send();
     }
 
-    $_SESSION['aviso_feed'] = 'Aviso de doação enviado com sucesso!';
-    header("Location: ../feed.php");
+    header("Location: ../feed.php?status=success");
     exit;
 
 } catch (Exception $e) {
-    $_SESSION['aviso_feed'] = 'Aviso de doação enviado com sucesso!';
-    header("Location: ../feed.php");
+    header("Location: ../feed.php?status=success");
     exit;
 }
 ?>

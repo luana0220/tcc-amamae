@@ -1,8 +1,8 @@
 <?php
-require '../config/conexao.php';
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/../../config/conexao.php';
+require_once __DIR__ . '/../autenticarUsuario.php';
+require_once __DIR__ . '/../csrf.php';
+exigirLogin();
 $usuario_id = $_SESSION['usuario_id'];
 
 $sql = "SELECT u.email, u.tipo, p.nome, p.telefone, p.cidade, p.estado, p.foto_perfil, p.descricao, p.latitude, p.longitude
@@ -12,8 +12,7 @@ $sql = "SELECT u.email, u.tipo, p.nome, p.telefone, p.cidade, p.estado, p.foto_p
 $stmt = $pdo->prepare($sql);
 $stmt->execute(['usuario_id' => $usuario_id]);
 $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
-
-
+$paginaAtual = $paginaAtual ?? '';
 ?>
 <html>
 
@@ -49,11 +48,13 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
             </div>
 
             <div class="perfil">
-              <a href="<?= $paginaAtual === 'instituicoes' ? 'usuario.php' : 'paginas/usuario.php' ?>" title="Ir para o perfil">
-                    <img class="Usuario"
-                        src="../<?= htmlspecialchars($profile_user['foto_perfil'] ?? 'image/semPerfil.png') ?>"
-                        alt="Foto do usuário">
-                </a>
+                <?php if ($paginaAtual !== 'usuario'): ?>
+                    <a href="usuario.php" title="Ir para o perfil">
+                        <img class="Usuario"
+                            src="../<?= htmlspecialchars($usuario['foto_perfil'] ?? 'image/semPerfil.png') ?>"
+                            alt="Foto do usuário">
+                    </a>
+                <?php endif; ?>
             </div>
         </div>
         <div class="icones">
@@ -98,5 +99,43 @@ $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
         </div>
     </header>
 </body>
- <script src="../js/notificacoes-badge.js"></script>
+
+<div class="sidebar escondida" id="sidebar">
+    <div class="sidebar-header">
+        <h3>Mais Opções</h3>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Fechar menu">&times;</button>
+    </div>
+    <ul class="sidebar-menu">
+        <?php if (($usuario['tipo'] ?? '') === 'mae'): ?>
+            <li><a href="instituicoesApoio.php" class="link" title="Ver instituições de apoio">Instituições de apoio</a></li>
+        <?php elseif (($usuario['tipo'] ?? '') === 'ong'): ?>
+            <li><a href="dashboard.php" class="link" title="Ir para o dashboard">Dashboard</a></li>
+            <li><button type="button" class="novaPostagem-btn" onclick="window.location.href='../feed.php?nova_postagem=1'">Nova Postagem de Doação</button></li>
+        <?php elseif (($usuario['tipo'] ?? '') === 'doador'): ?>
+            <li><button type="button" class="novaPostagem-btn" onclick="window.location.href='../feed.php?nova_postagem=1'">Nova Postagem de Doação</button></li>
+        <?php endif; ?>
+        <li class="logout">
+            <form action="../actions/logins/logout.php" method="POST">
+                <?= csrf_campo() ?>
+                <button type="submit" class="link" title="Sair">Sair</button>
+            </form>
+        </li>
+    </ul>
+</div>
+<script>
+(function () {
+    const abrir = document.getElementById('btn-mais');
+    const sidebar = document.getElementById('sidebar');
+    const fechar = document.getElementById('sidebar-close');
+    if (!abrir || !sidebar) return;
+    const abrirMenu = () => { sidebar.classList.remove('escondida'); abrir.setAttribute('aria-expanded', 'true'); };
+    const fecharMenu = () => { sidebar.classList.add('escondida'); abrir.setAttribute('aria-expanded', 'false'); };
+    abrir.setAttribute('aria-expanded', 'false');
+    abrir.addEventListener('click', abrirMenu);
+    if (fechar) fechar.addEventListener('click', fecharMenu);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenu(); });
+    document.addEventListener('click', e => { if (!sidebar.contains(e.target) && !abrir.contains(e.target)) fecharMenu(); });
+})();
+</script>
+ <script src="../js/badgeNotificacoes.js"></script>
 </html>

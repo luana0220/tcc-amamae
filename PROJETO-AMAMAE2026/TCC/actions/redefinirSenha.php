@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 
 session_start();
 
@@ -24,6 +25,8 @@ if (!isset($_SESSION['codigo_verificado']) || $_SESSION['codigo_verificado'] !==
         <div class="card shadow-sm p-4">
             <h2>Redefinir senha</h2>
             <form action="salvarNovaSenha.php" method="POST">
+    <?= csrf_campo() ?>
+                <?= csrf_campo() ?>
                 <div class="mb-3">
                     <label for="senha" class="form-label">Nova senha</label>
                     <input type="password" name="senha" id="senha" class="form-control" required>

@@ -1,3 +1,5 @@
+<?php require_once __DIR__ . '/csrf.php';
+ ?>
 
 
 <style>
@@ -6,6 +8,7 @@
     }
 </style>
 <form id="ongForm" action="actions/enviar_email_doador.php" method="POST" class="overlay">
+    <?= csrf_campo() ?>
     <input type="hidden" name="post_id" id="ong_post_id">
     
     <div id="form-ong" class="formulario-overlay">

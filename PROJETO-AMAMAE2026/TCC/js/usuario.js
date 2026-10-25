@@ -215,7 +215,8 @@ function ativarBotoesApagar() {
                     {
                         method: 'POST',
                         headers: {
-                            'Content-Type': 'application/json'
+                            'Content-Type': 'application/json',
+                            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content || ''
                         },
                         body: JSON.stringify({
                             post_id: postId
@@ -284,7 +285,7 @@ function gerarMeusPosts(posts) {
     if (posts.length === 0) {
         container.innerHTML = `
             <div class="sem-posts">
-                Você ainda não possui nenhuma postagem.
+                ${isOwnProfile ? 'Você ainda não possui nenhuma publicação.' : 'Este perfil ainda não possui nenhuma publicação.'}
             </div>
         `;
         return;
@@ -355,7 +356,7 @@ function gerarMeusPosts(posts) {
             <div class="doacao-header">
 
                 <span class="info nome">
-                    <strong>Meu post</strong>
+                    <strong>${isOwnProfile ? 'Sua publicação' : escaparHTML(profileName)}</strong>
                 </span>
 
                 <span class="info tipo">
@@ -455,18 +456,17 @@ function gerarMeusPosts(posts) {
             </div>
 
 
+            ${isOwnProfile ? `
             <!-- Apagar -->
-            <div class="d-flex justify-content-center mt-3">
-
+            <div class="post-acoes-proprietario d-flex justify-content-center mt-3">
                 <button
                     type="button"
                     class="btn btn-danger btn-apagar-post"
                     data-post-id="${post.id}"
                 >
-                    Apagar post
+                    Excluir publicação
                 </button>
-
-            </div>
+            </div>` : ''}
 
         </div>
 
@@ -474,5 +474,7 @@ function gerarMeusPosts(posts) {
     });
 
     ativarCarrosseisMeusPosts();
-    ativarBotoesApagar();
+    if (isOwnProfile) {
+        ativarBotoesApagar();
+    }
 }

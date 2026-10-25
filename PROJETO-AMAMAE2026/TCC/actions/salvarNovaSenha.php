@@ -3,7 +3,10 @@
 session_start();
 
 require_once '../config/conexao.php';
+require_once '../includes/csrf.php';
 
+
+csrf_exigir();
 
 //verifica se o código foi validado
 if (

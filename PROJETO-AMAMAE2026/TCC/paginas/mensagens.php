@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -110,6 +112,7 @@ if ($destinatario_id) {
 <html lang="pt-BR">
 
 <head>
+    <?= csrf_meta() ?>
     <meta charset="UTF-8">
     <script src="../js/preferencias.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -117,15 +120,14 @@ if ($destinatario_id) {
     <link rel="icon" type="image/x-icon" href="../image/heart.png">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/mensagens.css">
+    <link rel="stylesheet" href="../css/header.css">
 </head>
 
 <body>
-    <div class="navbar">
-        <a href="../feed.php" title="Ir para o feed">
-            <img src="../image/iconn.png" alt="Logo do site" class="Logo">
-        </a>
-        
-    </div>
+    <?php
+    $paginaAtual = 'mensagens';
+    require __DIR__ . '/../includes/headers/headerPagina.php';
+    ?>
     
     <div class="chat-wrapper">
         <div class="conversas">
@@ -214,7 +216,7 @@ if ($destinatario_id) {
             chatForm.addEventListener('submit', async function (e) {
                 e.preventDefault();
                 let formData = new FormData(this);
-                let res = await fetch('../actions/enviar_mensagem.php', { method: 'POST', body: formData });
+                let res = await fetch('../actions/enviar_mensagem.php', { method: 'POST', headers: { 'X-CSRF-Token': document.querySelector('meta[name=\"csrf-token\"]')?.content || '' }, body: formData });
                 let text = await res.text();
 
                 if (text === 'ok') {

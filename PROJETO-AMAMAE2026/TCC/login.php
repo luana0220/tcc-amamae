@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/includes/csrf.php';
+
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -112,6 +114,7 @@ $titulos = [
                 <?php endif; ?>
 
                 <form action="actions/processarLogin.php" method="POST">
+    <?= csrf_campo() ?>
                     <input type="hidden" name="tipo" value="<?= htmlspecialchars($tipoLogin) ?>">
                     <div class="mb-3">
                         <label for="documento" class="form-label">

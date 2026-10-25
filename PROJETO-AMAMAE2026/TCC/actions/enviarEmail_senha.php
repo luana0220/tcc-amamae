@@ -5,6 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 
 require_once '../config/conexao.php';
+require_once '../includes/csrf.php';
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -19,6 +20,8 @@ $dotenv->load();
 //     echo "<p style='color:red; text-align:center;'>Usuário não logado.</p>";
 //     exit;
 // }
+
+csrf_exigir();
 
 $email = $_POST['email'] ?? '';
 
@@ -164,5 +167,6 @@ try {
     header("Location: verificarCodigo.php");
     exit;
 } catch (Exception $e) {
-    echo "Erro ao enviar o e-mail: " . $mail->ErrorInfo;
+    error_log('Erro ao enviar e-mail de recuperação: ' . $mail->ErrorInfo);
+    echo "Não foi possível enviar o e-mail agora. Tente novamente em instantes.";
 } ?>

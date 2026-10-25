@@ -4,11 +4,14 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once '../config/conexao.php';
+require_once '../includes/csrf.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: ../login.php");
     exit;
 }
+
+csrf_exigir();
 
 $tipoUsuario = $_POST['tipo'] ?? '';
 $documento = preg_replace('/\D/', '', $_POST['documento'] ?? ''); //tira qualquer caractere que não seja número
@@ -58,7 +61,8 @@ if (empty($erros)) {
         }
         $erros[] = ($tipoUsuario === 'ong' ? 'CNPJ' : 'CPF') . " ou senha incorretos.";
     } catch (PDOException $e) {
-        $erros[] = "Erro ao acessar o banco: " . $e->getMessage();
+        $erros[] = 'Não foi possível concluir o login agora. Tente novamente em instantes.';
+        error_log('Erro de banco no login (' . basename(__FILE__) . '): ' . $e->getMessage());
     }
 }
 $_SESSION['erros_login'] = $erros;

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 session_start();
 
 $erros = isset($_SESSION['erros_cadastro']) ? $_SESSION['erros_cadastro'] : [];
@@ -70,6 +71,7 @@ unset($_SESSION['dados_cadastro']);
                     <?php endif; ?>
 
                     <form action="processarCadastro_CPF.php" method="POST">
+                        <?= csrf_campo() ?>
                         <input type="hidden" name="tipo" value="doador">
 
                         <div class="mb-3">

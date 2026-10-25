@@ -5,8 +5,10 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once '../config/conexao.php';
 require_once '../includes/autenticarUsuario.php';
+require_once '../includes/csrf.php';
 
 exigirLogin();
+csrf_exigir('json');
 
 $usuario_id = $_SESSION['usuario_id'];
 

@@ -1,20 +1,29 @@
 <?php
 session_start();
 require_once '../config/conexao.php';
+require_once '../includes/csrf.php';
+require_once '../includes/upload_imagem.php';
 
 if (!isset($_SESSION['usuario_id']))
     exit;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['fotoPerfil'])) {
-    $arquivo = $_FILES['fotoPerfil'];
-    $ext = strtolower(pathinfo($arquivo['name'], PATHINFO_EXTENSION));
+    csrf_exigir();
 
-    if ($ext !== 'jpg' && $ext !== 'jpeg')
+    $arquivo = $_FILES['fotoPerfil'];
+
+    // confere o CONTEÚDO do arquivo (e o tamanho), não só o nome que o navegador mandou
+    $validacao = upload_imagem_validar($arquivo);
+    if (!$validacao['ok'])
+        die($validacao['erro']);
+    if ($validacao['mime'] !== 'image/jpeg')
         die("Apenas JPG permitido.");
 
     $tamanho = 150;
 
     $imagem = imagecreatefromjpeg($arquivo['tmp_name']);
+    if ($imagem === false)
+        die("Não foi possível processar a imagem.");
     $largura = imagesx($imagem);
     $altura = imagesy($imagem);
     $min = min($largura, $altura);

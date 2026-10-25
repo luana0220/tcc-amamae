@@ -1,10 +1,13 @@
 <?php
 session_start();
 require '../config/conexao.php';
+require_once '../includes/csrf.php';
 
 if (!isset($_SESSION['usuario_id'])) {
     exit("Não autenticado");
 }
+
+csrf_exigir('json');
 
 $usuario_id = $_SESSION['usuario_id'];
 

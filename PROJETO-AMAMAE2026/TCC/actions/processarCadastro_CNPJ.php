@@ -1,12 +1,12 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
 
 require_once '../config/conexao.php';
+require_once '../includes/csrf.php';
 require_once 'geocode.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_exigir();
+
     $email = trim($_POST['email']);
     $cnpj = preg_replace('/\D/', '', $_POST['cnpj']);
     $senha = $_POST['senha'];

@@ -31,6 +31,8 @@ $doacoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minhas Doações - Amamae</title>
     <link rel="icon" type="image/x-icon" href="../image/heart.png">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/configuracoes.css">
 </head>
@@ -40,16 +42,19 @@ $doacoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <img src="../image/iconn.png" alt="Logo do site" class="Logo">
     </div>
 
+
+
     <div class="barra-esquerda">
         <ul class="menu-lista">
-            <li><strong><a href="../feed.php" title="Ir para o feed"><img src="image/homeWhite.png" alt="Página Inicial"
-                            class="menu-icon">Página Inicial</a></li></strong>
-            <li><strong><a href="explorar.php" title="Pesquisar perfis"><img src="image/lupa.png" style="height: 30px; width: 30px;"
-                            alt="Explorar" class="menu-icon">Explorar</a></li></strong>
-            <li><strong><a href="notificacoes.php" title="Ver notificações"><img src="image/notificacoes.png" alt="Notificações"
-                            class="menu-icon">Notificações</a></li></strong>
-            <li><strong><a href="mensagens.php" title="Ir para o chat"><img src="image/mensagens.png" alt="Mensagens"
-                            class="menu-icon">Mensagens</a></li></strong>
+            <li><strong><a href="../feed.php" title="Ir para o feed">
+                        <<i class="bi bi-house-door"></i> Página Inicial
+                    </a></li></strong>
+            <li><strong><a href="pesquisar.php" title="Pesquisar perfis"><i class="bi bi-compass"></i> Explorar</a></li>
+            </strong>
+            <li><strong><a href="notificacoes.php" title="Ver notificações"><i class="bi bi-bell"></i> Notificações</a>
+            </li></strong>
+            <li><strong><a href="mensagens.php" title="Ir para o chat"><i class="bi bi-chat-dots"></i> Mensagens</a>
+            </li></strong>
         </ul>
     </div>
 

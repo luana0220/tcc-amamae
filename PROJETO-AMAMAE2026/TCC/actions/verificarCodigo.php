@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 //verifica se a sessão já foi iniciada, se não tiver sido o programa inicia a sessao
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -49,6 +50,8 @@ if ($_SESSION['tentativas_codigo'] >= 5) {
 
 //pega apenas as requisições via POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_exigir();
+
     $digitos = $_POST['codigo'] ?? [];
 
     if (count($digitos) != 6) {
@@ -122,6 +125,8 @@ $restantes = 5 - $_SESSION['tentativas_codigo'];
             </div>
 
             <form method="POST">
+    <?= csrf_campo() ?>
+                <?= csrf_campo() ?>
 
                 <div class="codigo-container">
 

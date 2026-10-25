@@ -1,12 +1,16 @@
 <?php
 
 require '../config/conexao.php';
+require_once '../includes/autenticarUsuario.php';
+exigirLogin();
 
 if (isset($_POST['input'])) {
 
-    $input = $_POST['input'];
-
-    $query = "SELECT * FROM perfis WHERE nome LIKE :input";
+    $input = trim($_POST['input']);
+    $tipoAtual = $_SESSION['usuario_tipo'] ?? '';
+    $query = "SELECT p.* FROM perfis p JOIN usuarios u ON u.id = p.usuario_id WHERE p.nome LIKE :input";
+    if (in_array($tipoAtual, ['mae','doador'], true)) { $query .= " AND u.tipo = 'ong'"; }
+    $query .= " LIMIT 50";
     $stmt = $pdo->prepare($query);
     $stmt->execute(['input' => $input . '%']);
 
@@ -16,7 +20,7 @@ if (isset($_POST['input'])) {
         foreach ($result as $row) {
             ?>
             <div class="card mb-2 shadow-sm profile-card mt-3" style="cursor:pointer"
-                onclick="window.location.href='usuario.php?id=<?= $row['id'] ?>'">
+                onclick="window.location.href='usuario.php?id=<?= $row['usuario_id'] ?>'">
 
                 <div class="card-body d-flex align-items-center gap-3">
 

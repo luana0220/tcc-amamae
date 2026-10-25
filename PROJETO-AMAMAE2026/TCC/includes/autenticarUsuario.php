@@ -4,15 +4,14 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 //verifica se está logado
-if (!isset($_SESSION['usuario_id']) || $_SESSION['usuario_logado'] !== true) {
-    echo "<div class='alert alert-danger erros'><ul><li><p style='color:red; text-align:center;'>Você ainda não fez login.</p></li></ul></div>";
+if (!isset($_SESSION['usuario_id']) || ($_SESSION['usuario_logado'] ?? false) !== true) {
     header('Location: ../login.php');
     exit();
 }
 
 function exigirLogin(?array $tiposPermitidos = null): void
 {
-    if (!isset($_SESSION['usuario_id'])) {
+    if (!isset($_SESSION['usuario_id']) || ($_SESSION['usuario_logado'] ?? false) !== true) {
         header('Location: ../login.php');
         exit;
     }

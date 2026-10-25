@@ -1,17 +1,23 @@
 <?php
 session_start();
 require '../config/conexao.php';
+require_once '../includes/csrf.php';
 
 if (!isset($_SESSION['usuario_id'])) {
     exit('Não autenticado');
 }
 
-$remetente_id = $_SESSION['usuario_id'];
-$destinatario_id = $_POST['destinatario_id'] ?? null;
-$mensagem = trim($_POST['mensagem'] ?? '');
+csrf_exigir();
 
-if (!$destinatario_id || !$mensagem) {
+$remetente_id = (int) $_SESSION['usuario_id'];
+$destinatario_id = filter_var($_POST['destinatario_id'] ?? null, FILTER_VALIDATE_INT);
+$mensagem = trim((string) ($_POST['mensagem'] ?? ''));
+
+if (!$destinatario_id || $mensagem === '' || $destinatario_id === $remetente_id) {
     exit('Mensagem inválida');
+}
+if (mb_strlen($mensagem) > 2000) {
+    exit('Mensagem muito longa (máximo de 2000 caracteres).');
 }
 
 $stmt = $pdo->prepare("SELECT tipo FROM usuarios WHERE id = ?");
@@ -21,6 +27,10 @@ $remetenteTipo = $stmt->fetchColumn();
 $stmt = $pdo->prepare("SELECT tipo FROM usuarios WHERE id = ?");
 $stmt->execute([$destinatario_id]);
 $destinatarioTipo = $stmt->fetchColumn();
+
+if ($destinatarioTipo === false) {
+    exit('Destinatário não encontrado');
+}
 
 if (($remetenteTipo === 'mae' && $destinatarioTipo === 'doador') ||
     ($remetenteTipo === 'doador' && $destinatarioTipo === 'mae')) {

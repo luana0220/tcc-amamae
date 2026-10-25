@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -25,6 +26,8 @@ if (session_status() === PHP_SESSION_NONE) {
         <div class="card shadow-sm p-4">
             <h3>Insira o email vinculado a conta</h3>
             <form id="formulario" action="enviarEmail_senha.php" method="POST">
+    <?= csrf_campo() ?>
+                <?= csrf_campo() ?>
                 <div class="mb-3">
                     <label for="nome" class="form-label">Email cadastrado: </label>
                     <input id="nome" type="email" name="email" placeholder="Ex: josesilva@gmail.com"

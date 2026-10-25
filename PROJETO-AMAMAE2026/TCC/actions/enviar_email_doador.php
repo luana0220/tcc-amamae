@@ -3,6 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 require_once '../config/conexao.php';
+require_once '../includes/csrf.php';
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -24,7 +25,10 @@ if (($_SESSION['usuario_tipo'] ?? '') !== 'ong') {
     exit;
 }
 
+csrf_exigir();
+
 $post_id = $_POST['post_id'] ?? null;
+$item = htmlspecialchars($_POST['item'] ?? '', ENT_QUOTES, 'UTF-8');
 $quantidade = htmlspecialchars($_POST['quantidade'] ?? '', ENT_QUOTES, 'UTF-8');
 $resposta = $_POST['resposta'] ?? '';
 $mensagem = htmlspecialchars($_POST['mensagem'] ?? '', ENT_QUOTES, 'UTF-8');
@@ -37,7 +41,7 @@ if (!$post_id) {
 }
 
 $stmt = $pdo->prepare("
-    SELECT p.id, p.usuario_id, p.descricao, p.entrega, u.email, pf.nome AS autor_nome
+    SELECT p.id, p.usuario_id, p.descricao, u.email, pf.nome AS autor_nome
     FROM posts p
     JOIN usuarios u ON p.usuario_id = u.id
     LEFT JOIN perfis pf ON u.id = pf.usuario_id
@@ -65,32 +69,9 @@ if (!$user) {
     exit;
 }
 
-$item = htmlspecialchars($post['descricao'], ENT_QUOTES, 'UTF-8');
-
-$tiposEntrega = [
-    'consigo_entregar' => 'entregar',
-    'preciso_que_busquem' => 'recolher',
-];
-
-if (($_SESSION['usuario_tipo'] ?? '') === 'ong') {
-    $stmtDoacao = $pdo->prepare("
-        INSERT INTO doacoes (doador_id, ong_id, post_id, origem, itens_doacao, quantidade, observacoes, tipo, data_limite, status)
-        VALUES (?, ?, ?, 'ong', ?, ?, ?, ?, NULL, 'pendente')
-    ");
-    $stmtDoacao->execute([
-        $post['usuario_id'],
-        $_SESSION['usuario_id'],
-        $post_id,
-        $post['descricao'],
-        (int) ($_POST['quantidade'] ?? 0) ?: null,
-        trim($_POST['mensagem'] ?? '') !== '' ? trim($_POST['mensagem']) : null,
-        $tiposEntrega[$post['entrega'] ?? ''] ?? null,
-    ]);
-}
-
 //adiciona os dados das solicitações no banco de dados
 $dadosSolicitacao = json_encode([
-    'item' => $post['descricao'],
+    'item' => $item,
     'quantidade' => $quantidade,
     'telefone_visivel' => $resposta === 'sim',
     'mensagem' => $mensagem,
@@ -177,13 +158,11 @@ try {
         $mail->send();
     }
 
-    $_SESSION['aviso_feed'] = 'Solicitação enviada com sucesso!';
-    header("Location: ../feed.php");
+    header("Location: ../feed.php?status=success");
     exit;
 
 } catch (Exception $e) {
-    $_SESSION['aviso_feed'] = 'Solicitação enviada com sucesso!';
-    header("Location: ../feed.php");
+    header("Location: ../feed.php?status=success");
     exit;
 }
 ?>

@@ -1,3 +1,4 @@
+function tokenCsrf() { const m=document.querySelector('meta[name="csrf-token"]'); return m ? m.content : ''; }
 //maraca as notificações como lidas asssim que o usuário vê a página
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -52,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Marca tudo como lido agora que a pessoa está vendo a lista —
             // assim o contador do sininho zera ao sair desta página.
-            fetch('../actions/marcar_notificacoes.php', { method: 'POST' });
+            fetch('../actions/marcar_notificacoes.php', { method: 'POST', headers: { 'X-CSRF-Token': tokenCsrf() } });
         })
         .catch(err => {
             lista.innerHTML = '<li class="erro">Não foi possível carregar as notificações.</li>';

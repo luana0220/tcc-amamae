@@ -1,0 +1,25 @@
+Base: tcc-backup.zip enviado pelo usuário.
+
+Objetivo desta versão:
+- preservar estrutura e campos dos formulários;
+- preservar nomes existentes de classes/IDs/campos;
+- incorporar correções de segurança identificadas;
+- manter organização V3 das publicações anteriores no perfil;
+- padronizar disponibilidade do cabeçalho nas páginas principais;
+- ocultar o botão correspondente à página atual;
+- sidebar por perfil:
+  mãe: Instituições de apoio + Sair;
+  ONG: Dashboard + Nova Postagem de Doação + Sair;
+  doador: Nova Postagem de Doação + Sair.
+
+Segurança:
+- CSRF em ações mutáveis;
+- logout POST + CSRF;
+- validação segura de uploads;
+- autenticação/autorização no servidor;
+- bloqueio mãe <-> doador em perfil/mensagens;
+- tratamento de XSS nos pontos identificados;
+- configuração por .env e proteção de arquivos sensíveis;
+- endurecimento básico de sessão e headers Apache.
+
+O .env real não está incluído. Copie o seu .env local para a raiz do projeto.

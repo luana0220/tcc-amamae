@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/csrf.php';
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -11,6 +13,7 @@ $tipo = $_SESSION['usuario_tipo'];
     }
 </style>
 <form class="formNovaPostagem" id="formNovaPostagem" onsubmit="enviarNovaPostagem(event)" enctype="multipart/form-data">
+    <?= csrf_campo() ?>
     <div id="form-nova-postagem" class="formulario-overlay">
         <div id="formulario-content">
             <span class="fechar" onclick="closeNovaPostagem()">x</span>

@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
+
 require_once "../includes/autenticarUsuario.php";
 exigirLogin();
 ?>
@@ -6,6 +8,7 @@ exigirLogin();
 <html lang="pt-BR">
 
 <head>
+    <?= csrf_meta() ?>
     <meta charset="UTF-8">
     <script src="../js/preferencias.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,14 +16,14 @@ exigirLogin();
     <link rel="icon" type="image/x-icon" href="../image/heart.png">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/notificacoes.css">
+    <link rel="stylesheet" href="../css/header.css">
 </head>
 
 <body>
-    <div class="navbar">
-        <a href="../feed.php" title="Ir para o feed">
-        <img src="../image/iconn.png" alt="Logo do site" class="Logo">
-        </a>
-    </div>
+    <?php
+    $paginaAtual = 'notificacoes';
+    require __DIR__ . '/../includes/headers/headerPagina.php';
+    ?>
     <div class="main-container">
          <a href="../feed.php" class="btn-voltar" title="Voltar feed"><span class="btn-voltar__icone" aria-hidden="true">←</span> Voltar para o feed</a>
         <div class="container">

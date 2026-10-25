@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -49,6 +51,16 @@ $isMae = ($usuario['tipo'] === 'mae');
 
 $profile_user_id = isset($_GET['id']) ? intval($_GET['id']) : $_SESSION['usuario_id'];
 $is_own_profile = ($profile_user_id == $_SESSION['usuario_id']);
+
+// Regra de privacidade: mãe e doador não acessam diretamente o perfil um do outro.
+$stmtTipoPerfil = $pdo->prepare("SELECT tipo FROM usuarios WHERE id = ?");
+$stmtTipoPerfil->execute([$profile_user_id]);
+$tipoPerfilAlvo = $stmtTipoPerfil->fetchColumn();
+if (!$tipoPerfilAlvo) { http_response_code(404); exit('Usuário não encontrado.'); }
+if (!$is_own_profile && (($usuario['tipo'] === 'mae' && $tipoPerfilAlvo === 'doador') || ($usuario['tipo'] === 'doador' && $tipoPerfilAlvo === 'mae'))) {
+    http_response_code(403);
+    exit('Este perfil não está disponível para o seu tipo de conta.');
+}
 
 $sqlPostsUser = "
     SELECT 
@@ -122,6 +134,7 @@ $show_message_button = !$is_own_profile &&
 <html lang="pt-BR">
 
 <head>
+    <?= csrf_meta() ?>
     <meta charset="UTF-8">
     <script src="../js/preferencias.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -141,6 +154,7 @@ $show_message_button = !$is_own_profile &&
             }
         </style>
     <?php endif; ?>
+    <link rel="stylesheet" href="../css/header.css">
 </head>
 <script>
     const posts = <?= json_encode($postsUser) ?>;
@@ -148,11 +162,10 @@ $show_message_button = !$is_own_profile &&
 </script>
 
 <body>
-    <div class="navbar">
-        <a href="../feed.php" title="Ir para o feed">
-            <img src="../image/iconn.png" alt="Logo do site" class="Logo">
-        </a>
-    </div>
+    <?php
+    $paginaAtual = 'usuario';
+    require __DIR__ . '/../includes/headers/headerPagina.php';
+    ?>
 
     <div class="main-container">
         <a href="../feed.php" class="btn-voltar" title="Voltar para o feed"><span class="btn-voltar__icone" aria-hidden="true">←</span> Voltar para o feed</a>
@@ -171,6 +184,7 @@ $show_message_button = !$is_own_profile &&
                     <div class="profile-actions">
                         <form id="formFotoPerfil" enctype="multipart/form-data" method="post"
                             action="../actions/upload_foto.php">
+    <?= csrf_campo() ?>
                             <input type="file" id="fotoPerfil" name="fotoPerfil" accept="image/*" style="display:none" />
                             <button type="button" id="btnAlterarFoto" onclick="openAlterarFoto()">Alterar Foto</button>
                         </form>
@@ -220,6 +234,7 @@ $show_message_button = !$is_own_profile &&
 
                 <div id="containerEditarPerfil">
                     <form id="formEditarPerfil" method="post" action="editar_perfil.php">
+    <?= csrf_campo() ?>
                         <label>
                             Nome:
                             <input type="text" name="nome" value="<?= htmlspecialchars($usuario['nome'] ?? '') ?>" required>
@@ -256,6 +271,7 @@ $show_message_button = !$is_own_profile &&
         <?php else: ?>
             <div id="containerEditarPerfil">
                 <form id="formEditarPerfil" method="post" action="editar_perfil.php">
+    <?= csrf_campo() ?>
                     <label>
                         Nome:
                         <input type="text" name="nome" value="<?= htmlspecialchars($usuario['nome'] ?? '') ?>" required>
@@ -286,7 +302,14 @@ $show_message_button = !$is_own_profile &&
 
         <?php if ($show_posts): ?>
             <section class="postagens-anteriores">
-                <h2>Doações anteriores</h2>
+                <div class="postagens-cabecalho">
+                    <div>
+                        <span class="postagens-rotulo">PUBLICAÇÕES</span>
+                        <h2><?= $is_own_profile ? 'Minhas publicações' : 'Publicações de ' . htmlspecialchars($profile_user['nome'] ?? 'usuário') ?></h2>
+                        <p><?= $is_own_profile ? 'Suas publicações anteriores na plataforma.' : 'Publicações anteriores deste perfil.' ?></p>
+                    </div>
+                    <span class="postagens-total"><?= count($postsUser) ?> <?= count($postsUser) === 1 ? 'publicação' : 'publicações' ?></span>
+                </div>
                 <main id="meus-posts"></main>
                 <div id="sentinela"></div>
             </section>
@@ -301,6 +324,8 @@ $show_message_button = !$is_own_profile &&
     <script>
         const usuarioId = <?php echo $profile_user_id; ?>;
         const showPosts = <?php echo $show_posts ? 'true' : 'false'; ?>;
+        const isOwnProfile = <?= $is_own_profile ? 'true' : 'false' ?>;
+        const profileName = <?= json_encode($profile_user['nome'] ?? 'Usuário', JSON_UNESCAPED_UNICODE) ?>;
     </script>
     <script src="../js/usuario.js"></script>
     <script src="../js/preferencias.js"></script>

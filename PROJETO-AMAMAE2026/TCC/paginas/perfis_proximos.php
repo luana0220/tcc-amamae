@@ -11,7 +11,7 @@ exigirLogin();// qualquer usuário logado
 
 $usuario_id = $_SESSION['usuario_id'];
 
-$query_user = $pdo->prepare("SELECT cidade, estado FROM perfis WHERE id = :id");
+$query_user = $pdo->prepare("SELECT cidade, estado FROM perfis WHERE usuario_id = :id");
 $query_user->execute(['id' => $usuario_id]);
 $usuario = $query_user->fetch(PDO::FETCH_ASSOC);
 
@@ -19,15 +19,18 @@ $cidade_usuario = $usuario['cidade'];
 $estado_usuario = $usuario['estado'];
 
 $query = $pdo->prepare("
-    SELECT *, (cidade = :cidade_usuario) AS mesma_cidade
-    FROM perfis
-    WHERE estado = :estado_usuario AND id != :id_usuario
+    SELECT p.*, (p.cidade = :cidade_usuario) AS mesma_cidade
+    FROM perfis p
+    JOIN usuarios u ON u.id = p.usuario_id
+    WHERE p.estado = :estado_usuario AND p.usuario_id != :id_usuario
+      AND (:tipo_atual = 'ong' OR u.tipo = 'ong')
     ORDER BY mesma_cidade DESC, nome ASC
 ");
 $query->execute([
     'cidade_usuario' => $cidade_usuario,
     'estado_usuario' => $estado_usuario,
-    'id_usuario' => $usuario_id
+    'id_usuario' => $usuario_id,
+    'tipo_atual' => $_SESSION['usuario_tipo'] ?? ''
 ]);
 
 $result = $query->fetchAll(PDO::FETCH_ASSOC);
@@ -38,7 +41,7 @@ if (count($result) > 0) {
 
         <body>
             <div class="card mb-2 shadow-sm profile-card mt-3 border border-light" style="cursor:pointer"
-                onclick="window.location.href='usuario.php?id=<?= $row['id'] ?>'">
+                onclick="window.location.href='usuario.php?id=<?= $row['usuario_id'] ?>'">
 
                 <div class="card-body d-flex align-items-center gap-3">
 

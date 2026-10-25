@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -43,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p class="subtitulo">Escolha a opção que melhor representa sua intenção</p>
             
             <form method="POST" class="opcoes-doador">
+    <?= csrf_campo() ?>
                 <div class="opcao-item">
                     <input type="radio" name="tipo_doador" value="ajudar" id="ajudar" class="opcao-input">
                     <label for="ajudar" class="opcao-label">

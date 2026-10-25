@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../includes/csrf.php';
 session_start();
 session_unset();
 session_destroy();
@@ -84,6 +85,8 @@ if (isset($_SESSION['usuario_logado']) && $_SESSION['usuario_logado'] === true) 
                 <?php endif; ?>
 
                 <form action="../processarLogin_CPF.php" method="POST">
+    <?= csrf_campo() ?>
+                    <?= csrf_campo() ?>
                     <div class="mb-3">
                         <label for="cpf" class="form-label">CPF</label>
                         <input type="text" placeholder="CPF" class="form-control" id="cpf" name="cpf"
@@ -97,7 +100,7 @@ if (isset($_SESSION['usuario_logado']) && $_SESSION['usuario_logado'] === true) 
                     <input name="tipo" type="hidden" value="doador">
                     <button type="submit" class="btn w-100 text-white">ENTRAR</button>
                 </form>
-                <a href="recuperarSenha.php">Esqueci minha senha</a>
+                <a href="../recuperarSenha.php">Esqueci minha senha</a>
             </div>
         </div>
     </div>

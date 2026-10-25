@@ -1,8 +1,6 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
 require_once '../config/conexao.php';
+require_once '../includes/csrf.php';
 require_once 'geocode.php';
 
 function validarCPF($cpf)
@@ -30,6 +28,8 @@ function validarCPF($cpf)
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_exigir();
+
     $email = trim($_POST['email']);
     $cpf = preg_replace('/\D/', '', $_POST['cpf']);
     $senha = $_POST['senha'];
@@ -39,6 +39,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tipo = $_POST['tipo'];
     $nome = $_POST['nome'] ?? 'Nome não informado';
     $erros = [];
+
+    if (!in_array($tipo, ['mae', 'doador'], true)) {
+        $erros[] = 'Tipo de usuário inválido.';
+    }
 
     if (empty($email) || empty($cpf) || empty($senha) || empty($confirmar_senha) || empty($tipo) || empty($cidade) || empty($estado)) {
         $erros[] = "Todos os campos são obrigatórios.";

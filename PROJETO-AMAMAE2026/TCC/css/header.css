@@ -184,3 +184,15 @@ header {
         height: 23px;
     }
 }
+
+/* Menu lateral compartilhado pelo cabeçalho. Mantém as classes existentes. */
+.sidebar { position: fixed; top: 0; right: 0; height: 100vh; width: min(320px, 85vw); background: var(--branco); box-shadow: var(--sombra-lg); z-index: 1200; padding: 24px; transform: translateX(0); transition: transform .25s ease; overflow-y: auto; }
+.sidebar.escondida { transform: translateX(100%); }
+.sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.sidebar-close { border: none; background: var(--vinho-suave); color: var(--destaque); width: 36px; height: 36px; border-radius: 50%; font-size: 1.25rem; cursor: pointer; }
+.sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; padding-left: 0; }
+.sidebar-menu .link, .sidebar-menu .novaPostagem-btn { width: 100%; display: flex; align-items: center; gap: 10px; padding: 14px 12px; border: 0; border-radius: var(--raio-sm); background: transparent; color: var(--texto); font: inherit; font-weight: 500; font-size: .9375rem; text-align: left; text-decoration: none; cursor: pointer; }
+.sidebar-menu .link:hover, .sidebar-menu .novaPostagem-btn:hover { background: var(--vinho-suave); }
+.sidebar-menu .logout .link { color: var(--perigo); }
+.sidebar-menu .logout .link:hover { background: var(--perigo-bg); }
+.sidebar-menu form { margin: 0; }

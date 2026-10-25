@@ -1,3 +1,4 @@
+function tokenCsrf() { const m=document.querySelector('meta[name="csrf-token"]'); return m ? m.content : ''; }
 document.addEventListener('DOMContentLoaded', () => {
     const infoTipo = document.getElementById('tipo-postagem-info');
     const hiddenTipo = document.getElementById('tipo-postagem-hidden'); //tipo de post(ong / doador)
@@ -86,6 +87,7 @@ function enviarNovaPostagem(event) {
     // console.log('Vou enviar para:', 'actions/processar_postagem.php');
     fetch('actions/processar_postagem.php', {
         method: 'POST',
+        headers: { 'X-CSRF-Token': tokenCsrf() },
         body: formData
     })
         .then(resp => resp.json())
