@@ -21,7 +21,6 @@ if (!isset($_SESSION['usuario_id'])) {
 csrf_exigir();
 
 $post_id = $_POST['post_id'] ?? null;
-$item = trim($_POST['item'] ?? '');
 $quantidade = trim($_POST['quantidade'] ?? '');
 $resposta = $_POST['resposta'] ?? '';
 $mensagem = trim($_POST['mensagem'] ?? '');
@@ -63,7 +62,7 @@ if (!$user) {
 }
 
 $dadosSolicitacao = json_encode([
-    'item' => $item,
+    'item' => $post['descricao'],
     'quantidade' => $quantidade,
     'telefone_visivel' => $resposta === 'sim',
     'mensagem' => $mensagem,
@@ -71,7 +70,7 @@ $dadosSolicitacao = json_encode([
 
 $stmtSolicitacao = $pdo->prepare("
     INSERT INTO solicitacoes (post_id, usuario_id, tipo, dados, data_solicitacao)
-    VALUES (?, ?, 'ong', ?, NOW())
+    VALUES (?, ?, 'mae', ?, NOW())
 ");
 $stmtSolicitacao->execute([$post_id, $_SESSION['usuario_id'], $dadosSolicitacao]);
 $solicitacao_id = $pdo->lastInsertId();
@@ -85,7 +84,7 @@ $stmtNotificacao->execute([
 ]);
 
 //itens para montar o email com segurança
-$itemHtml = htmlspecialchars($_POST['item'] ?? '', ENT_QUOTES, 'UTF-8');
+$itemHtml = htmlspecialchars($post['descricao'], ENT_QUOTES, 'UTF-8');
 $quantidadeHtml = htmlspecialchars($_POST['quantidade'] ?? '', ENT_QUOTES, 'UTF-8');
 $mensagemHtml = htmlspecialchars($_POST['mensagem'] ?? '', ENT_QUOTES, 'UTF-8');
 
@@ -159,11 +158,13 @@ try {
         $mail->send();
     }
 
-    header("Location: ../feed.php?status=success");
+    $_SESSION['aviso_feed'] = 'Solicitação enviada com sucesso!';
+    header("Location: ../feed.php");
     exit;
 
 } catch (Exception $e) {
-    header("Location: ../feed.php?status=success");
+    $_SESSION['aviso_feed'] = 'Solicitação enviada com sucesso!';
+    header("Location: ../feed.php");
     exit;
 }
 ?>
