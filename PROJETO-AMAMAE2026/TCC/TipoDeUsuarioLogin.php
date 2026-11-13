@@ -36,13 +36,13 @@
                 <div class="card-header">
                     <a href="login.php?tipo=doador" class="btn btnTipoUser" title="Ir para o login do doador">Sou um Doador!</a>
                 </div>
-                <img src="image/download.jpg" class="card-img-top" alt="imagem doador">
+                 <img src="image/OIP (13).jpg" class="card-img-top" alt="imagem doador">
             </div>
             <div class="card" style="width: 18rem;">
                 <div class="card-header">
                     <a href="login.php?tipo=ong" class="btn btnTipoUser" title="Ir para o login da ONG">Sou uma ONG!</a>
                 </div>
-                <img src="image/download.jpg" class="card-img-top" alt="imagem ong">
+                <img src="image/nomes-para-ongs.jpg" class="card-img-top" alt="imagem ong">
             </div>
 
         </div>

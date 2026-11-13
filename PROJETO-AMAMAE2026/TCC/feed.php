@@ -6,6 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $paginaAtual = "feed";
+$_SESSION['estaNoFeed'] = true;
 require 'includes/headers/headerFeed.php';
 
 require_once 'includes/autenticarUsuario.php';
@@ -200,11 +201,12 @@ if (!$usuario) {
             </div>
             <main id="feed">
             </main>
-            <!-- <div class="barra-direita">
+            <div class="barra-direita">
                 <div id="perfisProximos">
                     <h3>Perfis próximos</h3>
+                    <div id="listaPerfisProximos"></div>
                 </div>
-            </div> -->
+            </div>
 
             <div class="sidebar escondida" id="sidebar">
                 <div class="sidebar-header">
@@ -216,9 +218,11 @@ if (!$usuario) {
                         <li><a href="paginas/instituicoesApoio.php" class="link">Instituições de apoio</a></li>
                     <?php elseif ($usuario['tipo'] === 'ong'): ?>
                         <li><a href="paginas/dashboard.php" class="link">Dashboard</a></li>
-                        <li><button type="button" class="novaPostagem-btn" onclick="openNovaPostagem()">Nova Postagem de Doação</button></li>
+                        <li><button type="button" class="novaPostagem-btn" onclick="openNovaPostagem()">Nova Postagem de
+                                Doação</button></li>
                     <?php elseif ($usuario['tipo'] === 'doador'): ?>
-                        <li><button type="button" class="novaPostagem-btn" onclick="openNovaPostagem()">Nova Postagem de Doação</button></li>
+                        <li><button type="button" class="novaPostagem-btn" onclick="openNovaPostagem()">Nova Postagem de
+                                Doação</button></li>
                     <?php endif; ?>
                     <li class="logout">
                         <form action="actions/logins/logout.php" method="POST">
@@ -237,7 +241,7 @@ if (!$usuario) {
                 url: "paginas/perfis_proximos.php",
                 method: "GET",
                 success: function (data) {
-                    $("#perfisProximos").html(data);
+                    $("#listaPerfisProximos").html(data);
                 }
             });
         </script>
@@ -267,14 +271,14 @@ if (!$usuario) {
         </script>
     </div>
     <script src="js/logout-seguro.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('nova_postagem') === '1' && typeof openNovaPostagem === 'function') {
-        openNovaPostagem();
-    }
-});
-</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('nova_postagem') === '1' && typeof openNovaPostagem === 'function') {
+                openNovaPostagem();
+            }
+        });
+    </script>
 </body>
 
 </html>
